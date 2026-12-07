@@ -1,0 +1,11 @@
+node_modules/
+.next/
+.nextv/
+.nextb*/
+out/
+.DS_Store
+*.log
+.vercel
+.env*.local
+next-env.d.ts
+tsconfig.tsbuildinfo

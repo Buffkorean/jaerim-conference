@@ -1,0 +1,18 @@
+import { chromium } from 'playwright'
+const EXEC = '/workspace/.cache/chrome/chrome-headless-shell-linux64/chrome-headless-shell'
+const browser = await chromium.launch({ executablePath: EXEC, env: { ...process.env, LD_LIBRARY_PATH: '/workspace/.cache/chrome/root/usr/lib/x86_64-linux-gnu' }, args: ['--no-sandbox','--disable-dev-shm-usage','--hide-scrollbars'] })
+const page = await browser.newPage({ viewport: { width: 1280, height: 900 } })
+await page.goto('http://127.0.0.1:3111', { waitUntil: 'networkidle' })
+await page.waitForTimeout(1000)
+await page.evaluate(() => { const el = document.getElementById('archive'); window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 40, behavior: 'instant' }) })
+await page.waitForTimeout(700)
+await page.getByRole('button', { name: /Open the 2026 archive/i }).first().click()
+await page.waitForTimeout(700)
+await page.getByRole('button', { name: /^Schedule$/ }).first().click()
+await page.waitForTimeout(700)
+console.log('dialogs pre', await page.locator('[role=dialog]').count())
+await page.locator('[role=dialog] button[aria-label]').first().click()
+await page.waitForTimeout(1200)
+console.log('after X click', await page.locator('[role=dialog]').count())
+await page.screenshot({ path: '/workspace/work/jaerim-2027/qa/debug-xclose.png' })
+await browser.close()

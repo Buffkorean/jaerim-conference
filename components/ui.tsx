@@ -1,0 +1,169 @@
+'use client'
+
+import { motion, useReducedMotion, type Variants } from 'framer-motion'
+import { useCallback } from 'react'
+
+export function cn(...values: (string | false | null | undefined)[]) {
+  return values.filter(Boolean).join(' ')
+}
+
+export const silk = [0.22, 1, 0.36, 1] as const
+
+export const fadeUp: Variants = {
+  hidden: { opacity: 0, y: 34, filter: 'blur(6px)' },
+  show: {
+    opacity: 1,
+    y: 0,
+    filter: 'blur(0px)',
+    transition: { duration: 0.9, ease: silk },
+  },
+}
+
+export const fadeIn: Variants = {
+  hidden: { opacity: 0 },
+  show: { opacity: 1, transition: { duration: 1, ease: silk } },
+}
+
+export const stagger: Variants = {
+  hidden: {},
+  show: { transition: { staggerChildren: 0.09, delayChildren: 0.05 } },
+}
+
+/** Scroll-into-view reveal wrapper. */
+export function Reveal({
+  children,
+  className,
+  delay = 0,
+  y = 34,
+  once = true,
+  amount = 0.35,
+}: {
+  children: React.ReactNode
+  className?: string
+  delay?: number
+  y?: number
+  once?: boolean
+  amount?: number
+}) {
+  const reduced = useReducedMotion()
+  return (
+    <motion.div
+      className={className}
+      initial={reduced ? undefined : { opacity: 0, y, filter: 'blur(6px)' }}
+      whileInView={reduced ? undefined : { opacity: 1, y: 0, filter: 'blur(0px)' }}
+      viewport={{ once, amount }}
+      transition={{ duration: 0.9, delay, ease: silk }}
+    >
+      {children}
+    </motion.div>
+  )
+}
+
+/** Section heading with eyebrow, hairline and subtitle. */
+export function SectionHeading({
+  eyebrow,
+  title,
+  subtitle,
+  align = 'center',
+  tone = 'light',
+  children,
+}: {
+  eyebrow: string
+  title: React.ReactNode
+  subtitle?: React.ReactNode
+  align?: 'center' | 'left'
+  tone?: 'light' | 'dark'
+  children?: React.ReactNode
+}) {
+  const dark = tone === 'dark'
+  return (
+    <div className={cn('relative', align === 'center' ? 'text-center mx-auto max-w-3xl' : 'max-w-2xl')}>
+      <Reveal>
+        <p className={cn('eyebrow mb-4', dark ? 'text-gold-pale/80' : 'text-gold-dark/80')}>{eyebrow}</p>
+      </Reveal>
+      <Reveal delay={0.06}>
+        <h2
+          className={cn(
+            'font-display display-lg font-light',
+            dark ? 'text-ivory' : 'text-midnight',
+            align === 'center' ? '' : 'max-w-xl',
+          )}
+        >
+          {title}
+        </h2>
+      </Reveal>
+      <Reveal delay={0.12}>
+        <div className={cn('my-6 h-px w-16 bg-gold/60', align === 'center' && 'mx-auto')} />
+      </Reveal>
+      {subtitle ? (
+        <Reveal delay={0.16}>
+          <p
+            className={cn(
+              'text-base leading-relaxed md:text-lg',
+              dark ? 'text-ivory/65' : 'text-ink/65',
+              align === 'center' ? 'mx-auto max-w-2xl' : '',
+            )}
+          >
+            {subtitle}
+          </p>
+        </Reveal>
+      ) : null}
+      {children}
+    </div>
+  )
+}
+
+/** Pointer-following spotlight for cards. Attach to an element with .spotlight-card */
+export function useSpotlight() {
+  const onMouseMove = useCallback((event: React.MouseEvent<HTMLElement>) => {
+    const target = event.currentTarget
+    const rect = target.getBoundingClientRect()
+    target.style.setProperty('--mx', `${event.clientX - rect.left}px`)
+    target.style.setProperty('--my', `${event.clientY - rect.top}px`)
+  }, [])
+  return onMouseMove
+}
+
+/** Hand-drawn gold underline that draws itself into view. */
+export function BrushUnderline({ className }: { className?: string }) {
+  const reduced = useReducedMotion()
+  return (
+    <svg
+      viewBox="0 0 420 22"
+      fill="none"
+      className={cn('w-full', className)}
+      aria-hidden="true"
+      preserveAspectRatio="none"
+    >
+      <motion.path
+        d="M6 14.5C86 7.5 158 4.5 236 6.5c56 1.4 108 4.6 172 9.5-58-1.2-140 0.4-206 2.6C140 20 84 19 34 17.6"
+        stroke="url(#brush)"
+        strokeWidth="3.2"
+        strokeLinecap="round"
+        initial={(reduced ? { pathLength: 1 } : { pathLength: 0 }) as never}
+        whileInView={{ pathLength: 1 } as never}
+        viewport={{ once: true, amount: 0.6 }}
+        transition={{ duration: 1.35, ease: silk, delay: 0.15 }}
+      />
+      <defs>
+        <linearGradient id="brush" x1="0" y1="0" x2="420" y2="0" gradientUnits="userSpaceOnUse">
+          <stop stopColor="#9C6F1F" />
+          <stop offset="0.4" stopColor="#D4A148" />
+          <stop offset="0.72" stopColor="#E8C170" />
+          <stop offset="1" stopColor="#C48F2D" />
+        </linearGradient>
+      </defs>
+    </svg>
+  )
+}
+
+/** Tiny gold diamond used as a divider ornament. */
+export function Ornament({ className }: { className?: string }) {
+  return (
+    <div className={cn('flex items-center justify-center gap-3', className)} aria-hidden="true">
+      <span className="h-px w-10 bg-gold/40" />
+      <span className="h-1.5 w-1.5 rotate-45 bg-gold/70" />
+      <span className="h-px w-10 bg-gold/40" />
+    </div>
+  )
+}
