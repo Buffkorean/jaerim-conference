@@ -106,7 +106,7 @@ export function Support() {
 
         {/* account card with a rotating gold ring */}
         <Reveal delay={0.1} className="relative min-w-0">
-          <div className="gold-ring rounded-sm p-[1.5px] shadow-[0_50px_100px_-50px_rgba(8,22,38,0.65)]">
+          <div className="gold-ring rounded-sm p-[2px] shadow-[0_50px_100px_-50px_rgba(8,22,38,0.7)] ring-1 ring-gold/25">
             <div className="relative overflow-hidden rounded-[1px] bg-midnight p-7 text-ivory md:p-9">
               <div className="pointer-events-none absolute -right-16 -top-20 h-64 w-64 rounded-full bg-gold/15 blur-3xl" />
               <div className="pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-gold/50 to-transparent" />

@@ -5,9 +5,6 @@ import { useRef } from 'react'
 import { useLang } from './lang-provider'
 import { cn, SectionHeading, silk, useSpotlight, useReducedMotionSafe } from './ui'
 
-const FLOW =
-  'M10 48C160 6 250 90 400 48s240 42 390 0 240 40 400-2'
-
 export function Discipleship() {
   const { t } = useLang()
   const reduced = useReducedMotionSafe()
@@ -28,49 +25,56 @@ export function Discipleship() {
           subtitle={t.discipleship.subtitle}
         />
 
-        <div ref={ref} className="relative mt-12 md:mt-16">
-          {/* connector with a travelling golden pulse */}
-          <svg
-            className="pointer-events-none absolute inset-x-0 top-[104px] hidden h-24 w-full lg:block"
-            viewBox="0 0 1200 96"
-            fill="none"
-            aria-hidden="true"
-            preserveAspectRatio="none"
-          >
-            <defs>
-              <linearGradient id="flow" x1="0" y1="0" x2="1200" y2="0" gradientUnits="userSpaceOnUse">
-                <stop stopColor="#C48F2D" stopOpacity="0.18" />
-                <stop offset="0.45" stopColor="#C48F2D" stopOpacity="0.85" />
-                <stop offset="1" stopColor="#3E6E9E" stopOpacity="0.3" />
-              </linearGradient>
-              <filter id="flow-glow" x="-50%" y="-300%" width="200%" height="700%">
-                <feGaussianBlur stdDeviation="3.2" result="blur" />
-                <feMerge>
-                  <feMergeNode in="blur" />
-                  <feMergeNode in="SourceGraphic" />
-                </feMerge>
-              </filter>
-            </defs>
-            <motion.path
-              d={FLOW}
-              stroke="url(#flow)"
-              strokeWidth="1.2"
-              strokeDasharray="3 6"
-              style={{ pathLength: (reduced ? 1 : draw) as never }}
-            />
-            {(
+        <div ref={ref} className="relative mt-10 md:mt-14">
+          {/* timeline above the cards: continuous gold flow with a travelling pulse */}
+          <div className="pointer-events-none relative mb-6 hidden h-12 lg:block" aria-hidden="true">
+            <svg viewBox="0 0 1200 48" className="absolute inset-0 h-full w-full" fill="none" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="flow" x1="0" y1="0" x2="1200" y2="0" gradientUnits="userSpaceOnUse">
+                  <stop stopColor="#C48F2D" stopOpacity="0.35" />
+                  <stop offset="0.45" stopColor="#C48F2D" stopOpacity="1" />
+                  <stop offset="1" stopColor="#3E6E9E" stopOpacity="0.45" />
+                </linearGradient>
+                <filter id="flow-glow" x="-50%" y="-300%" width="200%" height="700%">
+                  <feGaussianBlur stdDeviation="3.2" result="blur" />
+                  <feMerge>
+                    <feMergeNode in="blur" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+              </defs>
               <motion.path
-                d={FLOW}
+                d="M150 24C360 10 520 34 700 24S980 12 1050 24"
+                stroke="url(#flow)"
+                strokeWidth="1.6"
+                strokeDasharray="4 7"
+                style={{ pathLength: (reduced ? 1 : draw) as never }}
+              />
+              <motion.path
+                d="M150 24C360 10 520 34 700 24S980 12 1050 24"
                 stroke="#F6E0B0"
-                strokeWidth="3.4"
+                strokeWidth="4"
                 strokeLinecap="round"
-                strokeDasharray="12 540"
+                strokeDasharray="20 900"
                 filter="url(#flow-glow)"
-                animate={{ strokeDashoffset: [552, 0] }}
+                animate={{ strokeDashoffset: [920, 0] }}
                 transition={{ duration: 5.2, repeat: reduced ? 0 : Infinity, ease: 'linear' }}
               />
-            )}
-          </svg>
+            </svg>
+            <div className="absolute inset-0 grid grid-cols-4 gap-3.5 md:gap-4">
+              {t.discipleship.steps.map((step, index) => (
+                <div key={step.title} className="flex items-center justify-center">
+                  <motion.span
+                    className="relative flex h-3 w-3 items-center justify-center rounded-full bg-gold/20 ring-1 ring-gold/70 shadow-[0_0_14px_2px_rgba(232,193,112,0.35)]"
+                    animate={reduced ? undefined : { scale: [1, 1.3, 1], opacity: [0.75, 1, 0.75] }}
+                    transition={{ duration: 2.6, repeat: reduced ? 0 : Infinity, ease: 'easeInOut', delay: index * 0.55 }}
+                  >
+                    <span className="h-1.5 w-1.5 rounded-full bg-gold-dark" />
+                  </motion.span>
+                </div>
+              ))}
+            </div>
+          </div>
 
           <motion.ol
             className="relative grid gap-3.5 md:gap-4 lg:grid-cols-4"
