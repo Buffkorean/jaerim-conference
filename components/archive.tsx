@@ -143,7 +143,7 @@ export function Archive({ onOpen2026 }: { onOpen2026: () => void }) {
                       active ? 'bg-midnight/10 text-midnight/70' : 'bg-white/10 text-ivory/50',
                     )}
                   >
-                    {lang === 'ko' ? '아카이브' : 'Archive'}
+                    {` ${lang === 'ko' ? '아카이브' : 'Archive'}`}
                   </span>
                 ) : null}
               </button>

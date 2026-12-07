@@ -13,7 +13,7 @@ const spanFor = (index: number) => {
 }
 
 export function Press() {
-  const { t } = useLang()
+  const { t, lang } = useLang()
   const reduced = useReducedMotion()
   const onMouseMove = useSpotlight()
 
@@ -33,7 +33,7 @@ export function Press() {
           <div className="flex items-baseline gap-3 self-start md:self-end">
             <span className="font-display text-6xl font-light leading-none text-gold/45">{pressLinks.length}</span>
             <span className="text-[10px] uppercase tracking-[0.24em] text-midnight/40">
-              {t.press.open}
+              {lang === 'ko' ? '링크' : 'links'}
             </span>
           </div>
         </div>

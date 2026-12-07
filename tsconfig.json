@@ -35,9 +35,10 @@
     ".nextb3/types/**/*.ts",
     ".nextb4/types/**/*.ts",
     ".nextb5/types/**/*.ts",
+    ".nextb6/types/**/*.ts",
     ".nextv/types/**/*.ts",
     "next-env.d.ts",
-    ".nextb6/types/**/*.ts"
+    ".nextb9/types/**/*.ts"
   ],
   "exclude": [
     "node_modules"

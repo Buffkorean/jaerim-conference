@@ -1,34 +1,26 @@
 import type { Metadata, Viewport } from 'next'
-import { Cormorant_Garamond, Inter, Noto_Sans_KR, Noto_Serif_KR } from 'next/font/google'
+import localFont from 'next/font/local'
 import './globals.css'
 
-const display = Cormorant_Garamond({
-  subsets: ['latin'],
-  weight: ['300', '400', '500', '600'],
-  style: ['normal', 'italic'],
+const display = localFont({
+  src: [
+    { path: '../fonts/cormorant-300.woff2', weight: '300', style: 'normal' },
+    { path: '../fonts/cormorant-400.woff2', weight: '400', style: 'normal' },
+    { path: '../fonts/cormorant-500.woff2', weight: '500', style: 'normal' },
+    { path: '../fonts/cormorant-600.woff2', weight: '600', style: 'normal' },
+    { path: '../fonts/cormorant-italic-300.woff2', weight: '300', style: 'italic' },
+    { path: '../fonts/cormorant-italic-400.woff2', weight: '400', style: 'italic' },
+  ],
   display: 'swap',
   variable: '--font-display',
+  fallback: ['Times New Roman', 'serif'],
 })
 
-const body = Inter({
-  subsets: ['latin'],
-  weight: ['300', '400', '500', '600'],
+const body = localFont({
+  src: [{ path: '../fonts/inter-var.woff2', weight: '300 600', style: 'normal' }],
   display: 'swap',
   variable: '--font-body',
-})
-
-const krSerif = Noto_Serif_KR({
-  weight: ['300', '400', '600'],
-  display: 'swap',
-  preload: false,
-  variable: '--font-kr-serif',
-})
-
-const krSans = Noto_Sans_KR({
-  weight: ['300', '400', '500'],
-  display: 'swap',
-  preload: false,
-  variable: '--font-kr-sans',
+  fallback: ['system-ui', 'sans-serif'],
 })
 
 const siteUrl = 'https://jaerim.org'
@@ -108,8 +100,17 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
-      className={`${display.variable} ${body.variable} ${krSerif.variable} ${krSans.variable}`}
+      className={`${display.variable} ${body.variable}`}
+      style={{ ['--font-kr-serif' as string]: "'Noto Serif KR', 'AppleMyungjo', serif", ['--font-kr-sans' as string]: "'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" }}
     >
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500&family=Noto+Serif+KR:wght@300;400;600&display=swap"
+        />
+      </head>
       <body className="font-body antialiased">
         <script
           type="application/ld+json"
