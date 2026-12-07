@@ -1,0 +1,11 @@
+node_modules
+.next
+.nextb*
+.nextv
+out
+.vercel
+qa
+qa2
+screenshots
+*.log
+tsconfig.tsbuildinfo
