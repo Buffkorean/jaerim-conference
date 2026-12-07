@@ -1,30 +1,38 @@
 'use client'
 
-import { AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring, useTransform } from 'framer-motion'
+import { AnimatePresence, motion, useMotionValue, useSpring, useTransform } from 'framer-motion'
 import Image from 'next/image'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { archiveYears } from '@/lib/data'
 import { useLang } from './lang-provider'
 import { Lightbox } from './lightbox'
-import { cn, silk } from './ui'
+import { cn, silk, useReducedMotionSafe } from './ui'
 
 export function Archive({ onOpen2026 }: { onOpen2026: () => void }) {
   const { t, lang } = useLang()
-  const reduced = useReducedMotion()
+  const reduced = useReducedMotionSafe()
   const [activeYear, setActiveYear] = useState(2026)
+  const [direction, setDirection] = useState(-1)
   const [photoIndex, setPhotoIndex] = useState(0)
   const [lightbox, setLightbox] = useState<number | null>(null)
 
   const stripRef = useRef<HTMLDivElement>(null)
 
+  const selectYear = useCallback((year: number) => {
+    setActiveYear((prev) => {
+      setDirection(year > prev ? 1 : -1)
+      return year
+    })
+  }, [])
+
   useEffect(() => {
     const handler = (event: Event) => {
       const detail = (event as CustomEvent<number>).detail
-      if (typeof detail === 'number') setActiveYear(detail)
+      if (typeof detail === 'number') selectYear(detail)
     }
     window.addEventListener('jaerim:year', handler as EventListener)
     return () => window.removeEventListener('jaerim:year', handler as EventListener)
-  }, [])
+  }, [selectYear])
 
   const entry = useMemo(
     () => archiveYears.find((item) => item.year === activeYear) ?? archiveYears[archiveYears.length - 1],
@@ -48,10 +56,20 @@ export function Archive({ onOpen2026 }: { onOpen2026: () => void }) {
   const photos = entry.photos
   const photo = photos[Math.min(photoIndex, photos.length - 1)]
 
+  // continuous marquee moments, two per year
+  const moments = useMemo(
+    () =>
+      archiveYears
+        .flatMap((item) => item.photos.slice(0, 2).map((shot) => ({ ...shot, year: item.year })))
+        .slice(0, 28),
+    [],
+  )
+
+  // pointer tilt (inner layer) — kept separate from the year-swap transform
   const rx = useSpring(useMotionValue(0), { stiffness: 140, damping: 18 })
   const ry = useSpring(useMotionValue(0), { stiffness: 140, damping: 18 })
-  const rotateX = useTransform(rx, (v) => `${v}deg`)
-  const rotateY = useTransform(ry, (v) => `${v}deg`)
+  const tiltRotateX = useTransform(rx, (v) => `${v}deg`)
+  const tiltRotateY = useTransform(ry, (v) => `${v}deg`)
 
   const onTilt = useCallback(
     (event: React.MouseEvent<HTMLDivElement>) => {
@@ -81,7 +99,7 @@ export function Archive({ onOpen2026 }: { onOpen2026: () => void }) {
   )
 
   return (
-    <section id="archive" className="relative overflow-hidden bg-midnight py-24 text-ivory md:py-32">
+    <section id="archive" className="relative overflow-hidden bg-midnight py-20 text-ivory md:py-28">
       <div className="pointer-events-none absolute inset-0">
         <div className="absolute left-1/2 top-0 h-px w-2/3 -translate-x-1/2 bg-gradient-to-r from-transparent via-gold/30 to-transparent" />
         <div className="absolute -right-40 bottom-0 h-[520px] w-[520px] rounded-full bg-sky/15 blur-[130px]" />
@@ -91,18 +109,18 @@ export function Archive({ onOpen2026 }: { onOpen2026: () => void }) {
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
             <motion.p
-              initial={reduced ? undefined : { opacity: 0, y: 12 }}
-              whileInView={reduced ? undefined : { opacity: 1, y: 0 }}
-              viewport={{ once: true }}
+              initial={{ opacity: 0, y: 12 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.12 }}
               transition={{ duration: 0.8, ease: silk }}
               className="eyebrow mb-4 text-gold-pale/75"
             >
               {t.archive.eyebrow}
             </motion.p>
             <motion.h2
-              initial={reduced ? undefined : { opacity: 0, y: 24 }}
-              whileInView={reduced ? undefined : { opacity: 1, y: 0 }}
-              viewport={{ once: true }}
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.12 }}
               transition={{ duration: 1, ease: silk, delay: 0.06 }}
               className="font-display display-lg max-w-2xl font-light text-ivory"
             >
@@ -113,7 +131,7 @@ export function Archive({ onOpen2026 }: { onOpen2026: () => void }) {
         </div>
 
         {/* year tabs */}
-        <div ref={stripRef} className="no-scrollbar mt-12 flex gap-1 overflow-x-auto pb-1">
+        <div ref={stripRef} className="no-scrollbar mt-10 flex gap-1 overflow-x-auto pb-1 md:mt-12">
           {archiveYears.map((item) => {
             const active = item.year === activeYear
             return (
@@ -121,7 +139,7 @@ export function Archive({ onOpen2026 }: { onOpen2026: () => void }) {
                 key={item.year}
                 type="button"
                 data-year={item.year}
-                onClick={() => setActiveYear(item.year)}
+                onClick={() => selectYear(item.year)}
                 aria-pressed={active}
                 className={cn(
                   'relative shrink-0 rounded-full px-4 py-2 font-display text-sm transition-colors duration-300 md:text-base',
@@ -131,8 +149,8 @@ export function Archive({ onOpen2026 }: { onOpen2026: () => void }) {
                 {active ? (
                   <motion.span
                     layoutId="year-pill"
-                    className="absolute inset-0 rounded-full bg-gold-pale"
-                    transition={{ type: 'spring', stiffness: 320, damping: 30 }}
+                    className="absolute inset-0 rounded-full bg-gold-pale shadow-[0_10px_30px_-12px_rgba(232,193,112,0.85)]"
+                    transition={{ type: 'spring', stiffness: 360, damping: 30 }}
                   />
                 ) : null}
                 <span className="relative z-10">{item.year}</span>
@@ -153,114 +171,127 @@ export function Archive({ onOpen2026 }: { onOpen2026: () => void }) {
 
         <div className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-12">
           {/* photo card */}
-          <div className="relative">
-            <AnimatePresence mode="wait">
+          <div className="relative [perspective:1400px]">
+            <AnimatePresence mode="wait" custom={direction} initial={false}>
               <motion.div
                 key={`${entry.year}-${photo?.src}`}
-                initial={reduced ? { opacity: 0 } : { opacity: 0, y: 26, scale: 0.985 }}
-                animate={reduced ? { opacity: 1 } : { opacity: 1, y: 0, scale: 1 }}
-                exit={reduced ? { opacity: 0 } : { opacity: 0, y: -18, scale: 0.99 }}
-                transition={{ duration: 0.7, ease: silk }}
-                style={reduced ? undefined : { rotateX, rotateY, transformPerspective: 1200 }}
-                onMouseMove={onTilt}
-                onMouseLeave={resetTilt}
+                custom={direction}
+                initial={{ opacity: 0, rotateY: direction > 0 ? 22 : -22, scale: 0.93, x: direction * 48 }}
+                animate={{ opacity: 1, rotateY: 0, scale: 1, x: 0 }}
+                exit={{ opacity: 0, rotateY: direction > 0 ? -18 : 18, scale: 0.93, x: -direction * 40 }}
+                transition={{ duration: 0.62, ease: silk }}
+                style={{ transformStyle: 'preserve-3d' }}
                 className="group relative"
               >
-                <button
-                  type="button"
-                  onClick={() => setLightbox(photoIndex)}
-                  className="relative block w-full overflow-hidden rounded-sm border border-white/12 bg-midnight-deep text-left shadow-[0_50px_120px_-50px_rgba(0,0,0,0.9)]"
-                  aria-label={`${t.archive.gallery}: ${photo?.caption}`}
+                <motion.div
+                  onMouseMove={onTilt}
+                  onMouseLeave={resetTilt}
+                  style={{ rotateX: tiltRotateX, rotateY: tiltRotateY, transformPerspective: 1200 }}
                 >
-                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-midnight-deep">
-                    {photo ? (
-                      <Image
-                        src={photo.src}
-                        alt={photo.caption}
-                        fill
-                        sizes="(max-width: 1024px) 92vw, 58vw"
-                        unoptimized
-                        className="object-cover transition-transform duration-[1400ms] ease-silk group-hover:scale-[1.04]"
-                      />
-                    ) : null}
-                    <div className="absolute inset-0 bg-gradient-to-t from-midnight/85 via-midnight/5 to-transparent" />
-                    <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5">
-                      <div>
-                        <p className="font-display text-2xl font-light text-ivory">{entry.year}</p>
-                        <p className="mt-1 text-[10px] uppercase tracking-[0.22em] text-gold-pale/80">
-                          {entry.theme.replace(/^JAERIM (Conference )?/, '')}
-                        </p>
+                  <button
+                    type="button"
+                    onClick={() => setLightbox(photoIndex)}
+                    className="relative block w-full overflow-hidden rounded-sm border border-white/12 bg-midnight-deep text-left shadow-[0_50px_120px_-50px_rgba(0,0,0,0.9)]"
+                    aria-label={`${t.archive.gallery}: ${photo?.caption}`}
+                  >
+                    <div className="relative aspect-[4/3] w-full overflow-hidden bg-midnight-deep">
+                      {photo ? (
+                        <Image
+                          src={photo.src}
+                          alt={photo.caption}
+                          fill
+                          sizes="(max-width: 1024px) 92vw, 58vw"
+                          unoptimized
+                          className="object-cover transition-transform duration-[1400ms] ease-silk group-hover:scale-[1.05]"
+                        />
+                      ) : null}
+                      <div className="absolute inset-0 bg-gradient-to-t from-midnight/85 via-midnight/5 to-transparent" />
+                      <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5">
+                        <div>
+                          <p className="font-display text-2xl font-light text-ivory">{entry.year}</p>
+                          <p className="mt-1 text-[10px] uppercase tracking-[0.22em] text-gold-pale/80">
+                            {entry.theme.replace(/^JAERIM (Conference )?/, '')}
+                          </p>
+                        </div>
+                        <span className="rounded-full border border-white/25 bg-white/10 px-3 py-1 text-[9px] uppercase tracking-[0.2em] text-ivory/70 backdrop-blur">
+                          {photos.length} {t.archive.photos}
+                        </span>
                       </div>
-                      <span className="rounded-full border border-white/25 bg-white/10 px-3 py-1 text-[9px] uppercase tracking-[0.2em] text-ivory/70 backdrop-blur">
-                        {photos.length} {t.archive.photos}
-                      </span>
                     </div>
-                  </div>
-                </button>
+                  </button>
 
-                {photos.length > 1 ? (
-                  <div className="mt-4 flex items-center justify-between">
-                    <div className="flex gap-1.5">
-                      {photos.map((thumb, index) => (
+                  {photos.length > 1 ? (
+                    <div className="mt-4 flex items-center justify-between">
+                      <div className="flex gap-1.5">
+                        {photos.map((thumb, index) => (
+                          <button
+                            key={thumb.src}
+                            type="button"
+                            onClick={() => setPhotoIndex(index)}
+                            aria-label={thumb.caption}
+                            aria-pressed={index === photoIndex}
+                            className={cn(
+                              'relative h-10 w-14 overflow-hidden rounded-[2px] border transition-all duration-300',
+                              index === photoIndex
+                                ? 'border-gold-pale opacity-100'
+                                : 'border-white/15 opacity-55 hover:opacity-90',
+                            )}
+                          >
+                            <Image src={thumb.src} alt="" fill sizes="56px" unoptimized className="object-cover" />
+                          </button>
+                        ))}
+                      </div>
+                      <div className="flex items-center gap-2">
                         <button
-                          key={thumb.src}
                           type="button"
-                          onClick={() => setPhotoIndex(index)}
-                          aria-label={thumb.caption}
-                          aria-pressed={index === photoIndex}
-                          className={cn(
-                            'relative h-10 w-14 overflow-hidden rounded-[2px] border transition-all duration-300',
-                            index === photoIndex
-                              ? 'border-gold-pale opacity-100'
-                              : 'border-white/15 opacity-55 hover:opacity-90',
-                          )}
+                          onClick={() => step(-1)}
+                          aria-label={t.archive.prev}
+                          className="flex h-8 w-8 items-center justify-center rounded-full border border-white/15 text-ivory/70 transition-colors hover:border-gold/50 hover:text-ivory"
                         >
-                          <Image src={thumb.src} alt="" fill sizes="56px" unoptimized className="object-cover" />
+                          <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.6">
+                            <path d="M15 5l-7 7 7 7" strokeLinecap="round" strokeLinejoin="round" />
+                          </svg>
                         </button>
-                      ))}
+                        <button
+                          type="button"
+                          onClick={() => step(1)}
+                          aria-label={t.archive.next}
+                          className="flex h-8 w-8 items-center justify-center rounded-full border border-white/15 text-ivory/70 transition-colors hover:border-gold/50 hover:text-ivory"
+                        >
+                          <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.6">
+                            <path d="M9 5l7 7-7 7" strokeLinecap="round" strokeLinejoin="round" />
+                          </svg>
+                        </button>
+                      </div>
                     </div>
-                    <div className="flex items-center gap-2">
-                      <button
-                        type="button"
-                        onClick={() => step(-1)}
-                        aria-label={t.archive.prev}
-                        className="flex h-8 w-8 items-center justify-center rounded-full border border-white/15 text-ivory/70 transition-colors hover:border-gold/50 hover:text-ivory"
-                      >
-                        <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.6">
-                          <path d="M15 5l-7 7 7 7" strokeLinecap="round" strokeLinejoin="round" />
-                        </svg>
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => step(1)}
-                        aria-label={t.archive.next}
-                        className="flex h-8 w-8 items-center justify-center rounded-full border border-white/15 text-ivory/70 transition-colors hover:border-gold/50 hover:text-ivory"
-                      >
-                        <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.6">
-                          <path d="M9 5l7 7-7 7" strokeLinecap="round" strokeLinejoin="round" />
-                        </svg>
-                      </button>
-                    </div>
-                  </div>
-                ) : null}
+                  ) : null}
+                </motion.div>
               </motion.div>
             </AnimatePresence>
           </div>
 
           {/* info panel */}
           <div className="relative flex flex-col justify-between rounded-sm border border-white/10 bg-white/[0.03] p-6 backdrop-blur-sm md:p-8">
-            <div>
-              <p className="eyebrow text-gold-pale/60">{lang === 'ko' ? '주제' : 'Theme'}</p>
-              <h3 className="mt-3 font-display text-2xl font-light leading-tight text-ivory md:text-3xl">
-                {entry.theme}
-              </h3>
-              {entry.verse ? (
-                <p className="mt-5 border-l border-gold/40 pl-4 font-display text-base italic leading-relaxed text-ivory/75">
-                  {entry.verse}
-                </p>
-              ) : null}
-              <p className="mt-6 text-xs leading-relaxed text-ivory/45">{photo?.caption}</p>
-            </div>
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.div
+                key={`info-${entry.year}`}
+                initial={{ opacity: 0, y: direction * 18 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: direction * -14 }}
+                transition={{ duration: 0.5, ease: silk }}
+              >
+                <p className="eyebrow text-gold-pale/60">{lang === 'ko' ? '주제' : 'Theme'}</p>
+                <h3 className="mt-3 font-display text-2xl font-light leading-tight text-ivory md:text-3xl">
+                  {entry.theme}
+                </h3>
+                {entry.verse ? (
+                  <p className="mt-5 border-l border-gold/40 pl-4 font-display text-base italic leading-relaxed text-ivory/75">
+                    {entry.verse}
+                  </p>
+                ) : null}
+                <p className="mt-6 text-xs leading-relaxed text-ivory/45">{photo?.caption}</p>
+              </motion.div>
+            </AnimatePresence>
 
             <div className="mt-8 space-y-3">
               <button
@@ -302,15 +333,39 @@ export function Archive({ onOpen2026 }: { onOpen2026: () => void }) {
                   </a>
                 </>
               ) : (
-                <p className="text-[10px] uppercase tracking-[0.2em] text-ivory/30">
-                  {t.archive.archive2026body}
-                </p>
+                <p className="text-[10px] uppercase tracking-[0.2em] text-ivory/30">{t.archive.archive2026body}</p>
               )}
             </div>
           </div>
         </div>
 
-        <p className="mt-10 text-[10px] uppercase tracking-[0.24em] text-ivory/30">{t.archive.hint}</p>
+        {/* continuous marquee of conference moments */}
+        <div className="marquee-shell relative mt-10 overflow-hidden rounded-sm border border-white/10 bg-white/[0.02] py-4 md:mt-14">
+          <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-midnight to-transparent md:w-24" />
+          <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-midnight to-transparent md:w-24" />
+          <div className="marquee-track gap-3 px-3">
+            {[...moments, ...moments].map((moment, index) => (
+              <figure
+                key={`${moment.src}-${index}`}
+                className="relative h-24 w-32 shrink-0 overflow-hidden rounded-[2px] border border-white/10 md:h-28 md:w-40"
+              >
+                <Image
+                  src={moment.src}
+                  alt=""
+                  fill
+                  sizes="160px"
+                  unoptimized
+                  className="object-cover opacity-75 transition-opacity duration-500 hover:opacity-100"
+                />
+                <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-midnight/90 to-transparent px-2 pb-1 pt-4 text-[8px] uppercase tracking-[0.18em] text-gold-pale/80">
+                  {moment.year}
+                </span>
+              </figure>
+            ))}
+          </div>
+        </div>
+
+        <p className="mt-8 text-[10px] uppercase tracking-[0.24em] text-ivory/30">{t.archive.hint}</p>
       </div>
 
       {lightbox !== null ? (

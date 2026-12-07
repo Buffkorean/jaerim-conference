@@ -1,5 +1,6 @@
 'use client'
 
+import { MotionConfig } from 'framer-motion'
 import { useCallback, useState } from 'react'
 import { LangProvider } from '@/components/lang-provider'
 import { SiteNav } from '@/components/nav'
@@ -23,7 +24,8 @@ export default function Page() {
   }, [])
 
   return (
-    <LangProvider>
+    <MotionConfig reducedMotion="user">
+      <LangProvider>
       <SiteNav onOpen2026={() => open2026('overview')} />
       <main>
         <Hero />
@@ -44,5 +46,6 @@ export default function Page() {
         onClose={() => setDrawer((prev) => ({ ...prev, open: false }))}
       />
     </LangProvider>
+    </MotionConfig>
   )
 }

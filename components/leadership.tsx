@@ -1,11 +1,11 @@
 import { leaders2027 } from '@/lib/leadership'
 import { useLang } from './lang-provider'
-import { cn, Reveal, silk } from './ui'
-import { motion, useReducedMotion } from 'framer-motion'
+import { cn, Reveal, silk, useReducedMotionSafe } from './ui'
+import { motion } from 'framer-motion'
 
 export function Leadership({ onOpenCommittee }: { onOpenCommittee: () => void }) {
   const { t, lang } = useLang()
-  const reduced = useReducedMotion()
+  const reduced = useReducedMotionSafe()
 
   return (
     <section id="leadership" className="relative overflow-hidden bg-ivory-warm py-24 md:py-28">
@@ -59,9 +59,9 @@ export function Leadership({ onOpenCommittee }: { onOpenCommittee: () => void })
             return (
               <motion.li
                 key={role}
-                initial={reduced ? undefined : { opacity: 0, x: 24 }}
-                whileInView={reduced ? undefined : { opacity: 1, x: 0 }}
-                viewport={{ once: true, amount: 0.6 }}
+                initial={{ opacity: 0, x: 24 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true, amount: 0.12 }}
                 transition={{ duration: 0.7, ease: silk, delay: index * 0.06 }}
                 className="group relative flex items-center justify-between gap-4 py-4"
               >

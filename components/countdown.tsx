@@ -1,10 +1,10 @@
 'use client'
 
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import { AnimatePresence, motion } from 'framer-motion'
 import { useEffect, useState } from 'react'
 import { useLang } from './lang-provider'
 import { countdownTarget } from '@/lib/site-config'
-import { cn } from './ui'
+import { cn, useReducedMotionSafe } from './ui'
 
 const TARGET = countdownTarget
 
@@ -28,10 +28,10 @@ function Digit({ value }: { value: string }) {
       <AnimatePresence initial={false} mode="popLayout">
         <motion.span
           key={value}
-          initial={{ y: '60%', opacity: 0 }}
-          animate={{ y: '0%', opacity: 1 }}
-          exit={{ y: '-60%', opacity: 0 }}
-          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+          initial={{ y: '70%', opacity: 0, filter: 'blur(5px)' }}
+          animate={{ y: '0%', opacity: 1, filter: 'blur(0px)' }}
+          exit={{ y: '-70%', opacity: 0, filter: 'blur(5px)' }}
+          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
           className="absolute inset-x-0 top-0 block tabular-nums"
         >
           {value}
@@ -44,7 +44,7 @@ function Digit({ value }: { value: string }) {
 export function Countdown({ tone = 'dark', compact = false }: { tone?: 'dark' | 'light'; compact?: boolean }) {
   const { t } = useLang()
   const [parts, setParts] = useState<Parts | null>(null)
-  const reduced = useReducedMotion()
+  const reduced = useReducedMotionSafe()
 
   useEffect(() => {
     setParts(diff())
@@ -111,7 +111,6 @@ export function Countdown({ tone = 'dark', compact = false }: { tone?: 'dark' | 
           </div>
         ))
       )}
-      {reduced ? null : null}
     </div>
   )
 }

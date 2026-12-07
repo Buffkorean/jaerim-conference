@@ -1,22 +1,25 @@
 'use client'
 
-import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
+import { motion, useScroll, useTransform } from 'framer-motion'
 import { useRef } from 'react'
 import { useLang } from './lang-provider'
-import { cn, SectionHeading, silk, useSpotlight } from './ui'
+import { cn, SectionHeading, silk, useSpotlight, useReducedMotionSafe } from './ui'
+
+const FLOW =
+  'M10 48C160 6 250 90 400 48s240 42 390 0 240 40 400-2'
 
 export function Discipleship() {
   const { t } = useLang()
-  const reduced = useReducedMotion()
+  const reduced = useReducedMotionSafe()
   const ref = useRef<HTMLDivElement>(null)
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 80%', 'end 60%'] })
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 88%', 'end 55%'] })
   const draw = useTransform(scrollYProgress, [0, 1], [0, 1])
   const onMouseMove = useSpotlight()
 
   return (
-    <section id="discipleship" className="relative overflow-hidden bg-ivory py-24 md:py-32">
+    <section id="discipleship" className="relative overflow-hidden bg-ivory py-20 md:py-28">
       <div className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-midnight/[0.06] to-transparent" />
-      <div className="pointer-events-none absolute -left-24 top-1/2 h-[420px] w-[420px] rounded-full bg-gold/[0.07] blur-[120px]" />
+      <div className="pointer-events-none absolute -left-24 top-1/2 h-[420px] w-[420px] rounded-full bg-gold/[0.08] blur-[120px]" />
 
       <div className="relative mx-auto max-w-[1240px] px-5 md:px-8">
         <SectionHeading
@@ -25,78 +28,120 @@ export function Discipleship() {
           subtitle={t.discipleship.subtitle}
         />
 
-        <div ref={ref} className="relative mt-16 md:mt-20">
-          {/* connector */}
+        <div ref={ref} className="relative mt-12 md:mt-16">
+          {/* connector with a travelling golden pulse */}
           <svg
-            className="pointer-events-none absolute inset-x-0 top-[54px] hidden h-24 w-full lg:block"
+            className="pointer-events-none absolute inset-x-0 top-[104px] hidden h-24 w-full lg:block"
             viewBox="0 0 1200 96"
             fill="none"
             aria-hidden="true"
             preserveAspectRatio="none"
           >
+            <defs>
+              <linearGradient id="flow" x1="0" y1="0" x2="1200" y2="0" gradientUnits="userSpaceOnUse">
+                <stop stopColor="#C48F2D" stopOpacity="0.18" />
+                <stop offset="0.45" stopColor="#C48F2D" stopOpacity="0.85" />
+                <stop offset="1" stopColor="#3E6E9E" stopOpacity="0.3" />
+              </linearGradient>
+              <filter id="flow-glow" x="-50%" y="-300%" width="200%" height="700%">
+                <feGaussianBlur stdDeviation="3.2" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+            </defs>
             <motion.path
-              d="M10 48C160 6 250 90 400 48s240 42 390 0 240 40 400-2"
+              d={FLOW}
               stroke="url(#flow)"
               strokeWidth="1.2"
               strokeDasharray="3 6"
               style={{ pathLength: (reduced ? 1 : draw) as never }}
             />
-            <defs>
-              <linearGradient id="flow" x1="0" y1="0" x2="1200" y2="0" gradientUnits="userSpaceOnUse">
-                <stop stopColor="#C48F2D" stopOpacity="0.15" />
-                <stop offset="0.45" stopColor="#C48F2D" stopOpacity="0.75" />
-                <stop offset="1" stopColor="#3E6E9E" stopOpacity="0.25" />
-              </linearGradient>
-            </defs>
+            {(
+              <motion.path
+                d={FLOW}
+                stroke="#F6E0B0"
+                strokeWidth="3.4"
+                strokeLinecap="round"
+                strokeDasharray="12 540"
+                filter="url(#flow-glow)"
+                animate={{ strokeDashoffset: [552, 0] }}
+                transition={{ duration: 5.2, repeat: reduced ? 0 : Infinity, ease: 'linear' }}
+              />
+            )}
           </svg>
 
-          <ol className="relative grid gap-4 md:gap-5 lg:grid-cols-4">
+          <motion.ol
+            className="relative grid gap-3.5 md:gap-4 lg:grid-cols-4"
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true, amount: 0.12 }}
+            variants={{ hidden: {}, show: { transition: { staggerChildren: 0.12, delayChildren: 0.05 } } }}
+          >
             {t.discipleship.steps.map((step, index) => (
               <motion.li
                 key={step.title}
-                initial={reduced ? undefined : { opacity: 0, y: 36 }}
-                whileInView={reduced ? undefined : { opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.4 }}
-                transition={{ duration: 0.85, ease: silk, delay: index * 0.1 }}
+                variants={{
+                  hidden: { opacity: 0, y: 42, scale: 0.96 },
+                  show: {
+                    opacity: 1,
+                    y: 0,
+                    scale: 1,
+                    transition: { type: 'spring', stiffness: 180, damping: 20, mass: 0.9 },
+                  },
+                }}
                 className="group relative"
               >
-                <div
+                <motion.div
                   onMouseMove={onMouseMove}
-                  className={cn(
-                    'spotlight-card relative flex h-full flex-col rounded-sm border border-midnight/10 bg-ivory-paper/80 p-6 backdrop-blur-sm transition-all duration-500',
-                    'hover:-translate-y-1 hover:border-gold/40 hover:shadow-[0_30px_60px_-40px_rgba(8,22,38,0.45)]',
-                  )}
+                  whileHover={{ y: -6 }}
+                  whileTap={{ scale: 0.985 }}
+                  transition={{ type: 'spring', stiffness: 260, damping: 22 }}
+                  className="spotlight-card gradient-edge relative flex h-full flex-col rounded-sm border border-midnight/10 bg-ivory-paper/80 p-6 backdrop-blur-sm transition-shadow duration-500 hover:shadow-[0_36px_70px_-44px_rgba(8,22,38,0.5)]"
                 >
-                  <span className="relative z-10 flex h-12 w-12 items-center justify-center rounded-full border border-gold/30 bg-gradient-to-br from-ivory to-ivory-warm text-gold-dark transition-colors duration-500 group-hover:border-gold group-hover:text-midnight">
-                    <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.3" aria-hidden="true">
-                      {index === 0 ? (
-                        <path d="M8 11a3.5 3.5 0 100-7 3.5 3.5 0 000 7zm8 0a3 3 0 100-6 3 3 0 000 6zM2.5 20c0-3.2 2.5-5.5 5.5-5.5s5.5 2.3 5.5 5.5M15 14.8c3 .2 5.5 2.4 5.5 5.2" strokeLinecap="round" />
-                      ) : index === 1 ? (
-                        <path d="M12 3.5c1.8 2.4 2.6 5 2.6 7.9 0 3.4-1.1 6.4-2.6 9.1-1.5-2.7-2.6-5.7-2.6-9.1 0-2.9.8-5.5 2.6-7.9zM12 12v9" strokeLinecap="round" />
-                      ) : index === 2 ? (
-                        <path d="M4 6.5h16v11H4zM8 17.5v2.8M16 17.5v2.8M9 11h6" strokeLinecap="round" strokeLinejoin="round" />
-                      ) : (
-                        <path d="M4 5.5h11.5L20 9v9.5H4zM4 9h8.5M7 13h7M7 16h5" strokeLinecap="round" strokeLinejoin="round" />
-                      )}
-                    </svg>
-                  </span>
-                  <p className="relative z-10 mt-5 font-display text-4xl font-light leading-none text-gold/25">
+                  <div className="relative z-10 flex items-start justify-between">
+                    <span className="relative flex h-12 w-12 items-center justify-center rounded-full border border-gold/30 bg-gradient-to-br from-ivory to-ivory-warm text-gold-dark transition-colors duration-500 group-hover:border-gold group-hover:text-midnight">
+                      <motion.span
+                        aria-hidden="true"
+                        className="absolute inset-0 rounded-full border border-gold/40"
+                        animate={{ scale: [1, 1.45], opacity: [0.5, 0] }}
+                        transition={{ duration: 2.6, repeat: reduced ? 0 : Infinity, ease: 'easeOut', delay: index * 0.45 }}
+                      />
+                      <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.3" aria-hidden="true">
+                        {index === 0 ? (
+                          <path d="M8 11a3.5 3.5 0 100-7 3.5 3.5 0 000 7zm8 0a3 3 0 100-6 3 3 0 000 6zM2.5 20c0-3.2 2.5-5.5 5.5-5.5s5.5 2.3 5.5 5.5M15 14.8c3 .2 5.5 2.4 5.5 5.2" strokeLinecap="round" />
+                        ) : index === 1 ? (
+                          <path d="M12 3.5c1.8 2.4 2.6 5 2.6 7.9 0 3.4-1.1 6.4-2.6 9.1-1.5-2.7-2.6-5.7-2.6-9.1 0-2.9.8-5.5 2.6-7.9zM12 12v9" strokeLinecap="round" />
+                        ) : index === 2 ? (
+                          <path d="M4 6.5h16v11H4zM8 17.5v2.8M16 17.5v2.8M9 11h6" strokeLinecap="round" strokeLinejoin="round" />
+                        ) : (
+                          <path d="M4 5.5h11.5L20 9v9.5H4zM4 9h8.5M7 13h7M7 16h5" strokeLinecap="round" strokeLinejoin="round" />
+                        )}
+                      </svg>
+                    </span>
+                    <span className="font-display text-[10px] uppercase tracking-[0.24em] text-gold-dark/45">
+                      {String(index + 1).padStart(2, '0')} / 04
+                    </span>
+                  </div>
+                  <p className="relative z-10 mt-5 font-display text-4xl font-light leading-none text-gold/25 transition-colors duration-500 group-hover:text-gold/45">
                     0{index + 1}
                   </p>
                   <h3 className="relative z-10 mt-2 font-display text-xl font-light text-midnight">{step.title}</h3>
                   <p className="relative z-10 mt-2.5 text-sm leading-relaxed text-ink/60">{step.desc}</p>
-                </div>
+                  <span className="relative z-10 mt-5 block h-px w-10 bg-gold/50 transition-all duration-500 group-hover:w-20" />
+                </motion.div>
               </motion.li>
             ))}
-          </ol>
+          </motion.ol>
         </div>
 
         <motion.div
-          initial={reduced ? undefined : { opacity: 0 }}
-          whileInView={reduced ? undefined : { opacity: 1 }}
-          viewport={{ once: true }}
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true, amount: 0.12 }}
           transition={{ duration: 1, ease: silk, delay: 0.2 }}
-          className="mt-14 flex flex-col items-center gap-4 text-center"
+          className="mt-12 flex flex-col items-center gap-4 text-center"
         >
           <a
             href="#contact"

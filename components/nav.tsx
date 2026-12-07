@@ -246,10 +246,10 @@ export function SiteNav({ onOpen2026 }: NavProps) {
               role="dialog"
               aria-modal="true"
               aria-label={t.nav.menu}
-              initial={{ x: '100%' }}
-              animate={{ x: 0 }}
-              exit={{ x: '100%' }}
-              transition={{ duration: 0.6, ease: silk }}
+              initial={{ x: '100%', opacity: 0.6 }}
+              animate={{ x: 0, opacity: 1 }}
+              exit={{ x: '100%', opacity: 0.4 }}
+              transition={{ type: 'spring', stiffness: 300, damping: 32, mass: 0.9 }}
               className="fixed right-0 top-0 z-[80] flex h-full w-full max-w-[420px] flex-col overflow-hidden border-l border-white/15 bg-midnight/70 text-ivory backdrop-blur-[34px]"
               style={{ boxShadow: 'inset 1px 0 1px rgb(255 255 255 / 18%), -40px 0 120px -40px rgba(0,0,0,0.8)' }}
             >
@@ -271,18 +271,36 @@ export function SiteNav({ onOpen2026 }: NavProps) {
                 </button>
               </div>
 
-              <nav className="relative mt-6 flex-1 overflow-y-auto px-4 pb-8 thin-scroll">
+              <motion.nav
+                className="relative mt-6 flex-1 overflow-y-auto px-4 pb-8 thin-scroll"
+                initial="hidden"
+                animate="show"
+                variants={{ hidden: {}, show: { transition: { staggerChildren: 0.07, delayChildren: 0.12 } } }}
+              >
                 {groups.map((group) => {
                   const isOpen = expanded === group.id
                   return (
-                    <div key={group.id} className="border-b border-white/10">
+                    <motion.div
+                      key={group.id}
+                      variants={{
+                        hidden: { opacity: 0, x: 26 },
+                        show: { opacity: 1, x: 0, transition: { type: 'spring', stiffness: 240, damping: 26 } },
+                      }}
+                      className="border-b border-white/10"
+                    >
                       <button
                         type="button"
                         onClick={() => setExpanded(isOpen ? null : group.id)}
                         aria-expanded={isOpen}
                         className="flex w-full items-center justify-between px-2 py-4 text-left"
                       >
-                        <span className="font-display text-2xl font-light tracking-wide">{group.label}</span>
+                        <motion.span
+                          className="font-display text-2xl font-light tracking-wide"
+                          animate={{ color: isOpen ? 'rgba(250,247,240,1)' : 'rgba(250,247,240,0.78)' }}
+                          transition={{ duration: 0.3 }}
+                        >
+                          {group.label}
+                        </motion.span>
                         <svg
                           viewBox="0 0 24 24"
                           className={cn('h-4 w-4 text-gold-pale transition-transform duration-500', isOpen && 'rotate-180')}
@@ -299,7 +317,11 @@ export function SiteNav({ onOpen2026 }: NavProps) {
                         style={{ gridTemplateRows: isOpen ? '1fr' : '0fr' }}
                       >
                         <div className="overflow-hidden">
-                          <ul className="space-y-1 pb-4 pl-2">
+                          <motion.ul
+                            className="space-y-1 pb-4 pl-2"
+                            animate={isOpen ? { opacity: 1, y: 0 } : { opacity: 0, y: -6 }}
+                            transition={{ duration: 0.35, ease: silk, delay: isOpen ? 0.06 : 0 }}
+                          >
                             {group.items.map((item) => (
                               <li key={item.label}>
                                 <button
@@ -312,13 +334,13 @@ export function SiteNav({ onOpen2026 }: NavProps) {
                                 </button>
                               </li>
                             ))}
-                          </ul>
+                          </motion.ul>
                         </div>
                       </div>
-                    </div>
+                    </motion.div>
                   )
                 })}
-              </nav>
+              </motion.nav>
 
               <div className="relative border-t border-white/10 px-6 py-5">
                 <div className="flex items-center justify-between">

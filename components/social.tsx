@@ -1,8 +1,8 @@
 'use client'
 
-import { motion, useReducedMotion } from 'framer-motion'
+import { motion } from 'framer-motion'
 import { useLang } from './lang-provider'
-import { cn, silk } from './ui'
+import { cn, silk, useReducedMotionSafe } from './ui'
 
 const channels = [
   {
@@ -45,7 +45,7 @@ const channels = [
 
 export function Social() {
   const { t } = useLang()
-  const reduced = useReducedMotion()
+  const reduced = useReducedMotionSafe()
 
   return (
     <section id="connect" className="relative overflow-hidden bg-midnight py-24 text-ivory md:py-28">
@@ -58,8 +58,8 @@ export function Social() {
         <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div>
             <motion.p
-              initial={reduced ? undefined : { opacity: 0, y: 12 }}
-              whileInView={reduced ? undefined : { opacity: 1, y: 0 }}
+              initial={{ opacity: 0, y: 12 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8, ease: silk }}
               className="eyebrow mb-3 text-gold-pale/70"
@@ -67,8 +67,8 @@ export function Social() {
               {t.social.eyebrow}
             </motion.p>
             <motion.h2
-              initial={reduced ? undefined : { opacity: 0, y: 22 }}
-              whileInView={reduced ? undefined : { opacity: 1, y: 0 }}
+              initial={{ opacity: 0, y: 22 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 1, ease: silk, delay: 0.05 }}
               className="font-display text-4xl font-light text-ivory md:text-5xl"
@@ -86,9 +86,9 @@ export function Social() {
               href={channel.url}
               target="_blank"
               rel="noreferrer"
-              initial={reduced ? undefined : { opacity: 0, y: 26 }}
-              whileInView={reduced ? undefined : { opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.4 }}
+              initial={{ opacity: 0, y: 26 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.12 }}
               transition={{ duration: 0.8, ease: silk, delay: index * 0.08 }}
               className="group relative overflow-hidden rounded-sm border border-white/10 bg-white/[0.03] p-6 transition-colors duration-500 hover:border-white/25"
             >

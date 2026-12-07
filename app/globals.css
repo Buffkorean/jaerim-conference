@@ -20,6 +20,8 @@
 html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
+  /* `clip` (not `hidden`) keeps position: sticky working on iOS Safari */
+  overflow-x: clip;
 }
 
 html.lenis-idle {
@@ -30,7 +32,7 @@ body {
   background-color: var(--ivory);
   color: #12202f;
   font-feature-settings: 'kern' 1, 'liga' 1;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 ::selection {
@@ -199,6 +201,132 @@ body {
     linear-gradient(180deg, #0b1e36 0%, #12304f 48%, #0b1e36 100%);
 }
 
+
+/* ---------- richer motion primitives ---------- */
+
+@keyframes marquee-x {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-x 76s linear infinite;
+  will-change: transform;
+}
+
+.marquee-shell:hover .marquee-track,
+.marquee-shell:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.conic-rotate {
+  animation: spin-slow 9s linear infinite;
+}
+
+/* rotating gold ring around a card (kept out of the content layer) */
+.gold-ring {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 2px;
+}
+
+.gold-ring::before {
+  content: '';
+  position: absolute;
+  z-index: 0;
+  inset: -60%;
+  background: conic-gradient(
+    from 0deg,
+    rgba(232, 193, 112, 0.55) 0deg,
+    rgba(255, 246, 214, 1) 40deg,
+    rgba(196, 143, 45, 0.55) 95deg,
+    rgba(127, 163, 196, 0.6) 150deg,
+    rgba(232, 193, 112, 0.45) 215deg,
+    rgba(255, 246, 214, 0.95) 280deg,
+    rgba(196, 143, 45, 0.5) 330deg,
+    rgba(232, 193, 112, 0.55) 360deg
+  );
+  animation: spin-slow 12s linear infinite;
+}
+
+.gold-ring > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* animated gradient border on hover for light bento cards */
+.gradient-edge {
+  position: relative;
+}
+
+.gradient-edge::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(130deg, rgba(196, 143, 45, 0.85), rgba(232, 193, 112, 0.25) 38%, rgba(62, 110, 158, 0.55) 70%, rgba(232, 193, 112, 0.9));
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.gradient-edge:hover::after,
+.gradient-edge:focus-visible::after {
+  opacity: 1;
+}
+
+/* soft sheen that crosses a button once in a while */
+.sheen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(100deg, transparent 20%, rgba(255, 255, 255, 0.65) 48%, transparent 76%);
+  transform: translateX(-120%) skewX(-14deg);
+  animation: sheen-sweep 4.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@keyframes sheen-sweep {
+  0%,
+  55% {
+    transform: translateX(-120%) skewX(-14deg);
+  }
+  85%,
+  100% {
+    transform: translateX(130%) skewX(-14deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track,
+  .conic-rotate,
+  .gold-ring::before,
+  .sheen::after {
+    animation: none !important;
+  }
+}
 
 /* Korean display tuning: Hangeul needs tighter tracking and a smaller optical size */
 .ko-type .display-xl {

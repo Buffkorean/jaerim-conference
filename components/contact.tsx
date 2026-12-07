@@ -1,14 +1,14 @@
 'use client'
 
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import { AnimatePresence, motion } from 'framer-motion'
 import { useState } from 'react'
 import { contactEmail } from '@/lib/data'
 import { useLang } from './lang-provider'
-import { cn, Reveal, silk } from './ui'
+import { cn, Reveal, silk, useReducedMotionSafe } from './ui'
 
 export function Contact() {
   const { t } = useLang()
-  const reduced = useReducedMotion()
+  const reduced = useReducedMotionSafe()
   const [sent, setSent] = useState(false)
   const [form, setForm] = useState({ name: '', email: '', message: '' })
 
@@ -133,7 +133,7 @@ export function Contact() {
             <AnimatePresence>
               {sent ? (
                 <motion.div
-                  initial={reduced ? { opacity: 0 } : { opacity: 0, y: 10 }}
+                  initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.45, ease: silk }}

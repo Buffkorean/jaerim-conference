@@ -1,13 +1,26 @@
 'use client'
 
 import { motion, useReducedMotion, type Variants } from 'framer-motion'
-import { useCallback } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 
 export function cn(...values: (string | false | null | undefined)[]) {
   return values.filter(Boolean).join(' ')
 }
 
 export const silk = [0.22, 1, 0.36, 1] as const
+
+/**
+ * Reduced-motion flag that is always `false` on the very first render (server
+ * and hydration), then reflects the user's preference once mounted. Reading
+ * the media query during the first render makes the client markup differ from
+ * the server-rendered HTML and breaks hydration.
+ */
+export function useReducedMotionSafe() {
+  const prefersReduced = useReducedMotion()
+  const [mounted, setMounted] = useState(false)
+  useEffect(() => setMounted(true), [])
+  return mounted ? Boolean(prefersReduced) : false
+}
 
 export const fadeUp: Variants = {
   hidden: { opacity: 0, y: 34, filter: 'blur(6px)' },
@@ -36,7 +49,7 @@ export function Reveal({
   delay = 0,
   y = 34,
   once = true,
-  amount = 0.35,
+  amount = 0.12,
 }: {
   children: React.ReactNode
   className?: string
@@ -45,12 +58,12 @@ export function Reveal({
   once?: boolean
   amount?: number
 }) {
-  const reduced = useReducedMotion()
+  const reduced = useReducedMotionSafe()
   return (
     <motion.div
       className={className}
-      initial={reduced ? undefined : { opacity: 0, y, filter: 'blur(6px)' }}
-      whileInView={reduced ? undefined : { opacity: 1, y: 0, filter: 'blur(0px)' }}
+      initial={{ opacity: 0, y, filter: 'blur(6px)' }}
+      whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
       viewport={{ once, amount }}
       transition={{ duration: 0.9, delay, ease: silk }}
     >
@@ -126,7 +139,7 @@ export function useSpotlight() {
 
 /** Hand-drawn gold underline that draws itself into view. */
 export function BrushUnderline({ className }: { className?: string }) {
-  const reduced = useReducedMotion()
+  const reduced = useReducedMotionSafe()
   return (
     <svg
       viewBox="0 0 420 22"
@@ -140,9 +153,9 @@ export function BrushUnderline({ className }: { className?: string }) {
         stroke="url(#brush)"
         strokeWidth="3.2"
         strokeLinecap="round"
-        initial={(reduced ? { pathLength: 1 } : { pathLength: 0 }) as never}
+        initial={{ pathLength: 0 } as never}
         whileInView={{ pathLength: 1 } as never}
-        viewport={{ once: true, amount: 0.6 }}
+        viewport={{ once: true, amount: 0.12 }}
         transition={{ duration: 1.35, ease: silk, delay: 0.15 }}
       />
       <defs>
