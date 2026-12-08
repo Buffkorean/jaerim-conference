@@ -23,11 +23,10 @@ export function useReducedMotionSafe() {
 }
 
 export const fadeUp: Variants = {
-  hidden: { opacity: 0, y: 34, filter: 'blur(6px)' },
+  hidden: { opacity: 0, y: 34 },
   show: {
     opacity: 1,
     y: 0,
-    filter: 'blur(0px)',
     transition: { duration: 0.9, ease: silk },
   },
 }
@@ -62,8 +61,8 @@ export function Reveal({
   return (
     <motion.div
       className={className}
-      initial={{ opacity: 0, y, filter: 'blur(6px)' }}
-      whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+      initial={{ opacity: 0, y: reduced ? 0 : y }}
+      whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once, amount }}
       transition={{ duration: 0.9, delay, ease: silk }}
     >
@@ -74,40 +73,38 @@ export function Reveal({
 
 /**
  * Dimensional section transition: as a section's content enters the viewport it
- * rises out of depth (rotateX + scale + translateY + opacity), then settles flat.
+ * swings up out of depth and settles flat in the middle of the screen, so the
+ * 3D move actually happens where you can see it (it used to finish off-screen).
  * The transform lives on the content only, so full-bleed section backgrounds
  * never show an edge and sticky/scroll behaviour elsewhere is untouched.
  */
 export function DepthLayer({
   children,
   className,
-  tilt = 4.5,
-  start = 0.72,
+  tilt = 16,
 }: {
   children: React.ReactNode
   className?: string
   tilt?: number
-  start?: number
 }) {
   const ref = useRef<HTMLDivElement>(null)
   const reduced = useReducedMotionSafe()
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', `start ${start}`] })
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 98%', 'start 38%'] })
   const rotateX = useTransform(scrollYProgress, [0, 1], [reduced ? 0 : tilt, 0])
-  const scale = useTransform(scrollYProgress, [0, 1], [reduced ? 1 : 0.965, 1])
-  const y = useTransform(scrollYProgress, [0, 1], [reduced ? 0 : 34, 0])
-  const opacity = useTransform(scrollYProgress, [0, 0.9, 1], [reduced ? 1 : 0.5, 0.94, 1])
+  const scale = useTransform(scrollYProgress, [0, 1], [reduced ? 1 : 0.9, 1])
+  const y = useTransform(scrollYProgress, [0, 1], [reduced ? 0 : 56, 0])
+  const opacity = useTransform(scrollYProgress, [0, 0.55, 1], [reduced ? 1 : 0.22, 0.96, 1])
 
   return (
-    <div ref={ref} className={className} style={{ perspective: '1500px' }}>
+    <div ref={ref} className={className} style={{ perspective: '880px' }}>
       <motion.div
         style={{
           rotateX,
           scale,
           y,
           opacity,
-          transformOrigin: '50% 0%',
+          transformOrigin: '50% 100%',
           transformStyle: 'preserve-3d',
-          willChange: 'transform, opacity',
         }}
       >
         {children}

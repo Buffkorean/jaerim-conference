@@ -17,7 +17,7 @@ export function Discipleship() {
   return (
     <section id="discipleship" className="relative overflow-hidden bg-ivory py-12 md:py-16">
       <div className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-midnight/[0.06] to-transparent" />
-      <div className="pointer-events-none absolute -left-24 top-1/2 h-[420px] w-[420px] rounded-full bg-gold/[0.08] blur-[120px]" />
+      <div className="glow-gold pointer-events-none absolute -left-24 top-1/2 h-[420px] w-[420px]" />
 
       <DepthLayer className="relative">
       <div className="relative mx-auto max-w-[1240px] px-5 md:px-8">

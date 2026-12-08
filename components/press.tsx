@@ -128,7 +128,7 @@ export function Press() {
 
   return (
     <section id="press" className="relative overflow-hidden bg-ivory py-12 md:py-16">
-      <div className="pointer-events-none absolute right-0 top-24 h-[380px] w-[380px] rounded-full bg-sky/[0.07] blur-[120px]" />
+      <div className="glow-sky pointer-events-none absolute right-0 top-24 h-[380px] w-[380px]" />
       <DepthLayer className="relative">
       <div className="relative mx-auto max-w-[1320px] px-5 md:px-10">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">

@@ -144,7 +144,7 @@ export function Archive({ onOpen2026 }: { onOpen2026: () => void }) {
     <section id="archive" className="relative overflow-hidden bg-midnight py-12 text-ivory md:py-16">
       <div className="pointer-events-none absolute inset-0">
         <div className="absolute left-1/2 top-0 h-px w-2/3 -translate-x-1/2 bg-gradient-to-r from-transparent via-gold/30 to-transparent" />
-        <div className="absolute -right-40 bottom-0 h-[520px] w-[520px] rounded-full bg-sky/15 blur-[130px]" />
+        <div className="glow-sky absolute -right-40 bottom-0 h-[520px] w-[520px]" />
       </div>
 
       <DepthLayer className="relative">
@@ -244,7 +244,6 @@ export function Archive({ onOpen2026 }: { onOpen2026: () => void }) {
                           alt={photo.caption}
                           fill
                           sizes="(max-width: 1024px) 92vw, 58vw"
-                          unoptimized
                           className="object-cover transition-transform duration-[1400ms] ease-silk group-hover:scale-[1.05]"
                         />
                       ) : null}
@@ -280,7 +279,7 @@ export function Archive({ onOpen2026 }: { onOpen2026: () => void }) {
                                 : 'border-white/15 opacity-55 hover:opacity-90',
                             )}
                           >
-                            <Image src={thumb.src} alt="" fill sizes="56px" unoptimized className="object-cover" />
+                            <Image src={thumb.src} alt="" fill sizes="56px" loading="lazy" className="object-cover" />
                           </button>
                         ))}
                       </div>
@@ -412,7 +411,7 @@ export function Archive({ onOpen2026 }: { onOpen2026: () => void }) {
                   alt={moment.caption}
                   fill
                   sizes="160px"
-                  unoptimized
+                  loading="lazy"
                   draggable={false}
                   className="pointer-events-none object-cover opacity-80 transition-all duration-500 group-hover:scale-[1.06] group-hover:opacity-100"
                 />

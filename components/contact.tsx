@@ -35,7 +35,7 @@ export function Contact() {
   return (
     <section id="contact" className="relative overflow-hidden bg-ivory py-14 md:py-20">
       <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold/30 to-transparent" />
-      <div className="pointer-events-none absolute -right-24 top-1/3 h-[380px] w-[380px] rounded-full bg-gold/[0.07] blur-[110px]" />
+      <div className="glow-gold pointer-events-none absolute -right-24 top-1/3 h-[380px] w-[380px]" />
 
       <DepthLayer className="relative">
       <div className="relative mx-auto grid max-w-[1240px] gap-10 px-5 md:px-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-14">

@@ -204,6 +204,283 @@ body {
 
 /* ---------- richer motion primitives ---------- */
 
+/* ------------------------------------------------------------------ *
+ * v4 hero scene — skies, clouds, water, rain, light. All gradients and
+ * transforms: no filter: blur() and no images, so it composites on the GPU
+ * and paints in the first frame.
+ * ------------------------------------------------------------------ */
+.sky-warm {
+  background: linear-gradient(
+    180deg,
+    #050f1c 0%,
+    #0b2138 14%,
+    #123650 26%,
+    #1e4f72 38%,
+    #3f7b96 50%,
+    #7d8a83 56%,
+    #c08b52 64%,
+    #e8b774 76%,
+    #fbe4bb 84%,
+    #2d4356 100%
+  );
+}
+
+.sky-storm {
+  background: linear-gradient(
+    180deg,
+    #030c16 0%,
+    #071a2e 22%,
+    #102e4a 42%,
+    #1e425c 58%,
+    #2c5b78 72%,
+    #23415a 84%,
+    #0e2437 100%
+  );
+}
+
+.sky-dawn {
+  background: linear-gradient(
+    180deg,
+    #05121f 0%,
+    #0b2740 20%,
+    #1b4a68 38%,
+    #38708a 50%,
+    #6f8f92 60%,
+    #c9a06a 72%,
+    #edcd96 82%,
+    #fdeec6 88%,
+    #22384c 100%
+  );
+}
+
+.sun-glow {
+  background: radial-gradient(
+    closest-side,
+    rgba(255, 246, 222, 0.6),
+    rgba(255, 214, 150, 0.32) 40%,
+    rgba(255, 186, 110, 0.1) 64%,
+    transparent 78%
+  );
+}
+
+.god-rays {
+  background: linear-gradient(
+    92deg,
+    transparent 0%,
+    rgba(255, 244, 214, 0.16) 18%,
+    rgba(255, 236, 190, 0.34) 34%,
+    rgba(255, 244, 214, 0.1) 52%,
+    transparent 70%
+  );
+}
+
+.cloud-warm {
+  background:
+    radial-gradient(38% 58% at 10% 6%, rgba(255, 238, 208, 0.24), transparent 70%),
+    radial-gradient(30% 44% at 44% -6%, rgba(255, 246, 224, 0.18), transparent 72%),
+    radial-gradient(40% 54% at 82% 4%, rgba(255, 228, 190, 0.2), transparent 70%);
+}
+
+.cloud-storm {
+  background:
+    radial-gradient(46% 62% at 6% -12%, rgba(3, 10, 18, 0.96), transparent 72%),
+    radial-gradient(38% 54% at 38% -16%, rgba(3, 10, 18, 0.92), transparent 74%),
+    radial-gradient(48% 62% at 70% -12%, rgba(4, 12, 22, 0.94), transparent 72%),
+    radial-gradient(32% 46% at 96% -2%, rgba(4, 12, 22, 0.88), transparent 74%);
+}
+
+.bow-mask {
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 62%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 62%, transparent 100%);
+}
+
+.shore-band {
+  background: linear-gradient(180deg, #6a583b 0%, #3b3426 14%, #1a2129 46%, #0a1420 78%, #050d16 100%);
+}
+
+.shore-rim {
+  background: linear-gradient(90deg, transparent, rgba(255, 231, 189, 0.55) 18%, rgba(232, 193, 112, 0.7) 50%, rgba(255, 231, 189, 0.5) 82%, transparent);
+}
+
+.shore-grain {
+  opacity: 0.5;
+  background-image: repeating-linear-gradient(
+    178deg,
+    rgba(255, 236, 200, 0.04) 0px,
+    rgba(255, 236, 200, 0.04) 1px,
+    transparent 1px,
+    transparent 7px
+  );
+}
+
+.shore-haze {
+  background: linear-gradient(180deg, transparent 0%, rgba(255, 226, 178, 0.16) 62%, rgba(255, 216, 160, 0.3) 100%);
+}
+
+.water-body {
+  background: linear-gradient(
+    180deg,
+    rgba(88, 133, 160, 0.85) 0%,
+    #2a4f6d 6%,
+    #17334e 22%,
+    #0d2136 52%,
+    #071626 100%
+  );
+}
+
+.wave-crest {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='22' viewBox='0 0 240 22'%3E%3Cpath d='M0 12c30-9 60-9 90 0s60 9 90 0 60-9 60 0v10H0z' fill='%237fa9c4' fill-opacity='.22'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-size: 240px 22px;
+  animation: wave-drift 13s linear infinite;
+  opacity: 0.7;
+  will-change: background-position;
+}
+
+@keyframes wave-drift {
+  to {
+    background-position: 240px 0;
+  }
+}
+
+.ark-glow {
+  background: radial-gradient(closest-side, rgba(255, 226, 168, 0.5), rgba(232, 193, 112, 0.14) 52%, transparent 76%);
+}
+
+.ark-rock {
+  transform-origin: 50% 92%;
+  animation: ark-rock 7.5s ease-in-out infinite;
+}
+
+@keyframes ark-rock {
+  0%,
+  100% {
+    transform: rotate(-0.75deg) translateY(0);
+  }
+  50% {
+    transform: rotate(0.75deg) translateY(3px);
+  }
+}
+
+.animal-bob {
+  animation: animal-bob 0.95s ease-in-out infinite alternate;
+}
+
+@keyframes animal-bob {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-2px);
+  }
+}
+
+.rain-layer {
+  background-image: repeating-linear-gradient(
+    100deg,
+    rgba(206, 229, 255, 0.42) 0px,
+    rgba(206, 229, 255, 0.42) 1px,
+    transparent 1px,
+    transparent 11px
+  );
+  animation: rain-fall 0.62s linear infinite;
+  will-change: transform;
+}
+
+.rain-layer-fine {
+  background-image: repeating-linear-gradient(
+    98deg,
+    rgba(226, 240, 255, 0.3) 0px,
+    rgba(226, 240, 255, 0.3) 0.7px,
+    transparent 0.7px,
+    transparent 19px
+  );
+  animation: rain-fall-fine 1.15s linear infinite;
+  will-change: transform;
+}
+
+@keyframes rain-fall {
+  to {
+    transform: translate3d(-14px, 132px, 0);
+  }
+}
+
+@keyframes rain-fall-fine {
+  to {
+    transform: translate3d(-10px, 148px, 0);
+  }
+}
+
+/* hero entrance: CSS, so the headline is visible before the JS bundle runs */
+.hero-rise {
+  opacity: 0;
+  animation: hero-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.hero-line {
+  transform: translateY(112%);
+  opacity: 0;
+  animation: hero-line 1.15s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes hero-line {
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.hero-cue {
+  animation: hero-cue 2.4s ease-in-out infinite;
+}
+
+@keyframes hero-cue {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.9;
+  }
+  60% {
+    transform: translateY(18px);
+    opacity: 0.15;
+  }
+}
+
+/* soft static glows — radial gradients instead of 100px+ blur filters */
+.glow-gold {
+  background: radial-gradient(closest-side, rgba(232, 193, 112, 0.13), rgba(232, 193, 112, 0.05) 52%, transparent 76%);
+}
+
+.glow-gold-soft {
+  background: radial-gradient(closest-side, rgba(232, 193, 112, 0.08), rgba(232, 193, 112, 0.03) 55%, transparent 78%);
+}
+
+.glow-sky {
+  background: radial-gradient(closest-side, rgba(62, 110, 158, 0.22), rgba(62, 110, 158, 0.08) 55%, transparent 78%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rain-layer,
+  .rain-layer-fine,
+  .wave-crest,
+  .ark-rock,
+  .animal-bob,
+  .hero-cue {
+    animation: none !important;
+  }
+}
+
 @keyframes marquee-x {
   from {
     transform: translate3d(0, 0, 0);

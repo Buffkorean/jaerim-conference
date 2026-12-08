@@ -13,7 +13,7 @@ export function Footer({ onOpen2026 }: { onOpen2026: () => void }) {
   return (
     <footer className="relative overflow-hidden bg-midnight-deep pt-16 pb-10 text-ivory">
       <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold/25 to-transparent" />
-      <div className="pointer-events-none absolute left-1/2 top-0 h-64 w-[700px] -translate-x-1/2 rounded-full bg-gold/[0.05] blur-[120px]" />
+      <div className="glow-gold-soft pointer-events-none absolute left-1/2 top-0 h-64 w-[700px] -translate-x-1/2" />
 
       <div className="relative mx-auto max-w-[1240px] px-5 md:px-8">
         <div className="grid gap-10 md:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)_minmax(0,0.8fr)]">

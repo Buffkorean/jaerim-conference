@@ -73,7 +73,7 @@ export function Support() {
     <section id="support" className="relative overflow-hidden bg-ivory-warm py-12 md:py-16">
       <div className="pointer-events-none absolute inset-0">
         <div className="absolute left-1/2 top-0 h-px w-2/3 -translate-x-1/2 bg-gradient-to-r from-transparent via-gold/40 to-transparent" />
-        <div className="absolute -left-32 bottom-0 h-[420px] w-[420px] rounded-full bg-gold/[0.08] blur-[110px]" />
+        <div className="glow-gold absolute -left-32 bottom-0 h-[420px] w-[420px]" />
       </div>
 
       <DepthLayer className="relative">

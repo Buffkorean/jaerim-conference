@@ -37,14 +37,14 @@
     ".nextb21/types/**/*.ts",
     ".nextb22/types/**/*.ts",
     ".nextb23/types/**/*.ts",
+    ".nextb24/types/**/*.ts",
     ".nextb3/types/**/*.ts",
     ".nextb4/types/**/*.ts",
     ".nextb5/types/**/*.ts",
     ".nextb6/types/**/*.ts",
     ".nextb9/types/**/*.ts",
     ".nextv/types/**/*.ts",
-    "next-env.d.ts",
-    ".nextb24/types/**/*.ts"
+    "next-env.d.ts"
   ],
   "exclude": [
     "node_modules"

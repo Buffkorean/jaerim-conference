@@ -44,8 +44,8 @@ export function Story() {
   return (
     <section id="call" className="relative overflow-hidden bg-midnight text-ivory">
       <div className="pointer-events-none absolute inset-0">
-        <div className="absolute -left-40 top-1/4 h-[520px] w-[520px] rounded-full bg-gold/[0.09] blur-[140px]" />
-        <div className="absolute -right-32 top-10 h-[420px] w-[420px] rounded-full bg-sky/20 blur-[120px]" />
+        <div className="glow-gold absolute -left-40 top-1/4 h-[520px] w-[520px]" />
+        <div className="glow-sky absolute -right-32 top-10 h-[420px] w-[420px]" />
         <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-gold/25 to-transparent" />
       </div>
 

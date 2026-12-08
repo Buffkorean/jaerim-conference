@@ -53,6 +53,14 @@ const en = {
     ctaSecondary: 'Walk through the archive',
     scroll: 'Scroll to begin',
     posterAlt: 'JAERIM Conference 2027 poster — A call to build for eternity',
+    story: {
+      hint: 'Scroll to follow the story',
+      acts: [
+        { label: 'Two by two', text: 'The animals come aboard' },
+        { label: 'The rain', text: 'The waters rise and lift the ark' },
+        { label: 'The covenant', text: 'The bow in the clouds' },
+      ],
+    },
   },
   countdown: {
     eyebrow: 'Until the call',
@@ -387,6 +395,14 @@ const ko: typeof en = {
     ctaSecondary: '아카이브 둘러보기',
     scroll: '아래로 내려 시작하기',
     posterAlt: '재림성회 2027 포스터 — 영원을 향한 부르심',
+    story: {
+      hint: '스크롤하며 이야기를 따라가세요',
+      acts: [
+        { label: '둘씩', text: '짐승들이 배로 올라갑니다' },
+        { label: '비', text: '물이 차오르고 배가 떠오릅니다' },
+        { label: '언약', text: '구름 속의 무지개' },
+      ],
+    },
   },
   countdown: {
     eyebrow: '부르심까지',

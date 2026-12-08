@@ -66,7 +66,7 @@ export function Social() {
     <section id="connect" className="relative overflow-hidden bg-midnight py-12 text-ivory md:py-16">
       <div className="pointer-events-none absolute inset-0">
         <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold/25 to-transparent" />
-        <div className="absolute left-1/2 top-1/2 h-[420px] w-[680px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-gold/[0.06] blur-[140px]" />
+        <div className="glow-gold-soft absolute left-1/2 top-1/2 h-[420px] w-[680px] -translate-x-1/2 -translate-y-1/2" />
       </div>
 
       <DepthLayer className="relative">

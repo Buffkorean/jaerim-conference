@@ -13,6 +13,24 @@ type LangContextValue = {
 
 const LangContext = createContext<LangContextValue | null>(null)
 
+const KOREAN_FONTS =
+  'https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500&family=Noto+Serif+KR:wght@300;400;600&display=swap'
+
+/**
+ * Korean web fonts are only fetched once someone actually reads the Korean
+ * site: the English page (the default) loads no Korean glyphs at all, which
+ * keeps the first screen to instant paint + a small JS bundle.
+ */
+function loadKoreanFonts() {
+  if (typeof document === 'undefined') return
+  if (document.getElementById('jaerim-kr-fonts')) return
+  const link = document.createElement('link')
+  link.id = 'jaerim-kr-fonts'
+  link.rel = 'stylesheet'
+  link.href = KOREAN_FONTS
+  document.head.appendChild(link)
+}
+
 export function LangProvider({ children }: { children: React.ReactNode }) {
   const [lang, setLangState] = useState<Lang>('en')
 
@@ -27,6 +45,7 @@ export function LangProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     document.documentElement.lang = lang === 'ko' ? 'ko' : 'en'
+    if (lang === 'ko') loadKoreanFonts()
     try {
       window.localStorage.setItem('jaerim-lang', lang)
     } catch {
