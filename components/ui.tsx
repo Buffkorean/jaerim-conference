@@ -1,7 +1,7 @@
 'use client'
 
-import { motion, useReducedMotion, type Variants } from 'framer-motion'
-import { useCallback, useEffect, useState } from 'react'
+import { motion, useReducedMotion, useScroll, useTransform, type Variants } from 'framer-motion'
+import { useCallback, useEffect, useRef, useState } from 'react'
 
 export function cn(...values: (string | false | null | undefined)[]) {
   return values.filter(Boolean).join(' ')
@@ -69,6 +69,50 @@ export function Reveal({
     >
       {children}
     </motion.div>
+  )
+}
+
+/**
+ * Dimensional section transition: as a section's content enters the viewport it
+ * rises out of depth (rotateX + scale + translateY + opacity), then settles flat.
+ * The transform lives on the content only, so full-bleed section backgrounds
+ * never show an edge and sticky/scroll behaviour elsewhere is untouched.
+ */
+export function DepthLayer({
+  children,
+  className,
+  tilt = 4.5,
+  start = 0.72,
+}: {
+  children: React.ReactNode
+  className?: string
+  tilt?: number
+  start?: number
+}) {
+  const ref = useRef<HTMLDivElement>(null)
+  const reduced = useReducedMotionSafe()
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', `start ${start}`] })
+  const rotateX = useTransform(scrollYProgress, [0, 1], [reduced ? 0 : tilt, 0])
+  const scale = useTransform(scrollYProgress, [0, 1], [reduced ? 1 : 0.965, 1])
+  const y = useTransform(scrollYProgress, [0, 1], [reduced ? 0 : 34, 0])
+  const opacity = useTransform(scrollYProgress, [0, 0.9, 1], [reduced ? 1 : 0.5, 0.94, 1])
+
+  return (
+    <div ref={ref} className={className} style={{ perspective: '1500px' }}>
+      <motion.div
+        style={{
+          rotateX,
+          scale,
+          y,
+          opacity,
+          transformOrigin: '50% 0%',
+          transformStyle: 'preserve-3d',
+          willChange: 'transform, opacity',
+        }}
+      >
+        {children}
+      </motion.div>
+    </div>
   )
 }
 

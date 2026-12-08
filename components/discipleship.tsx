@@ -4,6 +4,7 @@ import { motion, useScroll, useTransform } from 'framer-motion'
 import { useRef } from 'react'
 import { useLang } from './lang-provider'
 import { cn, SectionHeading, silk, useSpotlight, useReducedMotionSafe } from './ui'
+import { DepthLayer } from './ui'
 
 export function Discipleship() {
   const { t } = useLang()
@@ -14,10 +15,11 @@ export function Discipleship() {
   const onMouseMove = useSpotlight()
 
   return (
-    <section id="discipleship" className="relative overflow-hidden bg-ivory py-20 md:py-28">
+    <section id="discipleship" className="relative overflow-hidden bg-ivory py-12 md:py-16">
       <div className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-midnight/[0.06] to-transparent" />
       <div className="pointer-events-none absolute -left-24 top-1/2 h-[420px] w-[420px] rounded-full bg-gold/[0.08] blur-[120px]" />
 
+      <DepthLayer className="relative">
       <div className="relative mx-auto max-w-[1240px] px-5 md:px-8">
         <SectionHeading
           eyebrow={t.discipleship.eyebrow}
@@ -25,7 +27,7 @@ export function Discipleship() {
           subtitle={t.discipleship.subtitle}
         />
 
-        <div ref={ref} className="relative mt-10 md:mt-14">
+        <div ref={ref} className="relative mt-8 md:mt-10">
           {/* timeline above the cards: continuous gold flow with a travelling pulse */}
           <div className="pointer-events-none relative mb-6 hidden h-12 lg:block" aria-hidden="true">
             <svg viewBox="0 0 1200 48" className="absolute inset-0 h-full w-full" fill="none" preserveAspectRatio="none">
@@ -145,7 +147,7 @@ export function Discipleship() {
           whileInView={{ opacity: 1 }}
           viewport={{ once: true, amount: 0.12 }}
           transition={{ duration: 1, ease: silk, delay: 0.2 }}
-          className="mt-12 flex flex-col items-center gap-4 text-center"
+          className="mt-10 flex flex-col items-center gap-4 text-center"
         >
           <a
             href="#contact"
@@ -156,6 +158,7 @@ export function Discipleship() {
           </a>
         </motion.div>
       </div>
+      </DepthLayer>
     </section>
   )
 }

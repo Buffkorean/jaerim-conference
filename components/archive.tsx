@@ -7,6 +7,7 @@ import { archiveYears } from '@/lib/data'
 import { useLang } from './lang-provider'
 import { Lightbox } from './lightbox'
 import { cn, silk, useReducedMotionSafe } from './ui'
+import { DepthLayer } from './ui'
 
 export function Archive({ onOpen2026 }: { onOpen2026: () => void }) {
   const { t, lang } = useLang()
@@ -15,6 +16,10 @@ export function Archive({ onOpen2026 }: { onOpen2026: () => void }) {
   const [direction, setDirection] = useState(-1)
   const [photoIndex, setPhotoIndex] = useState(0)
   const [lightbox, setLightbox] = useState<number | null>(null)
+  const [momentLightbox, setMomentLightbox] = useState<number | null>(null)
+  const [stripPaused, setStripPaused] = useState(false)
+  const momentsRef = useRef<HTMLDivElement>(null)
+  const resumeTimer = useRef<number | null>(null)
 
   const stripRef = useRef<HTMLDivElement>(null)
 
@@ -56,12 +61,12 @@ export function Archive({ onOpen2026 }: { onOpen2026: () => void }) {
   const photos = entry.photos
   const photo = photos[Math.min(photoIndex, photos.length - 1)]
 
-  // continuous marquee moments, two per year
+  // every archived photo, in year order, for the swipeable strip
   const moments = useMemo(
     () =>
       archiveYears
-        .flatMap((item) => item.photos.slice(0, 2).map((shot) => ({ ...shot, year: item.year })))
-        .slice(0, 28),
+        .flatMap((item) => item.photos.map((shot) => ({ ...shot, year: item.year })))
+        .slice(0, 60),
     [],
   )
 
@@ -98,13 +103,51 @@ export function Archive({ onOpen2026 }: { onOpen2026: () => void }) {
     [photos.length],
   )
 
+  const pauseStrip = useCallback((resumeAfter = 0) => {
+    setStripPaused(true)
+    if (resumeTimer.current) window.clearTimeout(resumeTimer.current)
+    if (resumeAfter > 0) {
+      resumeTimer.current = window.setTimeout(() => setStripPaused(false), resumeAfter)
+    }
+  }, [])
+
+  useEffect(() => () => {
+    if (resumeTimer.current) window.clearTimeout(resumeTimer.current)
+  }, [])
+
+  const scrollStrip = useCallback((dir: number) => {
+    const el = momentsRef.current
+    if (!el) return
+    const card = el.querySelector<HTMLElement>('[data-moment]')
+    const stepSize = card ? card.offsetWidth + 12 : 160
+    pauseStrip(2200)
+    el.scrollBy({ left: dir * stepSize * 2, behavior: 'smooth' })
+  }, [pauseStrip])
+
+  // gentle auto-rotation: pauses on hover/touch/focus and never blocks manual scrolling
+  useEffect(() => {
+    if (reduced || stripPaused || momentLightbox !== null) return
+    const id = window.setInterval(() => {
+      const el = momentsRef.current
+      if (!el) return
+      const card = el.querySelector<HTMLElement>('[data-moment]')
+      const stepSize = card ? card.offsetWidth + 12 : 160
+      const max = el.scrollWidth - el.clientWidth
+      if (max <= 8) return
+      if (el.scrollLeft >= max - 8) el.scrollTo({ left: 0, behavior: 'smooth' })
+      else el.scrollBy({ left: stepSize, behavior: 'smooth' })
+    }, 4800)
+    return () => window.clearInterval(id)
+  }, [reduced, stripPaused, momentLightbox])
+
   return (
-    <section id="archive" className="relative overflow-hidden bg-midnight py-20 text-ivory md:py-28">
+    <section id="archive" className="relative overflow-hidden bg-midnight py-12 text-ivory md:py-16">
       <div className="pointer-events-none absolute inset-0">
         <div className="absolute left-1/2 top-0 h-px w-2/3 -translate-x-1/2 bg-gradient-to-r from-transparent via-gold/30 to-transparent" />
         <div className="absolute -right-40 bottom-0 h-[520px] w-[520px] rounded-full bg-sky/15 blur-[130px]" />
       </div>
 
+      <DepthLayer className="relative">
       <div className="relative mx-auto max-w-[1320px] px-5 md:px-10">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
@@ -191,7 +234,7 @@ export function Archive({ onOpen2026 }: { onOpen2026: () => void }) {
                   <button
                     type="button"
                     onClick={() => setLightbox(photoIndex)}
-                    className="relative block w-full overflow-hidden rounded-sm border border-white/12 bg-midnight-deep text-left shadow-[0_50px_120px_-50px_rgba(0,0,0,0.9)]"
+                    className="relative block w-full overflow-hidden rounded-sm border border-white/15 bg-midnight-deep text-left shadow-[0_50px_120px_-50px_rgba(0,0,0,0.9)]"
                     aria-label={`${t.archive.gallery}: ${photo?.caption}`}
                   >
                     <div className="relative aspect-[4/3] w-full overflow-hidden bg-midnight-deep">
@@ -297,7 +340,7 @@ export function Archive({ onOpen2026 }: { onOpen2026: () => void }) {
               <button
                 type="button"
                 onClick={() => setLightbox(photoIndex)}
-                className="group flex w-full items-center justify-between rounded-sm border border-white/12 px-4 py-3 text-left text-[11px] uppercase tracking-[0.18em] text-ivory/70 transition-colors hover:border-gold/40 hover:text-ivory"
+                className="group flex w-full items-center justify-between rounded-sm border border-white/15 px-4 py-3 text-left text-[11px] uppercase tracking-[0.18em] text-ivory/70 transition-colors hover:border-gold/40 hover:text-ivory"
               >
                 {t.archive.gallery}
                 <span className="flex items-center gap-2 text-gold-pale/80">
@@ -324,7 +367,7 @@ export function Archive({ onOpen2026 }: { onOpen2026: () => void }) {
                     href="https://www.youtube.com/watch?v=d93nzLd1SPM"
                     target="_blank"
                     rel="noreferrer"
-                    className="flex w-full items-center justify-between rounded-sm border border-white/12 px-4 py-3 text-[11px] uppercase tracking-[0.18em] text-ivory/60 transition-colors hover:border-gold/40 hover:text-ivory"
+                    className="flex w-full items-center justify-between rounded-sm border border-white/15 px-4 py-3 text-[11px] uppercase tracking-[0.18em] text-ivory/60 transition-colors hover:border-gold/40 hover:text-ivory"
                   >
                     {t.archive.watch}
                     <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="currentColor" aria-hidden="true">
@@ -339,34 +382,84 @@ export function Archive({ onOpen2026 }: { onOpen2026: () => void }) {
           </div>
         </div>
 
-        {/* continuous marquee of conference moments */}
-        <div className="marquee-shell relative mt-10 overflow-hidden rounded-sm border border-white/10 bg-white/[0.02] py-4 md:mt-14">
-          <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-midnight to-transparent md:w-24" />
-          <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-midnight to-transparent md:w-24" />
-          <div className="marquee-track gap-3 px-3">
-            {[...moments, ...moments].map((moment, index) => (
-              <figure
+        {/* photo strip — native horizontal scroll with snap; tap a photo for full screen */}
+        <div className="relative mt-8 rounded-sm border border-white/10 bg-white/[0.02] md:mt-10">
+          <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-10 bg-gradient-to-r from-midnight to-transparent md:w-16" />
+          <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-10 bg-gradient-to-l from-midnight to-transparent md:w-16" />
+          <div
+            ref={momentsRef}
+            role="region"
+            aria-label={t.archive.gallery}
+            className="no-scrollbar flex snap-x snap-mandatory gap-3 overflow-x-auto overscroll-x-contain scroll-smooth px-3 py-4 touch-pan-x"
+            onPointerEnter={() => pauseStrip()}
+            onPointerLeave={() => pauseStrip(1500)}
+            onTouchStart={() => pauseStrip()}
+            onTouchEnd={() => pauseStrip(3500)}
+            onFocus={() => pauseStrip()}
+            onBlur={() => pauseStrip(2000)}
+          >
+            {moments.map((moment, index) => (
+              <button
+                type="button"
+                data-moment
                 key={`${moment.src}-${index}`}
-                className="relative h-24 w-32 shrink-0 overflow-hidden rounded-[2px] border border-white/10 md:h-28 md:w-40"
+                onClick={() => setMomentLightbox(index)}
+                aria-label={`${t.archive.gallery}: ${moment.caption}`}
+                className="group relative h-24 w-32 shrink-0 snap-start overflow-hidden rounded-[2px] border border-white/10 transition-colors duration-300 hover:border-gold/50 focus-visible:border-gold-pale md:h-28 md:w-40"
               >
                 <Image
                   src={moment.src}
-                  alt=""
+                  alt={moment.caption}
                   fill
                   sizes="160px"
                   unoptimized
-                  className="object-cover opacity-75 transition-opacity duration-500 hover:opacity-100"
+                  draggable={false}
+                  className="pointer-events-none object-cover opacity-80 transition-all duration-500 group-hover:scale-[1.06] group-hover:opacity-100"
                 />
-                <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-midnight/90 to-transparent px-2 pb-1 pt-4 text-[8px] uppercase tracking-[0.18em] text-gold-pale/80">
+                <span className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-midnight/90 to-transparent px-2 pb-1 pt-4 text-left text-[8px] uppercase tracking-[0.18em] text-gold-pale/80">
                   {moment.year}
                 </span>
-              </figure>
+                <span className="pointer-events-none absolute inset-0 flex items-center justify-center bg-midnight/25 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-midnight/60 ring-1 ring-white/40 backdrop-blur">
+                    <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 text-ivory" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
+                      <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                  </span>
+                </span>
+              </button>
             ))}
+          </div>
+
+          <div className="flex items-center justify-between gap-3 px-3 pb-3">
+            <p className="text-[9px] uppercase tracking-[0.2em] text-ivory/35">{t.archive.swipe}</p>
+            <div className="flex shrink-0 items-center gap-1.5">
+              <button
+                type="button"
+                onClick={() => scrollStrip(-1)}
+                aria-label={t.archive.prev}
+                className="flex h-8 w-8 items-center justify-center rounded-full border border-white/15 text-ivory/70 transition-colors hover:border-gold/50 hover:text-ivory"
+              >
+                <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.6">
+                  <path d="M15 5l-7 7 7 7" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </button>
+              <button
+                type="button"
+                onClick={() => scrollStrip(1)}
+                aria-label={t.archive.next}
+                className="flex h-8 w-8 items-center justify-center rounded-full border border-white/15 text-ivory/70 transition-colors hover:border-gold/50 hover:text-ivory"
+              >
+                <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.6">
+                  <path d="M9 5l7 7-7 7" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </button>
+            </div>
           </div>
         </div>
 
         <p className="mt-8 text-[10px] uppercase tracking-[0.24em] text-ivory/30">{t.archive.hint}</p>
       </div>
+      </DepthLayer>
 
       {lightbox !== null ? (
         <Lightbox
@@ -377,6 +470,15 @@ export function Archive({ onOpen2026 }: { onOpen2026: () => void }) {
             setPhotoIndex(next)
           }}
           onClose={() => setLightbox(null)}
+        />
+      ) : null}
+
+      {momentLightbox !== null ? (
+        <Lightbox
+          images={moments}
+          index={momentLightbox}
+          onIndexChange={setMomentLightbox}
+          onClose={() => setMomentLightbox(null)}
         />
       ) : null}
     </section>

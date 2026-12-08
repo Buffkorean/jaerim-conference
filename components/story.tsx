@@ -4,6 +4,7 @@ import { motion, useMotionValueEvent, useScroll, useSpring, useTransform } from 
 import { useCallback, useRef, useState } from 'react'
 import { useLang } from './lang-provider'
 import { cn, silk, useSpotlight, useReducedMotionSafe } from './ui'
+import { DepthLayer } from './ui'
 
 /**
  * The Call — a continuous Story Deck.
@@ -48,7 +49,8 @@ export function Story() {
         <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-gold/25 to-transparent" />
       </div>
 
-      <div className="relative mx-auto max-w-[1200px] px-5 pb-16 pt-20 md:px-10 md:pb-24 md:pt-28">
+      <DepthLayer className="relative">
+        <div className="relative mx-auto max-w-[1200px] px-5 pb-10 pt-12 md:px-10 md:pb-14 md:pt-16">
         {/* header */}
         <div className="max-w-3xl">
           <motion.p
@@ -102,7 +104,7 @@ export function Story() {
                     'relative rounded-full border px-3 py-1.5 text-[10px] uppercase tracking-[0.2em] transition-all duration-500',
                     on
                       ? 'border-gold/60 bg-gold/15 text-gold-pale'
-                      : 'border-white/12 text-ivory/45 hover:border-white/30 hover:text-ivory/75',
+                      : 'border-white/15 text-ivory/45 hover:border-white/30 hover:text-ivory/75',
                   )}
                 >
                   {String(i + 1).padStart(2, '0')}
@@ -281,6 +283,7 @@ export function Story() {
           </p>
         </div>
       </div>
+      </DepthLayer>
     </section>
   )
 }

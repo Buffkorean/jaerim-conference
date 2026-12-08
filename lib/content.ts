@@ -32,6 +32,14 @@ const en = {
     langLabel: '한국어',
     cta: 'Get updates',
   },
+  register: {
+    label: 'Register',
+    comingSoon: 'Coming soon',
+    open: 'Register now',
+    heroNote: 'Registration opens soon',
+    ariaSoon: 'Registration for JAERIM 2027 is not open yet — leave your details and the office will contact you',
+    ariaOpen: 'Register for JAERIM Conference 2027',
+  },
   hero: {
     eyebrow: 'JAERIM Conference 2027',
     top: 'A call to',
@@ -159,6 +167,7 @@ const en = {
     archive2026body: 'Anchor in Time · November 6–8, 2026 · Sahmyook University',
     open2026: 'Open the 2026 archive',
     watch: 'Watch the 2026 film',
+    swipe: 'Swipe the strip or use the arrows — tap any photo to open it full screen',
   },
   press: {
     eyebrow: 'Press & Ministries',
@@ -167,6 +176,8 @@ const en = {
       'Two decades of reporting, programmes, and partner ministries that tell the JAERIM story — in Korean and in English.',
     open: 'Open',
     pdf: 'PDF',
+    viewAll: 'View all links',
+    showFewer: 'Show fewer links',
   },
   support: {
     eyebrow: 'Monthly Support',
@@ -195,6 +206,26 @@ const en = {
       email: 'Email',
     },
     amtSuffix: 'won',
+    payKakao: 'KakaoPay',
+    payToss: 'Toss',
+    paySoon: 'Direct link coming soon — account number copied',
+    payHint: 'One-tap giving is being set up. Until then, copy the account number and send it from your bank app.',
+    autoGuideOpen: 'How to set up monthly auto-transfer',
+    autoGuideClose: 'Hide the setup guide',
+    autoSteps: [
+      {
+        title: 'Copy the account',
+        body: 'KakaoBank 3333268273851, holder JAERIM. Tap the copy button on this card.',
+      },
+      {
+        title: 'Open your bank app',
+        body: 'In KakaoBank, Toss, or any Korean banking app, go to Transfer (이체) → Auto-transfer (자동이체 등록).',
+      },
+      {
+        title: 'Set your amount and date',
+        body: 'Choose your monthly amount and a date such as the 1st or the 25th. It then sends automatically every month, with no fees.',
+      },
+    ],
   },
   social: {
     eyebrow: 'Stay Connected',
@@ -225,6 +256,11 @@ const en = {
     dateCardValue: 'October 8–11, 2027',
     placeCard: 'Venue',
     placeCardValue: 'To be announced',
+    channelsLabel: 'Talk to a leader',
+    kakaoOpen: 'KakaoTalk Open Chat',
+    whatsapp: 'WhatsApp',
+    whatsappSoon: 'WhatsApp (coming soon)',
+    channelsNote: 'The open chat is the fastest way to reach the conference team — a leader will answer there.',
   },
   footer: {
     tagline: 'Preparing the Bride for the Return of Christ',
@@ -329,6 +365,14 @@ const ko: typeof en = {
     ],
     langLabel: 'English',
     cta: '소식 받기',
+  },
+  register: {
+    label: '등록',
+    comingSoon: '추후 공지',
+    open: '지금 등록하기',
+    heroNote: '등록은 곧 시작됩니다',
+    ariaSoon: '재림성회 2027 등록은 아직 시작되지 않았습니다 — 연락처를 남기시면 사무국에서 안내드립니다',
+    ariaOpen: '재림성회 2027 등록하기',
   },
   hero: {
     eyebrow: '재림성회 2027',
@@ -457,6 +501,7 @@ const ko: typeof en = {
     archive2026body: '시간 속의 닻 · 2026년 11월 6–8일 · 삼육대학교',
     open2026: '2026 아카이브 열기',
     watch: '2026 성회 영상 보기',
+    swipe: '좌우로 밀거나 화살표로 넘기세요 — 사진을 누르면 크게 열립니다',
   },
   press: {
     eyebrow: '언론 · 사역',
@@ -464,6 +509,8 @@ const ko: typeof en = {
     subtitle: '재림성회의 이야기를 전해 온 신문 보도, 자료, 그리고 함께하는 사역들입니다.',
     open: '열기',
     pdf: 'PDF',
+    viewAll: '전체 링크 보기',
+    showFewer: '링크 접기',
   },
   support: {
     eyebrow: '월 후원',
@@ -492,6 +539,26 @@ const ko: typeof en = {
       email: '이메일',
     },
     amtSuffix: '원',
+    payKakao: '카카오페이',
+    payToss: '토스',
+    paySoon: '바로 연결은 준비 중입니다 — 계좌번호를 복사했습니다',
+    payHint: '간편 후원 연결을 준비하고 있습니다. 그동안은 계좌번호를 복사해 은행 앱에서 보내주세요.',
+    autoGuideOpen: '월 자동이체 설정 방법',
+    autoGuideClose: '안내 닫기',
+    autoSteps: [
+      {
+        title: '계좌번호 복사',
+        body: '카카오뱅크 3333268273851, 예금주 JAERIM. 이 카드의 복사 버튼을 눌러주세요.',
+      },
+      {
+        title: '은행 앱 열기',
+        body: '카카오뱅크·토스 등 사용하시는 은행 앱에서 이체 → 자동이체 등록으로 이동합니다.',
+      },
+      {
+        title: '금액과 날짜 정하기',
+        body: '매월 보내실 금액과 날짜(1일이나 25일을 추천합니다)를 정하면 수수료 없이 매달 자동으로 이체됩니다.',
+      },
+    ],
   },
   social: {
     eyebrow: '함께하기',
@@ -521,6 +588,11 @@ const ko: typeof en = {
     dateCardValue: '2027년 10월 8–11일',
     placeCard: '장소',
     placeCardValue: '추후 공지',
+    channelsLabel: '임원에게 바로 문의',
+    kakaoOpen: '카카오톡 오픈채팅',
+    whatsapp: '왓츠앱',
+    whatsappSoon: '왓츠앱 (준비 중)',
+    channelsNote: '오픈채팅이 가장 빠릅니다. 임원이 직접 답변드립니다.',
   },
   footer: {
     tagline: '그리스도의 재림을 위해 신부를 예비합니다',

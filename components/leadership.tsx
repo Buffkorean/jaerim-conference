@@ -1,6 +1,6 @@
 import { leaders2027 } from '@/lib/leadership'
 import { useLang } from './lang-provider'
-import { cn, Reveal, silk, useReducedMotionSafe } from './ui'
+import { cn, Reveal, silk, useReducedMotionSafe, DepthLayer } from './ui'
 import { motion } from 'framer-motion'
 
 export function Leadership({ onOpenCommittee }: { onOpenCommittee: () => void }) {
@@ -8,11 +8,12 @@ export function Leadership({ onOpenCommittee }: { onOpenCommittee: () => void })
   const reduced = useReducedMotionSafe()
 
   return (
-    <section id="leadership" className="relative overflow-hidden bg-ivory-warm py-24 md:py-28">
+    <section id="leadership" className="relative overflow-hidden bg-ivory-warm py-12 md:py-16">
       <div className="pointer-events-none absolute inset-0 opacity-60">
         <div className="absolute right-0 top-0 h-full w-1/2 bg-[radial-gradient(80%_60%_at_100%_0%,rgba(196,143,45,0.12),transparent_70%)]" />
       </div>
-      <div className="relative mx-auto grid max-w-[1240px] gap-14 px-5 md:px-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-20">
+      <DepthLayer className="relative">
+      <div className="relative mx-auto grid max-w-[1240px] gap-10 px-5 md:px-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-14">
         <div>
           <Reveal>
             <p className="eyebrow mb-4 text-gold-dark/80">{t.leadership.eyebrow}</p>
@@ -93,6 +94,7 @@ export function Leadership({ onOpenCommittee }: { onOpenCommittee: () => void })
           })}
         </ul>
       </div>
+      </DepthLayer>
     </section>
   )
 }

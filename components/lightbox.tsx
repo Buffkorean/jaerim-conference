@@ -45,21 +45,23 @@ export function Lightbox({
 
   return (
       <motion.div
-        className="fixed inset-0 z-[90] flex flex-col bg-midnight-deep/92 backdrop-blur-xl"
+        className="fixed inset-0 z-[90] flex flex-col bg-midnight-deep/95 backdrop-blur-xl"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.3 }}
         role="dialog"
         aria-modal="true"
         aria-label={current.caption}
+        onClick={onClose}
       >
-        <div className="flex items-center justify-between px-4 py-4 md:px-8">
+        <div className="flex items-center justify-between px-4 py-4 md:px-8" onClick={(event) => event.stopPropagation()}>
           <span className="eyebrow text-ivory/50">
             {safeIndex + 1} / {total}
           </span>
           <button
             type="button"
             onClick={onClose}
+            autoFocus
             className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-ivory ring-1 ring-white/20 transition-colors hover:bg-white/20"
             aria-label={t.archive.close}
           >
@@ -69,7 +71,10 @@ export function Lightbox({
           </button>
         </div>
 
-        <div className="relative flex flex-1 items-center justify-center px-3 pb-2 md:px-16">
+        <div
+          className="relative flex flex-1 items-center justify-center px-3 pb-2 md:px-16"
+          onClick={(event) => event.stopPropagation()}
+        >
           <AnimatePresence mode="wait">
             <motion.div
               key={current.src}
@@ -77,15 +82,25 @@ export function Lightbox({
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 1.01 }}
               transition={{ duration: 0.45, ease: silk }}
-              className="relative flex h-full w-full items-center justify-center"
+              drag={total > 1 ? 'x' : false}
+              dragConstraints={{ left: 0, right: 0 }}
+              dragElastic={0.16}
+              onDragEnd={(_, info) => {
+                const power = info.offset.x + info.velocity.x * 0.12
+                if (power < -80) next()
+                else if (power > 80) prev()
+              }}
+              style={{ touchAction: 'pan-y' }}
+              className="relative flex h-full w-full cursor-grab items-center justify-center active:cursor-grabbing"
             >
               <Image
                 src={current.src}
                 alt={current.caption}
                 width={current.width ?? 1600}
                 height={current.height ?? 1100}
-                className="max-h-[76vh] w-auto max-w-full object-contain shadow-[0_40px_120px_-40px_rgba(0,0,0,0.9)]"
-                sizes="(max-width: 768px) 96vw, 80vw"
+                draggable={false}
+                className="h-full w-full select-none object-contain drop-shadow-[0_40px_120px_rgba(0,0,0,0.55)]"
+                sizes="(max-width: 768px) 100vw, 90vw"
                 unoptimized
               />
             </motion.div>
@@ -117,10 +132,15 @@ export function Lightbox({
           ) : null}
         </div>
 
-        <div className="px-6 pb-6 text-center md:pb-8">
+        <div className="px-6 pb-6 text-center md:pb-7" onClick={(event) => event.stopPropagation()}>
           <p className="mx-auto max-w-2xl font-body text-xs uppercase tracking-[0.18em] text-ivory/55">
             {current.caption}
           </p>
+          {total > 1 ? (
+            <p className="mt-2 text-[9px] uppercase tracking-[0.22em] text-ivory/25">
+              ← {t.archive.prev} · {t.archive.next} →
+            </p>
+          ) : null}
         </div>
       </motion.div>
   )

@@ -32,13 +32,19 @@
     "**/*.ts",
     "**/*.tsx",
     ".next/types/**/*.ts",
+    ".nextb19/types/**/*.ts",
+    ".nextb20/types/**/*.ts",
+    ".nextb21/types/**/*.ts",
+    ".nextb22/types/**/*.ts",
+    ".nextb23/types/**/*.ts",
     ".nextb3/types/**/*.ts",
     ".nextb4/types/**/*.ts",
     ".nextb5/types/**/*.ts",
     ".nextb6/types/**/*.ts",
+    ".nextb9/types/**/*.ts",
     ".nextv/types/**/*.ts",
     "next-env.d.ts",
-    ".nextb9/types/**/*.ts"
+    ".nextb24/types/**/*.ts"
   ],
   "exclude": [
     "node_modules"

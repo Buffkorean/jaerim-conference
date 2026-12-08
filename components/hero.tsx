@@ -6,7 +6,9 @@ import { useCallback, useRef, useState } from 'react'
 import { useLang } from './lang-provider'
 import { BeamCanvas } from './beam-canvas'
 import { Countdown } from './countdown'
+import { HeroRainbow } from './hero-rainbow'
 import { Lightbox } from './lightbox'
+import { RegisterCta } from './register-cta'
 import { BrushUnderline, Ornament, silk, useReducedMotionSafe } from './ui'
 
 const posterImages = [
@@ -79,6 +81,9 @@ export function Hero() {
       <div className="absolute inset-0 -z-10 bg-gradient-to-b from-midnight/80 via-midnight/10 to-midnight" />
       <div className="absolute inset-0 -z-10 bg-gradient-to-r from-midnight/70 via-transparent to-midnight/40" />
       <BeamCanvas className="absolute inset-0 -z-10 h-full w-full" />
+
+      {/* scroll-driven rainbow over the ark */}
+      <HeroRainbow progress={scrollYProgress} />
 
       {/* volumetric sun sweep + slow light rotation (pure CSS/motion, no canvas cost) */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
@@ -181,25 +186,7 @@ export function Hero() {
               transition={{ duration: 1, ease: silk, delay: 1.35 }}
               className="mt-8 flex flex-wrap items-center gap-3"
             >
-              <motion.a
-                href="#contact"
-                whileHover={{ scale: 1.03 }}
-                whileTap={{ scale: 0.97 }}
-                transition={{ type: 'spring', stiffness: 320, damping: 22 }}
-                className="sheen group relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-gold-pale px-6 py-3 text-[11px] font-medium uppercase tracking-[0.2em] text-midnight shadow-[0_18px_40px_-22px_rgba(232,193,112,0.9)] transition-colors duration-300 hover:bg-ivory"
-              >
-                <span className="relative z-10">{t.hero.ctaPrimary}</span>
-                <svg
-                  viewBox="0 0 24 24"
-                  className="relative z-10 h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.6"
-                  aria-hidden="true"
-                >
-                  <path d="M5 12h14M13 5l7 7-7 7" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              </motion.a>
+              <RegisterCta />
               <a
                 href="#archive"
                 className="inline-flex items-center gap-2 rounded-full border border-white/20 px-6 py-3 text-[11px] font-medium uppercase tracking-[0.2em] text-ivory/80 backdrop-blur transition-all duration-300 hover:border-gold/60 hover:text-ivory"
