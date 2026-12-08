@@ -33,7 +33,7 @@ export function Contact() {
     'w-full rounded-sm border border-midnight/15 bg-ivory-paper px-4 py-3 text-sm text-midnight outline-none transition-colors placeholder:text-midnight/30 focus:border-gold/70'
 
   return (
-    <section id="contact" className="relative overflow-hidden bg-ivory py-14 md:py-20">
+    <section id="contact" className="seam-top seam-dark relative overflow-hidden bg-ivory py-14 md:py-20">
       <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold/30 to-transparent" />
       <div className="glow-gold pointer-events-none absolute -right-24 top-1/3 h-[380px] w-[380px]" />
 

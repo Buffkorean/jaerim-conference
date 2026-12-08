@@ -94,10 +94,12 @@ export function Press() {
         href={isPdf ? '/assets/2016-jaerim-programme.pdf' : link.url}
         target="_blank"
         rel="noreferrer"
-        initial={reduced ? false : { opacity: 0, y: 10 }}
+        initial={reduced ? false : { opacity: 0, y: 14 }}
         whileInView={reduced ? undefined : { opacity: 1, y: 0 }}
+        whileHover={reduced ? undefined : { y: -2, x: 3 }}
+        whileTap={reduced ? undefined : { scale: 0.985 }}
         viewport={{ once: true, amount: 0.4 }}
-        transition={{ duration: 0.4, ease: silk, delay: Math.min(index, 6) * 0.02 }}
+        transition={{ type: 'spring', stiffness: 240, damping: 22, mass: 0.5, delay: Math.min(index, 6) * 0.025 }}
         className="group flex items-center gap-3 rounded-sm border border-midnight/10 bg-ivory-paper/70 px-4 py-3 transition-colors duration-300 hover:border-gold/50 hover:bg-ivory-paper focus-visible:border-gold/60"
       >
         <span className="w-6 shrink-0 text-[9px] tabular-nums tracking-[0.12em] text-gold-dark/60">
@@ -127,7 +129,7 @@ export function Press() {
   }
 
   return (
-    <section id="press" className="relative overflow-hidden bg-ivory py-12 md:py-16">
+    <section id="press" className="seam-top seam-dark relative overflow-hidden bg-ivory py-12 md:py-16">
       <div className="glow-sky pointer-events-none absolute right-0 top-24 h-[380px] w-[380px]" />
       <DepthLayer className="relative">
       <div className="relative mx-auto max-w-[1320px] px-5 md:px-10">

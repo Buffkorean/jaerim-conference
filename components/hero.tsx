@@ -60,7 +60,7 @@ export function Hero() {
   }, [])
 
   const { scrollYProgress } = useScroll({ target: containerRef, offset: ['start start', 'end end'] })
-  const p = useSpring(scrollYProgress, { stiffness: 220, damping: 42, restDelta: 0.0005 })
+  const p = useSpring(scrollYProgress, { stiffness: 70, damping: 24, mass: 0.4, restDelta: 0.0004 })
   const final = useMotionValue(1)
   const q: MotionValue<number> = reduced ? final : p
 

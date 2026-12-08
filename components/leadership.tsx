@@ -60,10 +60,12 @@ export function Leadership({ onOpenCommittee }: { onOpenCommittee: () => void })
             return (
               <motion.li
                 key={role}
-                initial={{ opacity: 0, x: 24 }}
-                whileInView={{ opacity: 1, x: 0 }}
+                initial={reduced ? false : { opacity: 0, x: 30 }}
+                whileInView={reduced ? undefined : { opacity: 1, x: 0 }}
+                whileHover={reduced ? undefined : { x: 8 }}
+                whileTap={reduced ? undefined : { scale: 0.99 }}
                 viewport={{ once: true, amount: 0.12 }}
-                transition={{ duration: 0.7, ease: silk, delay: index * 0.06 }}
+                transition={{ type: 'spring', stiffness: 190, damping: 20, mass: 0.5, delay: index * 0.05 }}
                 className="group relative flex items-center justify-between gap-4 py-4"
               >
                 <span className="pointer-events-none absolute inset-y-0 left-0 w-0 bg-gold/[0.06] transition-all duration-500 group-hover:w-full" />

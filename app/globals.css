@@ -457,6 +457,29 @@ body {
   }
 }
 
+/* chapter seams: each section opens with a short gradient of the tone it came
+   from, so a dark chapter dissolves into a light one instead of cutting */
+.seam-top::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 150px;
+  pointer-events: none;
+  background: linear-gradient(180deg, var(--seam-color, #0b1e36) 0%, rgba(11, 30, 54, 0) 100%);
+  opacity: var(--seam-opacity, 0.5);
+}
+
+.seam-dark {
+  --seam-color: #0b1e36;
+  --seam-opacity: 0.45;
+}
+
+.seam-light {
+  --seam-color: #f3ece0;
+  --seam-opacity: 0.4;
+}
+
 /* soft static glows — radial gradients instead of 100px+ blur filters */
 .glow-gold {
   background: radial-gradient(closest-side, rgba(232, 193, 112, 0.13), rgba(232, 193, 112, 0.05) 52%, transparent 76%);

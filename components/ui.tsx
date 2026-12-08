@@ -1,6 +1,6 @@
 'use client'
 
-import { motion, useReducedMotion, useScroll, useTransform, type Variants } from 'framer-motion'
+import { motion, useReducedMotion, useScroll, useSpring, useTransform, type Variants } from 'framer-motion'
 import { useCallback, useEffect, useRef, useState } from 'react'
 
 export function cn(...values: (string | false | null | undefined)[]) {
@@ -90,10 +90,12 @@ export function DepthLayer({
   const ref = useRef<HTMLDivElement>(null)
   const reduced = useReducedMotionSafe()
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start 98%', 'start 38%'] })
-  const rotateX = useTransform(scrollYProgress, [0, 1], [reduced ? 0 : tilt, 0])
-  const scale = useTransform(scrollYProgress, [0, 1], [reduced ? 1 : 0.9, 1])
-  const y = useTransform(scrollYProgress, [0, 1], [reduced ? 0 : 56, 0])
-  const opacity = useTransform(scrollYProgress, [0, 0.55, 1], [reduced ? 1 : 0.22, 0.96, 1])
+  // spring-smoothed so the swing glides with the scroll instead of stepping with it
+  const eased = useSpring(scrollYProgress, { stiffness: 120, damping: 26, mass: 0.35, restDelta: 0.0005 })
+  const rotateX = useTransform(eased, [0, 1], [reduced ? 0 : tilt, 0])
+  const scale = useTransform(eased, [0, 1], [reduced ? 1 : 0.9, 1])
+  const y = useTransform(eased, [0, 1], [reduced ? 0 : 56, 0])
+  const opacity = useTransform(eased, [0, 0.55, 1], [reduced ? 1 : 0.22, 0.96, 1])
 
   return (
     <div ref={ref} className={className} style={{ perspective: '880px' }}>

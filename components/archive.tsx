@@ -141,7 +141,7 @@ export function Archive({ onOpen2026 }: { onOpen2026: () => void }) {
   }, [reduced, stripPaused, momentLightbox])
 
   return (
-    <section id="archive" className="relative overflow-hidden bg-midnight py-12 text-ivory md:py-16">
+    <section id="archive" className="seam-top seam-light relative overflow-hidden bg-midnight py-12 text-ivory md:py-16">
       <div className="pointer-events-none absolute inset-0">
         <div className="absolute left-1/2 top-0 h-px w-2/3 -translate-x-1/2 bg-gradient-to-r from-transparent via-gold/30 to-transparent" />
         <div className="glow-sky absolute -right-40 bottom-0 h-[520px] w-[520px]" />

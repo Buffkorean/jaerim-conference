@@ -2,6 +2,7 @@ node_modules
 .next
 .nextb*
 .nextv
+.nextv4
 out
 .vercel
 qa
