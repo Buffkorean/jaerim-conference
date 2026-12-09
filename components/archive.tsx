@@ -1,12 +1,12 @@
 'use client'
 
-import { AnimatePresence, motion, useTransform } from 'framer-motion'
+import { AnimatePresence, motion, useInView, useTransform } from 'framer-motion'
 import Image from 'next/image'
 import { useCallback, useMemo, useRef, useState } from 'react'
 import { archiveYears } from '@/lib/data'
 import { useLang } from './lang-provider'
 import { Lightbox } from './lightbox'
-import { BracketLink, ClipIn, SectionMark, ToneSeam, cn, useReducedMotionSafe, useScrub } from './ui'
+import { BracketLink, SectionMark, ToneSeam, cn, useReducedMotionSafe, useScrub } from './ui'
 
 export function Archive({ onOpen2026 }: { onOpen2026: () => void }) {
   const { t, lang } = useLang()
@@ -48,6 +48,11 @@ export function Archive({ onOpen2026 }: { onOpen2026: () => void }) {
     const third = Math.ceil(moments.length / 3)
     return [moments.slice(0, third), moments.slice(third, third * 2), moments.slice(third * 2)]
   }, [moments])
+
+  // The wall's photographs mount only as the section comes within a screen, then
+  // load eagerly together — so it is never a row of empty frames when you arrive,
+  // and the first paint is not asked to fetch 26 images.
+  const wallOn = useInView(wallRef, { once: true, margin: '900px 0px 900px 0px' })
 
   const wallProgress = useScrub(wallRef, ['start end', 'end start'], 90, 26)
   const driftA = useTransform(wallProgress, [0, 1], ['2%', '-16%'])
@@ -121,7 +126,7 @@ export function Archive({ onOpen2026 }: { onOpen2026: () => void }) {
               >
                 <span className="print print-lift frame relative block aspect-[4/5] w-full">
                   {photo ? (
-                    <Image src={photo.src} alt={photo.caption} fill sizes="(max-width: 768px) 92vw, 52vw" className="object-cover" />
+                    <Image src={photo.src} alt={photo.caption} fill sizes="(max-width: 768px) 92vw, 52vw" loading="eager" className="object-cover" />
                   ) : null}
                 </span>
               </motion.button>
@@ -249,32 +254,27 @@ export function Archive({ onOpen2026 }: { onOpen2026: () => void }) {
               className="flex gap-3 md:gap-4"
             >
               {row.map((moment, index) => (
-                <ClipIn
+                <button
                   key={`${moment.src}-${index}`}
-                  className="h-[22vh] w-[34vw] shrink-0 md:h-[30vh] md:w-[19vw]"
-                  innerClassName="h-full w-full"
-                  delay={Math.min(index, 6) * 0.06}
-                  amount={0.1}
+                  type="button"
+                  onClick={() => setMomentLightbox(moments.findIndex((item) => item.src === moment.src && item.year === moment.year))}
+                  className="print print-mat group relative h-[22vh] w-[34vw] shrink-0 border border-paper/10 transition-colors duration-500 hover:border-amber/60 md:h-[30vh] md:w-[19vw]"
+                  aria-label={`${t.archive.gallery}: ${moment.caption}`}
                 >
-                  <button
-                    type="button"
-                    onClick={() => setMomentLightbox(moments.findIndex((item) => item.src === moment.src && item.year === moment.year))}
-                    className="print group relative h-full w-full border border-paper/10 transition-colors duration-500 hover:border-amber/60"
-                    aria-label={`${t.archive.gallery}: ${moment.caption}`}
-                  >
+                  {wallOn ? (
                     <Image
                       src={moment.src}
                       alt={moment.caption}
                       fill
                       sizes="(max-width: 768px) 34vw, 19vw"
-                      loading="lazy"
+                      loading="eager"
                       className="object-cover transition-transform duration-[1400ms] ease-silk group-hover:scale-[1.04]"
                     />
-                    <span className="absolute inset-x-0 bottom-0 z-10 flex items-end justify-between px-2.5 pb-2 text-left">
-                      <span className="label-sm text-paper/80">{moment.year}</span>
-                    </span>
-                  </button>
-                </ClipIn>
+                  ) : null}
+                  <span className="absolute inset-x-0 bottom-0 z-10 flex items-end justify-between px-2.5 pb-2 text-left">
+                    <span className="label-sm text-paper/80">{moment.year}</span>
+                  </span>
+                </button>
               ))}
             </motion.div>
           ))}

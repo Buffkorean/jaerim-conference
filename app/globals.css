@@ -195,6 +195,10 @@ html[lang='ko'] .serif-italic {
   isolation: isolate;
 }
 
+.print-mat {
+  background-color: #15161a;
+}
+
 .print > img,
 .print > span > img {
   filter: saturate(0.96) contrast(1.02);
