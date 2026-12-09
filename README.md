@@ -29,7 +29,7 @@ Deploy with Vercel (Git integration or `vercel --prod`). No environment variable
 | `lib/site-config.ts` | Conference start timestamp (countdown) and the 2027 registration URL slot. |
 | `public/images/` | Optimised photos: `hero-2027.jpg`, `jaerim-2027-poster.jpg`, `jaerim-logo.png`, `speakers/`, `committee/`, `translators/`, `archive/<year>/`. |
 | `public/assets/2016-jaerim-programme.pdf` | The 2016 conference programme, self-hosted. |
-| `components/` | Sections: hero, story, discipleship, leadership, archive, press, support, social, contact, the 2026 archive drawer, nav, lightbox. |
+| `components/` | Sections: hero, story (word-fill intro → pendulum stage → four chapters), discipleship, leadership, archive, press, support, social, contact, the 2026 archive drawer, nav, lightbox. |
 
 ## Dropping in 2027 content
 

@@ -6,6 +6,7 @@ import { useRef, useState } from 'react'
 import { Curtain, useArrive } from './curtain'
 import { useLang } from './lang-provider'
 import { Lightbox } from './lightbox'
+import { PendulumStage } from './pendulum-stage'
 import { IN_VIEW, SectionMark, TrackIn, WordFill, cn, useScrub, useReducedMotionSafe } from './ui'
 
 const POSTER = {
@@ -71,6 +72,9 @@ export function Story() {
               </div>
             </div>
           </div>
+
+          {/* -------------------------------------------- the pendulum stage */}
+          <PendulumStage />
 
           {/* ------------------------------------------------------- chapters */}
           {t.call.chapters.map((chapter, index) => (

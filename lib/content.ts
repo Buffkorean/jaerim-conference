@@ -79,6 +79,16 @@ const en = {
     title: 'A call to build for eternity',
     subtitle:
       'Before the rain, there was a word. Before the ark, there was obedience. JAERIM 2027 is an invitation to hear that word again — and to build.',
+    pendulum: {
+      eyebrow: 'The Questions',
+      hooks: [
+        'Would you build before a single cloud appears?',
+        'Build for years when nobody is watching?',
+        'Obey the plan—without editing a line?',
+        'Build something that outlives your own name?',
+      ],
+      landing: 'Build for eternity.',
+    },
     chapters: [
       {
         kicker: 'Chapter One',
@@ -424,6 +434,16 @@ const ko: typeof en = {
     title: '영원을 향한 부르심',
     subtitle:
       '비가 오기 전에 말씀이 있었고, 방주가 있기 전에 순종이 있었습니다. 재림성회 2027은 그 말씀을 다시 듣고, 다시 짓는 자리입니다.',
+    pendulum: {
+      eyebrow: '네 가지 질문',
+      hooks: [
+        '구름 한 점 없을 때, 지을 수 있나요?',
+        '아무도 보지 않는 세월을 버틸 수 있나요?',
+        '고치지 않고, 명하신 그대로 지을 수 있나요?',
+        '내 이름보다 오래 남을 것을 짓고 있나요?',
+      ],
+      landing: '영원을 향해.',
+    },
     chapters: [
       {
         kicker: '1장',
