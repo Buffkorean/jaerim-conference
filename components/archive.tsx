@@ -1,12 +1,13 @@
 'use client'
 
-import { AnimatePresence, motion, useInView, useTransform } from 'framer-motion'
+import { AnimatePresence, motion, useInView } from 'framer-motion'
 import Image from 'next/image'
 import { useCallback, useMemo, useRef, useState } from 'react'
 import { archiveYears } from '@/lib/data'
 import { useLang } from './lang-provider'
+import { ArchiveRow } from './archive-wall'
 import { Lightbox } from './lightbox'
-import { BracketLink, SectionMark, cn, useReducedMotionSafe, useScrub } from './ui'
+import { BracketLink, SectionMark, cn, useReducedMotionSafe } from './ui'
 
 export function Archive({ onOpen2026 }: { onOpen2026: () => void }) {
   const { t, lang } = useLang()
@@ -40,7 +41,10 @@ export function Archive({ onOpen2026 }: { onOpen2026: () => void }) {
 
   // all 26 archived photographs, in year order
   const moments = useMemo(
-    () => archiveYears.flatMap((item) => item.photos.map((shot) => ({ ...shot, year: item.year }))),
+    () =>
+      archiveYears
+        .flatMap((item) => item.photos.map((shot) => ({ ...shot, year: item.year })))
+        .map((shot, index) => ({ ...shot, index })),
     [],
   )
 
@@ -54,10 +58,8 @@ export function Archive({ onOpen2026 }: { onOpen2026: () => void }) {
   // and the first paint is not asked to fetch 26 images.
   const wallOn = useInView(wallRef, { once: true, margin: '900px 0px 900px 0px' })
 
-  const wallProgress = useScrub(wallRef, ['start end', 'end start'], 90, 26)
-  const driftA = useTransform(wallProgress, [0, 1], ['2%', '-16%'])
-  const driftB = useTransform(wallProgress, [0, 1], ['-16%', '2%'])
-  const driftC = useTransform(wallProgress, [0, 1], ['0%', '-12%'])
+  // the wall keeps travelling while it is on screen, with or without a scroll
+  const wallInView = useInView(wallRef, { margin: '300px 0px 300px 0px' })
 
   return (
     <section id="archive" ref={sectionRef} className="relative overflow-hidden bg-ink text-paper">
@@ -247,39 +249,20 @@ export function Archive({ onOpen2026 }: { onOpen2026: () => void }) {
 
       {/* ------------------------------------------------------ print wall */}
       <div ref={wallRef} className="relative mt-20 overflow-hidden md:mt-28">
-        <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-ink to-transparent md:w-24" />
-        <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-ink to-transparent md:w-24" />
+        <div className="pointer-events-none absolute inset-y-0 left-0 z-20 w-16 bg-gradient-to-r from-ink to-transparent md:w-24" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 z-20 w-16 bg-gradient-to-l from-ink to-transparent md:w-24" />
         <div className="space-y-3 md:space-y-4">
           {rows.map((row, rowIndex) => (
-            <motion.div
+            <ArchiveRow
               key={`row-${rowIndex}`}
-              style={reduced ? undefined : { x: [driftA, driftB, driftC][rowIndex] }}
-              className="flex gap-3 md:gap-4"
-            >
-              {row.map((moment, index) => (
-                <button
-                  key={`${moment.src}-${index}`}
-                  type="button"
-                  onClick={() => setMomentLightbox(moments.findIndex((item) => item.src === moment.src && item.year === moment.year))}
-                  className="print print-mat group relative h-[22vh] w-[34vw] shrink-0 md:h-[30vh] md:w-[19vw]"
-                  aria-label={`${t.archive.gallery}: ${moment.caption}`}
-                >
-                  {wallOn ? (
-                    <Image
-                      src={moment.src}
-                      alt={moment.caption}
-                      fill
-                      sizes="(max-width: 768px) 34vw, 19vw"
-                      loading="eager"
-                      className="object-cover transition-transform duration-[1400ms] ease-silk group-hover:scale-[1.04]"
-                    />
-                  ) : null}
-                  <span className="absolute inset-x-0 bottom-0 z-10 flex items-end justify-between px-2.5 pb-2 text-left">
-                    <span className="label-sm text-paper/80">{moment.year}</span>
-                  </span>
-                </button>
-              ))}
-            </motion.div>
+              items={row}
+              dir={rowIndex === 1 ? -1 : 1}
+              reduced={reduced}
+              active={wallInView}
+              loaded={wallOn}
+              galleryLabel={t.archive.gallery}
+              onOpen={setMomentLightbox}
+            />
           ))}
         </div>
       </div>
