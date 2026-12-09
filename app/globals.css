@@ -182,6 +182,7 @@ html[lang='ko'] .label-sm {
 html[lang='ko'] .serif-italic {
   font-family: var(--font-kr-serif), var(--font-display), serif;
   font-style: normal;
+  font-weight: 600;
   letter-spacing: -0.03em;
 }
 

@@ -1,7 +1,7 @@
 'use client'
 
 import { AnimatePresence, motion } from 'framer-motion'
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { bank, wire } from '@/lib/data'
 import { donationLinks } from '@/lib/site-config'
 import { useLang } from './lang-provider'
@@ -59,6 +59,12 @@ export function Support() {
   }
 
   const formatAmount = (value: number) => value.toLocaleString(lang === 'ko' ? 'ko-KR' : 'en-US')
+
+  // a notice written in one language should not survive a switch
+  useEffect(() => {
+    setPayNotice(null)
+    setCopied(false)
+  }, [lang])
   const highlight = copied || Boolean(payNotice)
 
   return (
