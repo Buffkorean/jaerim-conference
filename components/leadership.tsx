@@ -46,10 +46,11 @@ export function Leadership({ onOpenCommittee }: { onOpenCommittee: () => void })
               return (
                 <motion.li
                   key={role}
-                  initial={reduced ? false : { opacity: 0, x: 26 }}
-                  whileInView={reduced ? undefined : { opacity: 1, x: 0 }}
+                  initial={reduced ? false : { opacity: 0, y: 24, rotateX: 18, scale: 0.94 }}
+                  whileInView={reduced ? undefined : { opacity: 1, y: 0, rotateX: 0, scale: 1 }}
                   viewport={IN_VIEW}
-                  transition={{ type: 'spring', stiffness: 120, damping: 22, mass: 0.6, delay: (index % 5) * 0.05 }}
+                  style={{ transformPerspective: 900, transformOrigin: '50% 100%' }}
+                  transition={{ type: 'spring', stiffness: 120, damping: 22, mass: 0.7, delay: (index % 5) * 0.06 }}
                   className="group relative flex items-baseline justify-between gap-6 py-5 md:py-6"
                 >
                   <span className="flex items-baseline gap-4 md:gap-8">

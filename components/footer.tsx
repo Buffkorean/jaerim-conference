@@ -11,7 +11,7 @@ export function Footer({ onOpen2026 }: { onOpen2026: () => void }) {
   const scrollTop = () => window.scrollTo({ top: 0, behavior: 'smooth' })
 
   return (
-    <footer className="relative overflow-hidden bg-ink text-paper">
+    <footer className="relative z-[50] overflow-hidden bg-ink text-paper">
       <div className="mx-auto max-w-[1440px] px-6 pb-10 pt-20 md:px-12 md:pt-28">
         <div className="grid gap-12 md:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] md:gap-20">
           <div>

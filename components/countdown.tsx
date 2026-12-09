@@ -11,6 +11,7 @@ const TARGET = countdownTarget
 type Parts = { days: number; hours: number; minutes: number; seconds: number }
 
 function diff(): Parts {
+  if (TARGET === null) return { days: 0, hours: 0, minutes: 0, seconds: 0 }
   const delta = TARGET - Date.now()
   if (delta <= 0) return { days: 0, hours: 0, minutes: 0, seconds: 0 }
   const seconds = Math.floor(delta / 1000)
@@ -62,6 +63,16 @@ export function Countdown({ tone = 'dark', compact = false }: { tone?: 'dark' | 
   ]
 
   const reached = parts !== null && parts.days === 0 && parts.hours === 0 && parts.minutes === 0 && parts.seconds === 0
+
+  // No fixed date yet: say so, instead of counting down to a day that may move.
+  if (TARGET === null) {
+    return (
+      <div className="inline-block">
+        <p className={cn('label-sm mb-2', dark ? 'text-paper/35' : 'text-ink/35')}>{t.countdown.eyebrow}</p>
+        <p className={cn('label text-amber', compact ? 'text-[11px]' : 'text-[12px]')}>{t.countdown.tba}</p>
+      </div>
+    )
+  }
 
   return (
     <div className="inline-block">

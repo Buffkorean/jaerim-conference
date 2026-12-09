@@ -275,6 +275,14 @@ html[lang='ko'] .serif-italic {
   }
 }
 
+/* ------------------------------------------------- curtain ------- */
+
+/* A stacked panel casts a short shadow upwards onto the panel it is covering,
+   so the deck reads as separate surfaces without drawing a line. */
+.curtain-edge {
+  box-shadow: 0 -22px 44px -30px rgba(0, 0, 0, 0.55);
+}
+
 /* ------------------------------------------------ utilities ------ */
 
 .hide-scroll {

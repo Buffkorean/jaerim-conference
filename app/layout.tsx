@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     template: '%s · JAERIM',
   },
   description:
-    'JAERIM Conference 2027 · October 8–11, 2027. A call to build for eternity — four days of worship, teaching, and year-long discipleship for young Adventists.',
+    'JAERIM Conference 2027 · Fall 2027. A call to build for eternity — four days of worship, teaching, and year-long discipleship for young Adventists.',
   keywords: [
     'JAERIM',
     '재림성회',
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
   ],
   openGraph: {
     title: 'JAERIM Conference 2027 — A call to build for eternity',
-    description: 'October 8–11, 2027 · JAERIM Conference 2027',
+    description: 'Fall 2027 · JAERIM Conference 2027',
     url: siteUrl,
     siteName: 'JAERIM',
     images: [{ url: '/images/hero-2027.jpg', width: 1672, height: 941, alt: 'JAERIM Conference 2027' }],
@@ -53,7 +53,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'JAERIM Conference 2027 — A call to build for eternity',
-    description: 'October 8–11, 2027 · JAERIM Conference 2027',
+    description: 'Fall 2027 · JAERIM Conference 2027',
     images: ['/images/hero-2027.jpg'],
   },
   alternates: {
@@ -77,8 +77,6 @@ const eventJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Event',
   name: 'JAERIM Conference 2027 — A call to build for eternity',
-  startDate: '2027-10-08T09:00:00+09:00',
-  endDate: '2027-10-11T18:00:00+09:00',
   eventStatus: 'https://schema.org/EventScheduled',
   eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
   description:

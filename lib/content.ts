@@ -12,7 +12,7 @@ const en = {
   meta: {
     title: 'JAERIM Conference 2027 — A call to build for eternity',
     description:
-      'JAERIM Conference 2027 · October 8–11, 2027. A call to build for eternity — four days of worship, teaching, and discipleship for young Adventists, in the spirit of Genesis 7:5.',
+      'JAERIM Conference 2027 · Fall 2027. A call to build for eternity — four days of worship, teaching, and discipleship for young Adventists, in the spirit of Genesis 7:5.',
   },
   nav: {
     brand: 'JAERIM 2027',
@@ -45,7 +45,7 @@ const en = {
     top: 'A call to',
     mid: 'build for',
     bottom: 'eternity',
-    dates: 'October 8–11, 2027',
+    dates: 'Fall 2027',
     venue: 'Venue to be announced',
     scripture: '“And Noah did everything just as God commanded him.”',
     ref: 'Genesis 7:5',
@@ -66,7 +66,8 @@ const en = {
   },
   countdown: {
     eyebrow: 'Until the call',
-    title: 'Countdown to October 8, 2027',
+    title: 'Countdown to Fall 2027',
+    tba: 'Fall 2027 · Dates to be announced',
     days: 'Days',
     hours: 'Hours',
     minutes: 'Minutes',
@@ -113,11 +114,11 @@ const en = {
       },
     ] as Chapter[],
     closing: {
-      eyebrow: 'October 8–11, 2027',
+      eyebrow: 'Fall 2027',
       title: 'Four days to hear it again',
       body:
         'JAERIM gathers young Adventists from across Korea and the world for worship, deep teaching, small-group discipleship, and a year of walking together afterwards. The 2027 conference carries the theme A call to build for eternity. The venue will be announced; the call is already given.',
-      cta: 'Be there in October',
+      cta: 'Be there in the fall',
     },
   },
   discipleship: {
@@ -263,7 +264,7 @@ const en = {
     sentDesc: 'Your email app will open with the message addressed to the JAERIM office.',
     emailCard: 'Email',
     dateCard: 'Conference dates',
-    dateCardValue: 'October 8–11, 2027',
+    dateCardValue: 'Fall 2027 · Dates to be announced',
     placeCard: 'Venue',
     placeCardValue: 'To be announced',
     channelsLabel: 'Talk to a leader',
@@ -283,7 +284,7 @@ const en = {
     eyebrow: '2026 Archive',
     title: 'Anchor in Time',
     subtitle:
-      'JAERIM Conference 2026 · November 6–8, 2026 · Sahmyook University, Seoul. Everything in this panel belongs to the 2026 conference — 2027 runs October 8–11, 2027, venue to be announced.',
+      'JAERIM Conference 2026 · November 6–8, 2026 · Sahmyook University, Seoul. Everything in this panel belongs to the 2026 conference — 2027 runs in fall 2027, with dates and venue to be announced.',
     video: 'The 2026 conference film',
     tabs: {
       overview: 'Theme',
@@ -356,7 +357,7 @@ const ko: typeof en = {
   meta: {
     title: '재림성회 2027 — 영원을 향한 부르심',
     description:
-      '재림성회 JAERIM Conference 2027 · 2027년 10월 8–11일. 영원을 향한 부르심 — 창세기 7:5의 정신으로 모이는 청년 재림 신앙의 자리.',
+      '재림성회 JAERIM Conference 2027 · 2027년 가을. 영원을 향한 부르심 — 창세기 7:5의 정신으로 모이는 청년 재림 신앙의 자리.',
   },
   nav: {
     brand: '재림성회 2027',
@@ -389,7 +390,7 @@ const ko: typeof en = {
     top: '영원을 향한',
     mid: '부르심,',
     bottom: '함께 짓다',
-    dates: '2027년 10월 8–11일',
+    dates: '2027년 가을',
     venue: '장소 추후 공지',
     scripture: '“노아가 여호와께서 자기에게 명령하신 대로 다 준행하였더라”',
     ref: '창세기 7:5',
@@ -410,7 +411,8 @@ const ko: typeof en = {
   },
   countdown: {
     eyebrow: '부르심까지',
-    title: '2027년 10월 8일까지',
+    title: '2027년 가을까지',
+    tba: '2027년 가을 · 날짜 추후 공지',
     days: '일',
     hours: '시간',
     minutes: '분',
@@ -457,11 +459,11 @@ const ko: typeof en = {
       },
     ],
     closing: {
-      eyebrow: '2027년 10월 8–11일',
+      eyebrow: '2027년 가을',
       title: '다시 듣기 위한 나흘',
       body:
         '재림성회는 한국과 세계의 청년 재림 신자들이 함께 예배하고, 깊이 배우고, 소그룹으로 제자훈련하며, 그 후 1년을 함께 걸어가도록 모이는 자리입니다. 2027년 성회의 주제는 ‘영원을 향한 부르심’입니다. 장소는 곧 공지됩니다. 부르심은 이미 주어졌습니다.',
-      cta: '10월에 함께하기',
+      cta: '가을에 함께하기',
     },
   },
   discipleship: {
@@ -605,7 +607,7 @@ const ko: typeof en = {
     sentDesc: '재림성회 사무국 주소로 메일 앱이 열립니다.',
     emailCard: '이메일',
     dateCard: '성회 일정',
-    dateCardValue: '2027년 10월 8–11일',
+    dateCardValue: '2027년 가을 · 날짜 추후 공지',
     placeCard: '장소',
     placeCardValue: '추후 공지',
     channelsLabel: '임원에게 바로 문의',
@@ -625,7 +627,7 @@ const ko: typeof en = {
     eyebrow: '2026 아카이브',
     title: '시간 속의 닻',
     subtitle:
-      '재림성회 2026 · 2026년 11월 6–8일 · 삼육대학교, 서울. 이 패널의 모든 내용은 2026년 성회에 해당합니다. 2027년 성회는 2027년 10월 8–11일이며 장소는 추후 공지됩니다.',
+      '재림성회 2026 · 2026년 11월 6–8일 · 삼육대학교, 서울. 이 패널의 모든 내용은 2026년 성회에 해당합니다. 2027년 성회는 2027년 가을에 열리며 날짜와 장소는 추후 공지됩니다.',
     video: '2026 성회 영상',
     tabs: {
       overview: '주제',

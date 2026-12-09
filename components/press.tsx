@@ -60,7 +60,7 @@ export function Press() {
     { label: lang === 'ko' ? '첫 성회' : 'First conference', value: 2012, note: lang === 'ko' ? '서울' : 'SEOUL' },
     { label: lang === 'ko' ? '지나온 세월' : 'Years of ministry', value: <Counter to={15} suffix="+" />, note: lang === 'ko' ? '년' : 'YEARS' },
     { label: lang === 'ko' ? '기사 · 보도' : 'Articles & press', value: <Counter to={total} />, note: lang === 'ko' ? '건' : 'TOTAL' },
-    { label: lang === 'ko' ? '다음 성회' : 'Next conference', value: 2027, note: lang === 'ko' ? '10월 8–11일' : 'OCT 8–11' },
+    { label: lang === 'ko' ? '다음 성회' : 'Next conference', value: 2027, note: lang === 'ko' ? '2027 가을' : 'FALL 2027' },
   ]
 
   const row = (link: (typeof pressLinks)[number], index: number) => {

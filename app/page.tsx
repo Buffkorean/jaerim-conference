@@ -2,6 +2,7 @@
 
 import { MotionConfig } from 'framer-motion'
 import { useCallback, useState } from 'react'
+import { Curtain } from '@/components/curtain'
 import { LangProvider, useLang } from '@/components/lang-provider'
 import { SiteNav } from '@/components/nav'
 import { Hero } from '@/components/hero'
@@ -41,15 +42,31 @@ export default function Page() {
         <SkipLink />
         <SiteNav onOpen2026={() => open2026('overview')} />
         <main id="main">
-          <Hero />
+          <Curtain tone="ink" z={5} dim={false}>
+            <Hero />
+          </Curtain>
           <Story />
-          <Discipleship />
-          <Leadership onOpenCommittee={() => open2026('committee')} />
-          <Archive onOpen2026={() => open2026('overview')} />
-          <Press />
-          <Support />
-          <Social />
-          <Contact />
+          <Curtain tone="ink" z={15}>
+            <Discipleship />
+          </Curtain>
+          <Curtain tone="paper" z={20}>
+            <Leadership onOpenCommittee={() => open2026('committee')} />
+          </Curtain>
+          <Curtain tone="ink" z={25}>
+            <Archive onOpen2026={() => open2026('overview')} />
+          </Curtain>
+          <Curtain tone="paper" z={30}>
+            <Press />
+          </Curtain>
+          <Curtain tone="ink" z={35}>
+            <Support />
+          </Curtain>
+          <Curtain tone="paper" z={40}>
+            <Social />
+          </Curtain>
+          <Curtain tone="paper" z={45} hold={false}>
+            <Contact />
+          </Curtain>
         </main>
         <Footer onOpen2026={() => open2026('overview')} />
         <Archive2026

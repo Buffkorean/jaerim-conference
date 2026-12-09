@@ -21,7 +21,6 @@ export function Support() {
   const [copied, setCopied] = useState(false)
   const [wireOpen, setWireOpen] = useState(false)
   const [guideOpen, setGuideOpen] = useState(false)
-  const [payNotice, setPayNotice] = useState<string | null>(null)
   const accountRef = useRef<HTMLSpanElement>(null)
 
   const copy = async () => {
@@ -46,26 +45,20 @@ export function Support() {
     window.setTimeout(() => setCopied(false), 2400)
   }
 
-  /** KakaoPay / Toss: open the link when configured, otherwise copy + highlight. */
-  const pay = (url: string, label: string) => {
-    if (url) {
-      window.open(url, '_blank', 'noopener,noreferrer')
-      return
-    }
-    void copy()
-    accountRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' })
-    setPayNotice(`${label} — ${t.support.paySoon}`)
-    window.setTimeout(() => setPayNotice(null), 3600)
-  }
-
   const formatAmount = (value: number) => value.toLocaleString(lang === 'ko' ? 'ko-KR' : 'en-US')
+
+  /** Channels that are actually wired up. Empty links are not shown at all, so
+   *  the section never offers a dot that does nothing. */
+  const payChannels = [
+    { key: 'kakao', label: t.support.payKakao, url: donationLinks.kakaoPayUrl, dot: '#FEE500' },
+    { key: 'toss', label: t.support.payToss, url: donationLinks.tossPayUrl, dot: '#0064FF' },
+  ].filter((channel) => Boolean(channel.url))
 
   // a notice written in one language should not survive a switch
   useEffect(() => {
-    setPayNotice(null)
     setCopied(false)
   }, [lang])
-  const highlight = copied || Boolean(payNotice)
+  const highlight = copied
 
   return (
     <section id="support" className="relative overflow-hidden bg-ink text-paper">
@@ -81,7 +74,7 @@ export function Support() {
             <p className="lede mt-8 max-w-[30rem] text-paper/55">{t.support.desc}</p>
 
             <p className="label-sm mt-12 text-paper/35">{t.support.amountsLabel}</p>
-            <div className="mt-4 flex flex-wrap items-baseline gap-x-4 gap-y-1">
+            <div className="mt-4 flex flex-wrap gap-2.5">
               {t.support.amounts.map((value) => {
                 const active = amount === value
                 return (
@@ -91,26 +84,21 @@ export function Support() {
                     onClick={() => setAmount(active ? null : value)}
                     aria-pressed={active}
                     className={cn(
-                      'relative py-2 pr-6 text-[1.05rem] tabular transition-colors duration-300',
-                      active ? 'text-amber' : 'text-paper/55 hover:text-paper',
+                      'inline-flex items-baseline gap-1.5 rounded-full px-4 py-2.5 text-[0.95rem] tabular transition-colors duration-300',
+                      active
+                        ? 'bg-amber font-semibold text-ink'
+                        : 'bg-paper/10 text-paper/75 hover:bg-paper/20 hover:text-paper',
                     )}
                   >
                     {formatAmount(value)}
-                    <span className={cn('ml-1.5 text-[9px] uppercase tracking-[0.14em]', active ? 'text-amber/70' : 'text-paper/30')}>
+                    <span className={cn('text-[9px] uppercase tracking-[0.14em]', active ? 'text-ink/60' : 'text-paper/35')}>
                       {t.support.amtSuffix}
                     </span>
-                    <span
-                      aria-hidden="true"
-                      className={cn(
-                        'absolute inset-x-0 bottom-0 h-px origin-left bg-amber transition-transform duration-300',
-                        active ? 'scale-x-100' : 'scale-x-0',
-                      )}
-                    />
                   </button>
                 )
               })}
-              <span className="flex items-center text-[0.85rem] text-paper/30">{t.support.anyAmount}</span>
             </div>
+            <p className="mt-3 text-[0.85rem] text-paper/35">{t.support.anyAmount}</p>
 
             {/* auto-transfer guide */}
             <div className="mt-10">
@@ -217,52 +205,22 @@ export function Support() {
               </button>
             </div>
 
-            <div className="mt-6 flex flex-wrap gap-2">
-              {[
-                { key: 'kakao', label: t.support.payKakao, url: donationLinks.kakaoPayUrl, dot: '#FEE500' },
-                { key: 'toss', label: t.support.payToss, url: donationLinks.tossPayUrl, dot: '#0064FF' },
-              ].map((channel) =>
-                channel.url ? (
+            {payChannels.length > 0 ? (
+              <div className="mt-6 flex flex-wrap gap-2">
+                {payChannels.map((channel) => (
                   <a
                     key={channel.key}
                     href={channel.url}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-2.5 px-1 py-2.5 text-[11px] uppercase tracking-[0.16em] text-paper/60 transition-colors hover:text-paper"
+                    className="inline-flex items-center gap-2.5 rounded-full bg-paper/10 px-4 py-2.5 text-[11px] uppercase tracking-[0.16em] text-paper/70 transition-colors hover:bg-paper/20 hover:text-paper"
                   >
                     <span className="block h-1.5 w-1.5 rounded-full" style={{ background: channel.dot }} aria-hidden="true" />
                     {channel.label}
                   </a>
-                ) : (
-                  <button
-                    key={channel.key}
-                    type="button"
-                    onClick={() => pay('', channel.label)}
-                    aria-label={`${channel.label} — ${t.support.paySoon}`}
-                    className="inline-flex items-center gap-2.5 px-1 py-2.5 text-[11px] uppercase tracking-[0.16em] text-paper/60 transition-colors hover:text-paper"
-                  >
-                    <span className="block h-1.5 w-1.5 rounded-full" style={{ background: channel.dot }} aria-hidden="true" />
-                    {channel.label}
-                  </button>
-                ),
-              )}
-            </div>
-
-            <AnimatePresence>
-              {payNotice ? (
-                <motion.p
-                  initial={{ opacity: 0, y: -4 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0 }}
-                  role="status"
-                  className="label-sm mt-3 text-amber/90"
-                >
-                  {payNotice}
-                </motion.p>
-              ) : (
-                <p className="body-copy mt-3 text-[0.8rem] leading-relaxed text-paper/35">{t.support.payHint}</p>
-              )}
-            </AnimatePresence>
+                ))}
+              </div>
+            ) : null}
 
             <p className="body-copy mt-6 text-[0.8rem] text-paper/35">{t.support.note}</p>
 
