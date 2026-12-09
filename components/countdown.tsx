@@ -1,10 +1,10 @@
 'use client'
 
-import { AnimatePresence, motion } from 'framer-motion'
+import { motion } from 'framer-motion'
 import { useEffect, useState } from 'react'
 import { useLang } from './lang-provider'
 import { countdownTarget } from '@/lib/site-config'
-import { cn, useReducedMotionSafe } from './ui'
+import { cn, out5, useReducedMotionSafe } from './ui'
 
 const TARGET = countdownTarget
 
@@ -22,21 +22,22 @@ function diff(): Parts {
   }
 }
 
-function Digit({ value }: { value: string }) {
+function Digit({ value, reduced }: { value: string; reduced: boolean }) {
   return (
-    <span className="relative inline-block h-[1em] w-[0.92em] overflow-hidden text-center align-top sm:w-[1.06em]">
-      <AnimatePresence initial={false} mode="popLayout">
+    <span className="relative inline-block h-[1em] w-[0.62em] overflow-hidden text-center align-top">
+      {reduced ? (
+        <span className="absolute inset-x-0 top-0 block tabular">{value}</span>
+      ) : (
         <motion.span
           key={value}
-          initial={{ y: '70%', opacity: 0, filter: 'blur(5px)' }}
-          animate={{ y: '0%', opacity: 1, filter: 'blur(0px)' }}
-          exit={{ y: '-70%', opacity: 0, filter: 'blur(5px)' }}
-          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-          className="absolute inset-x-0 top-0 block tabular-nums"
+          initial={{ y: '45%', opacity: 0 }}
+          animate={{ y: '0%', opacity: 1 }}
+          transition={{ duration: 0.45, ease: out5 }}
+          className="absolute inset-x-0 top-0 block tabular"
         >
           {value}
         </motion.span>
-      </AnimatePresence>
+      )}
     </span>
   )
 }
@@ -45,6 +46,7 @@ export function Countdown({ tone = 'dark', compact = false }: { tone?: 'dark' | 
   const { t } = useLang()
   const [parts, setParts] = useState<Parts | null>(null)
   const reduced = useReducedMotionSafe()
+  const dark = tone === 'dark'
 
   useEffect(() => {
     setParts(diff())
@@ -59,58 +61,47 @@ export function Countdown({ tone = 'dark', compact = false }: { tone?: 'dark' | 
     { key: 'seconds', label: t.countdown.seconds, pad: 2 },
   ]
 
-  const dark = tone === 'dark'
   const reached = parts !== null && parts.days === 0 && parts.hours === 0 && parts.minutes === 0 && parts.seconds === 0
 
   return (
-    <div
-      className={cn(
-        'inline-flex max-w-full flex-nowrap items-stretch gap-0.5 whitespace-nowrap rounded-2xl p-1 sm:gap-1.5 sm:p-1.5',
-        dark ? 'glass-dark' : 'glass',
-        compact ? 'text-lg' : '',
-      )}
-      role="timer"
-      aria-live="off"
-      aria-label={reached ? t.countdown.reached : t.countdown.title}
-    >
-      {reached ? (
-        <span className={cn('px-4 py-2 text-sm', dark ? 'text-gold-pale' : 'text-midnight')}>
-          {t.countdown.reached}
-        </span>
-      ) : (
-        units.map((unit, index) => (
-          <div key={unit.key} className="flex items-center">
-            {index > 0 ? (
-              <span className={cn('px-0.5 pt-1 text-lg', dark ? 'text-gold/50' : 'text-midnight/25')} aria-hidden="true">
-                :
-              </span>
-            ) : null}
-            <div className="flex flex-col items-center px-1 py-1 sm:px-2">
+    <div className="inline-block">
+      <p className={cn('label-sm mb-2', dark ? 'text-paper/35' : 'text-ink/35')}>{t.countdown.eyebrow}</p>
+      <div
+        role="timer"
+        aria-live="off"
+        aria-label={reached ? t.countdown.reached : t.countdown.title}
+        className={cn('flex items-start', dark ? 'text-paper' : 'text-ink')}
+      >
+        {reached ? (
+          <span className="label-sm py-2 text-amber">{t.countdown.reached}</span>
+        ) : (
+          units.map((unit, index) => (
+            <div
+              key={unit.key}
+              className={cn(
+                'flex flex-col px-3 first:pl-0 sm:px-4',
+                index > 0 && (dark ? 'border-l border-paper/12' : 'border-l border-ink/12'),
+              )}
+            >
               <span
                 className={cn(
-                  'font-display font-light leading-none',
-                  compact ? 'text-xl sm:text-2xl' : 'text-2xl sm:text-3xl md:text-4xl',
-                  dark ? 'text-ivory' : 'text-midnight',
+                  'tabular font-medium leading-none',
+                  compact ? 'text-[1.35rem]' : 'text-[1.6rem] sm:text-[2.1rem]',
                 )}
+                style={{ letterSpacing: '0.01em' }}
               >
                 {parts
-                  ? String(unit.key === 'days' ? parts.days : parts[unit.key]).padStart(unit.pad, '0').split('').map((digit, i) => (
-                      <Digit key={`${unit.key}-${i}`} value={digit} />
-                    ))
+                  ? String(unit.key === 'days' ? parts.days : parts[unit.key])
+                      .padStart(unit.pad, '0')
+                      .split('')
+                      .map((digit, i) => <Digit key={`${unit.key}-${i}`} value={digit} reduced={reduced} />)
                   : String(0).padStart(unit.pad, '0')}
               </span>
-              <span
-                className={cn(
-                  'mt-1.5 text-[8px] font-medium uppercase tracking-[0.22em]',
-                  dark ? 'text-ivory/45' : 'text-midnight/45',
-                )}
-              >
-                {unit.label}
-              </span>
+              <span className={cn('label-sm mt-1.5', dark ? 'text-paper/35' : 'text-ink/35')}>{unit.label}</span>
             </div>
-          </div>
-        ))
-      )}
+          ))
+        )}
+      </div>
     </div>
   )
 }

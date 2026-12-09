@@ -1,50 +1,68 @@
 import type { Config } from 'tailwindcss'
 
+/**
+ * v5 palette — three values only.
+ * ink   #0A0B0C  (base, dark chapters)
+ * paper #F2EEE6  (light chapters)
+ * amber #C9A24B  (one accent: hairlines, an italic word, one filled button)
+ *
+ * `midnight` / `gold` / `ivory` stay as aliases of the same three so no stray
+ * class can paint a fourth colour.
+ */
 const config: Config = {
   content: ['./app/**/*.{ts,tsx}', './components/**/*.{ts,tsx}', './lib/**/*.{ts,tsx}'],
   theme: {
     extend: {
       colors: {
+        ink: {
+          DEFAULT: '#0A0B0C',
+          soft: '#111214',
+          line: '#1E2023',
+          deep: '#060708',
+        },
+        paper: {
+          DEFAULT: '#F2EEE6',
+          deep: '#E7E1D3',
+          warm: '#EAE4D8',
+          paper: '#F6F3EC',
+        },
+        amber: {
+          DEFAULT: '#C9A24B',
+          soft: '#DCC084',
+          deep: '#A5812F',
+        },
+        // aliases — same three values
         midnight: {
-          DEFAULT: '#0B1E36',
-          deep: '#081626',
-          soft: '#0D2440',
-          line: '#1B3555',
+          DEFAULT: '#0A0B0C',
+          deep: '#060708',
+          soft: '#111214',
+          line: '#1E2023',
         },
         gold: {
-          DEFAULT: '#C48F2D',
-          light: '#D4A148',
-          pale: '#E8C170',
-          dark: '#9C6F1F',
+          DEFAULT: '#C9A24B',
+          pale: '#DCC084',
+          dark: '#A5812F',
+          light: '#DCC084',
         },
         ivory: {
-          DEFAULT: '#FAF7F0',
-          warm: '#F3ECE0',
-          paper: '#FFFDF8',
+          DEFAULT: '#F2EEE6',
+          warm: '#EAE4D8',
+          paper: '#F6F3EC',
         },
-        sky: {
-          DEFAULT: '#3E6E9E',
-          pale: '#7FA3C4',
-          deep: '#274B70',
-        },
-        ink: '#12202F',
+        inktext: '#0A0B0C',
       },
       fontFamily: {
-        display: ['var(--font-display)', 'var(--font-kr-serif)', 'serif'],
+        sans: ['var(--font-body)', 'var(--font-kr-sans)', 'system-ui', 'sans-serif'],
         body: ['var(--font-body)', 'var(--font-kr-sans)', 'system-ui', 'sans-serif'],
-      },
-      letterSpacing: {
-        widest2: '0.32em',
+        display: ['var(--font-body)', 'var(--font-kr-sans)', 'system-ui', 'sans-serif'],
+        serif: ['var(--font-display)', 'var(--font-kr-serif)', 'Times New Roman', 'serif'],
       },
       transitionTimingFunction: {
         silk: 'cubic-bezier(0.22, 1, 0.36, 1)',
+        out5: 'cubic-bezier(0.16, 1, 0.3, 1)',
       },
-      boxShadow: {
-        glass: 'inset 0 1px 1px rgb(255 255 255 / 35%), 0 20px 60px -25px rgb(8 22 38 / 55%)',
-        card: '0 30px 70px -40px rgb(8 22 38 / 45%)',
-      },
-      backgroundImage: {
-        'gold-line': 'linear-gradient(90deg, transparent, #C48F2D, transparent)',
+      screens: {
+        xs: '420px',
       },
     },
   },

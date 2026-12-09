@@ -2,15 +2,29 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ------------------------------------------------------------------ *
+ * v5 — type-led editorial.  Three values only:
+ *   ink #0A0B0C · paper #F2EEE6 · amber #C9A24B
+ * No blur filters, no backdrop filters, no glows, no gradients as
+ * decoration. Every image is treated as a warm duotone print.
+ * ------------------------------------------------------------------ */
+
 :root {
-  --navy: #0b1e36;
-  --navy-deep: #081626;
-  --gold: #c48f2d;
-  --gold-pale: #e8c170;
-  --ivory: #faf7f0;
-  --ivory-warm: #f3ece0;
-  --sky: #3e6e9e;
-  --shell: 1240px;
+  --ink: #0a0b0c;
+  --paper: #f2eee6;
+  --amber: #c9a24b;
+  --shell: 1440px;
+  --gut: 24px;
+  --line-dark: rgba(242, 238, 230, 0.14);
+  --line-dark-strong: rgba(242, 238, 230, 0.3);
+  --line-light: rgba(10, 11, 12, 0.14);
+  --line-light-strong: rgba(10, 11, 12, 0.32);
+}
+
+@screen md {
+  :root {
+    --gut: 48px;
+  }
 }
 
 * {
@@ -22,163 +36,307 @@ html {
   -webkit-text-size-adjust: 100%;
   /* `clip` (not `hidden`) keeps position: sticky working on iOS Safari */
   overflow-x: clip;
-}
-
-html.lenis-idle {
-  scroll-behavior: smooth;
+  scroll-padding-top: 0;
 }
 
 body {
-  background-color: var(--ivory);
-  color: #12202f;
-  font-feature-settings: 'kern' 1, 'liga' 1;
+  background-color: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-body), system-ui, sans-serif;
+  font-feature-settings: 'kern' 1, 'liga' 1, 'ss01' 1;
+  font-synthesis-weight: none;
   overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
 }
 
 ::selection {
-  background: rgba(196, 143, 45, 0.28);
-  color: #0b1e36;
+  background: rgba(201, 162, 75, 0.28);
+  color: inherit;
 }
 
 :focus-visible {
-  outline: 2px solid var(--gold);
-  outline-offset: 3px;
+  outline: 1px solid var(--amber);
+  outline-offset: 4px;
 }
 
-/* ---------- type ---------- */
-.font-display {
-  font-family: var(--font-display), var(--font-kr-serif), 'Times New Roman', serif;
-}
+/* ------------------------------------------------ type ---------- */
 
-.display-xl {
-  font-size: clamp(3.2rem, 9.2vw, 9.5rem);
-  line-height: 0.92;
-  letter-spacing: -0.02em;
-}
-
-.display-lg {
-  font-size: clamp(2.4rem, 5.4vw, 4.6rem);
-  line-height: 1.02;
-  letter-spacing: -0.015em;
-}
-
-.eyebrow {
-  font-family: var(--font-body), system-ui, sans-serif;
-  font-size: 0.68rem;
+.d-hero {
+  font-size: clamp(3.55rem, 11.4vw, 10.2rem);
+  line-height: 0.86;
+  letter-spacing: -0.045em;
   font-weight: 500;
-  letter-spacing: 0.34em;
+}
+
+.d-xl {
+  font-size: clamp(2.4rem, 7.2vw, 6.2rem);
+  line-height: 0.92;
+  letter-spacing: -0.04em;
+  font-weight: 500;
+}
+
+.d-lg {
+  font-size: clamp(1.9rem, 4.2vw, 3.5rem);
+  line-height: 1;
+  letter-spacing: -0.032em;
+  font-weight: 500;
+}
+
+.d-md {
+  font-size: clamp(1.35rem, 2.2vw, 2rem);
+  line-height: 1.1;
+  letter-spacing: -0.022em;
+  font-weight: 500;
+}
+
+.lede {
+  font-size: clamp(1rem, 1.35vw, 1.25rem);
+  line-height: 1.5;
+  letter-spacing: -0.011em;
+  font-weight: 400;
+}
+
+.body-copy {
+  font-size: 0.9375rem;
+  line-height: 1.68;
+  letter-spacing: -0.006em;
+}
+
+@media (min-width: 768px) {
+  .body-copy {
+    font-size: 1rem;
+  }
+}
+
+.label {
+  font-family: var(--font-body), system-ui, sans-serif;
+  font-size: 11px;
+  line-height: 1;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
+  font-weight: 500;
 }
 
-.text-gold-sheen {
-  background-image: linear-gradient(100deg, #9c6f1f 0%, #c48f2d 22%, #e8c170 48%, #d4a148 68%, #a9791f 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-.text-ivory-sheen {
-  background-image: linear-gradient(180deg, #fffdf8 0%, #f3ece0 55%, #d9cbb2 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+.label-sm {
+  font-family: var(--font-body), system-ui, sans-serif;
+  font-size: 10px;
+  line-height: 1;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  font-weight: 500;
 }
 
 .serif-italic {
+  font-family: var(--font-display), var(--font-kr-serif), 'Times New Roman', serif;
   font-style: italic;
-  font-family: var(--font-display), var(--font-kr-serif), serif;
+  font-weight: 400;
+  /* Cormorant sits small for its em size — bring it optically level with Inter */
+  font-size: 1.06em;
+  letter-spacing: -0.01em;
 }
 
-/* ---------- surfaces ---------- */
-.glass {
-  background: rgba(255, 253, 248, 0.55);
-  backdrop-filter: blur(30px) saturate(150%);
-  -webkit-backdrop-filter: blur(30px) saturate(150%);
-  box-shadow:
-    inset 0 1px 1px rgb(255 255 255 / 65%),
-    inset 0 -1px 1px rgb(11 30 54 / 4%),
-    0 24px 60px -32px rgb(8 22 38 / 35%);
+.tabular {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1;
 }
 
-.glass-dark {
-  background: rgba(11, 30, 54, 0.5);
-  backdrop-filter: blur(30px) saturate(140%);
-  -webkit-backdrop-filter: blur(30px) saturate(140%);
-  box-shadow:
-    inset 0 1px 1px rgb(255 255 255 / 22%),
-    0 30px 80px -40px rgb(0 0 0 / 70%);
+/* Korean type: Hangeul needs looser tracking and a slightly smaller optical size */
+html[lang='ko'] .d-hero {
+  font-size: clamp(2.3rem, 7.4vw, 6.6rem);
+  line-height: 1.14;
+  letter-spacing: -0.03em;
+  font-weight: 600;
 }
 
-.gold-rule {
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(196, 143, 45, 0.55), transparent);
+html[lang='ko'] .d-xl {
+  font-size: clamp(1.9rem, 5vw, 4.1rem);
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  font-weight: 600;
 }
 
-.grain::after {
+html[lang='ko'] .d-lg {
+  font-size: clamp(1.6rem, 3.2vw, 2.7rem);
+  line-height: 1.25;
+  letter-spacing: -0.028em;
+}
+
+html[lang='ko'] .d-md {
+  font-size: clamp(1.2rem, 1.8vw, 1.6rem);
+  line-height: 1.35;
+  letter-spacing: -0.024em;
+}
+
+html[lang='ko'] .lede,
+html[lang='ko'] .body-copy {
+  line-height: 1.75;
+  letter-spacing: -0.018em;
+  word-break: keep-all;
+}
+
+html[lang='ko'] .label,
+html[lang='ko'] .label-sm {
+  letter-spacing: 0.1em;
+}
+
+html[lang='ko'] .serif-italic {
+  font-family: var(--font-kr-serif), var(--font-display), serif;
+  font-style: normal;
+  letter-spacing: -0.03em;
+}
+
+/* ------------------------------------------------ material ------- */
+
+/* Every photograph is a warm monochrome print; colour returns only on hover. */
+.print {
+  position: relative;
+  overflow: hidden;
+  background-color: #101112;
+  isolation: isolate;
+}
+
+.print > img,
+.print > span > img {
+  filter: grayscale(1) contrast(1.04) brightness(0.97);
+  transition:
+    filter 900ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 1200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.print::after {
   content: '';
   position: absolute;
   inset: 0;
   pointer-events: none;
-  opacity: 0.045;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
-  mix-blend-mode: multiply;
+  z-index: 1;
+  background: linear-gradient(180deg, #d8b478 0%, #8a6a2c 100%);
+  mix-blend-mode: soft-light;
+  opacity: 0.55;
 }
 
-.spotlight-card {
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
+.print-lift:hover > img,
+.print-lift:focus-visible > img,
+.group:hover .print-lift > img {
+  filter: grayscale(0.35) contrast(1.03) brightness(1);
 }
 
-.spotlight-card::before {
-  content: '';
-  position: absolute;
-  inset: -1px;
-  border-radius: inherit;
-  background: radial-gradient(
-    340px circle at var(--mx, 50%) var(--my, 0%),
-    rgba(232, 193, 112, 0.22),
-    transparent 62%
-  );
+.frame {
+  border: 1px solid var(--line-dark);
+}
+
+.frame-light {
+  border: 1px solid var(--line-light);
+}
+
+/* ------------------------------------------------ motion --------- */
+
+/* Hero headline lines rise out of their own mask. CSS-only so the type is
+   painted by the first frame and never waits on the JS bundle. */
+.hero-line {
+  display: block;
+  transform: translate3d(0, 112%, 0);
+  animation: hero-line 1.05s cubic-bezier(0.16, 1, 0.3, 1) both;
+  will-change: transform;
+}
+
+@keyframes hero-line {
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.hero-fade {
   opacity: 0;
-  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-  pointer-events: none;
-  z-index: 0;
+  animation: hero-fade 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-.spotlight-card:hover::before,
-.spotlight-card:focus-within::before {
-  opacity: 1;
+@keyframes hero-fade {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
-/* thin scrollbar for drawers */
-.thin-scroll {
-  scrollbar-width: thin;
-  scrollbar-color: rgba(196, 143, 45, 0.4) transparent;
-}
-.thin-scroll::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
-}
-.thin-scroll::-webkit-scrollbar-thumb {
-  background: rgba(196, 143, 45, 0.35);
-  border-radius: 99px;
+/* the hero print opens from its bottom edge, like a page being turned up */
+.hero-wipe {
+  clip-path: inset(100% 0 0 0);
+  animation: hero-wipe 1.25s cubic-bezier(0.16, 1, 0.3, 1) 0.42s both;
 }
 
-.no-scrollbar::-webkit-scrollbar {
+@keyframes hero-wipe {
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* a 1px amber rule that sweeps across a seam once, on entry */
+.seam-sweep {
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+.seam-sweep[data-on='true'] {
+  animation: seam-sweep 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes seam-sweep {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* ------------------------------------------------ utilities ------ */
+
+.hide-scroll {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.hide-scroll::-webkit-scrollbar {
   display: none;
 }
-.no-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
+
+.thin-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(201, 162, 75, 0.4) transparent;
+}
+.thin-scroll::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+.thin-scroll::-webkit-scrollbar-thumb {
+  background: rgba(201, 162, 75, 0.45);
 }
 
-/* focus ring for dark sections */
-.on-dark :focus-visible {
-  outline-color: var(--gold-pale);
+.hair {
+  height: 1px;
+  width: 100%;
+  background: var(--line-dark);
 }
 
-/* reduce motion */
+.hair-light {
+  height: 1px;
+  width: 100%;
+  background: var(--line-light);
+}
+
+/* bracket label: [ VIEW ALL 20 ] */
+.bracket::before {
+  content: '[';
+  margin-right: 0.5em;
+  color: var(--amber);
+}
+.bracket::after {
+  content: ']';
+  margin-left: 0.5em;
+  color: var(--amber);
+}
+
+/* ------------------------------------------------ reduced motion - */
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -187,454 +345,24 @@ body {
   *::before,
   *::after {
     animation-duration: 0.001ms !important;
+    animation-delay: 0ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
   }
-}
-
-/* canvas fallback veil */
-.beam-fallback {
-  background:
-    radial-gradient(120% 80% at 20% 0%, rgba(232, 193, 112, 0.5), transparent 58%),
-    radial-gradient(80% 60% at 78% 18%, rgba(62, 110, 158, 0.45), transparent 70%),
-    linear-gradient(180deg, #0b1e36 0%, #12304f 48%, #0b1e36 100%);
-}
-
-
-/* ---------- richer motion primitives ---------- */
-
-/* ------------------------------------------------------------------ *
- * v4 hero scene — skies, clouds, water, rain, light. All gradients and
- * transforms: no filter: blur() and no images, so it composites on the GPU
- * and paints in the first frame.
- * ------------------------------------------------------------------ */
-.sky-warm {
-  background: linear-gradient(
-    180deg,
-    #050f1c 0%,
-    #0b2138 14%,
-    #123650 26%,
-    #1e4f72 38%,
-    #3f7b96 50%,
-    #7d8a83 56%,
-    #c08b52 64%,
-    #e8b774 76%,
-    #fbe4bb 84%,
-    #2d4356 100%
-  );
-}
-
-.sky-storm {
-  background: linear-gradient(
-    180deg,
-    #030c16 0%,
-    #071a2e 22%,
-    #102e4a 42%,
-    #1e425c 58%,
-    #2c5b78 72%,
-    #23415a 84%,
-    #0e2437 100%
-  );
-}
-
-.sky-dawn {
-  background: linear-gradient(
-    180deg,
-    #05121f 0%,
-    #0b2740 20%,
-    #1b4a68 38%,
-    #38708a 50%,
-    #6f8f92 60%,
-    #c9a06a 72%,
-    #edcd96 82%,
-    #fdeec6 88%,
-    #22384c 100%
-  );
-}
-
-.sun-glow {
-  background: radial-gradient(
-    closest-side,
-    rgba(255, 246, 222, 0.6),
-    rgba(255, 214, 150, 0.32) 40%,
-    rgba(255, 186, 110, 0.1) 64%,
-    transparent 78%
-  );
-}
-
-.god-rays {
-  background: linear-gradient(
-    92deg,
-    transparent 0%,
-    rgba(255, 244, 214, 0.16) 18%,
-    rgba(255, 236, 190, 0.34) 34%,
-    rgba(255, 244, 214, 0.1) 52%,
-    transparent 70%
-  );
-}
-
-.cloud-warm {
-  background:
-    radial-gradient(38% 58% at 10% 6%, rgba(255, 238, 208, 0.24), transparent 70%),
-    radial-gradient(30% 44% at 44% -6%, rgba(255, 246, 224, 0.18), transparent 72%),
-    radial-gradient(40% 54% at 82% 4%, rgba(255, 228, 190, 0.2), transparent 70%);
-}
-
-.cloud-storm {
-  background:
-    radial-gradient(46% 62% at 6% -12%, rgba(3, 10, 18, 0.96), transparent 72%),
-    radial-gradient(38% 54% at 38% -16%, rgba(3, 10, 18, 0.92), transparent 74%),
-    radial-gradient(48% 62% at 70% -12%, rgba(4, 12, 22, 0.94), transparent 72%),
-    radial-gradient(32% 46% at 96% -2%, rgba(4, 12, 22, 0.88), transparent 74%);
-}
-
-.bow-mask {
-  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 62%, transparent 100%);
-  mask-image: linear-gradient(180deg, #000 0%, #000 62%, transparent 100%);
-}
-
-.shore-band {
-  background: linear-gradient(180deg, #6a583b 0%, #3b3426 14%, #1a2129 46%, #0a1420 78%, #050d16 100%);
-}
-
-.shore-rim {
-  background: linear-gradient(90deg, transparent, rgba(255, 231, 189, 0.55) 18%, rgba(232, 193, 112, 0.7) 50%, rgba(255, 231, 189, 0.5) 82%, transparent);
-}
-
-.shore-grain {
-  opacity: 0.5;
-  background-image: repeating-linear-gradient(
-    178deg,
-    rgba(255, 236, 200, 0.04) 0px,
-    rgba(255, 236, 200, 0.04) 1px,
-    transparent 1px,
-    transparent 7px
-  );
-}
-
-.shore-haze {
-  background: linear-gradient(180deg, transparent 0%, rgba(255, 226, 178, 0.16) 62%, rgba(255, 216, 160, 0.3) 100%);
-}
-
-.water-body {
-  background: linear-gradient(
-    180deg,
-    rgba(88, 133, 160, 0.85) 0%,
-    #2a4f6d 6%,
-    #17334e 22%,
-    #0d2136 52%,
-    #071626 100%
-  );
-}
-
-.wave-crest {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='22' viewBox='0 0 240 22'%3E%3Cpath d='M0 12c30-9 60-9 90 0s60 9 90 0 60-9 60 0v10H0z' fill='%237fa9c4' fill-opacity='.22'/%3E%3C/svg%3E");
-  background-repeat: repeat-x;
-  background-size: 240px 22px;
-  animation: wave-drift 13s linear infinite;
-  opacity: 0.7;
-  will-change: background-position;
-}
-
-@keyframes wave-drift {
-  to {
-    background-position: 240px 0;
-  }
-}
-
-.ark-glow {
-  background: radial-gradient(closest-side, rgba(255, 226, 168, 0.5), rgba(232, 193, 112, 0.14) 52%, transparent 76%);
-}
-
-.ark-rock {
-  transform-origin: 50% 92%;
-  animation: ark-rock 7.5s ease-in-out infinite;
-}
-
-@keyframes ark-rock {
-  0%,
-  100% {
-    transform: rotate(-0.75deg) translateY(0);
-  }
-  50% {
-    transform: rotate(0.75deg) translateY(3px);
-  }
-}
-
-.animal-bob {
-  animation: animal-bob 0.95s ease-in-out infinite alternate;
-}
-
-@keyframes animal-bob {
-  from {
-    transform: translateY(0);
-  }
-  to {
-    transform: translateY(-2px);
-  }
-}
-
-.rain-layer {
-  background-image: repeating-linear-gradient(
-    100deg,
-    rgba(206, 229, 255, 0.42) 0px,
-    rgba(206, 229, 255, 0.42) 1px,
-    transparent 1px,
-    transparent 11px
-  );
-  animation: rain-fall 0.62s linear infinite;
-  will-change: transform;
-}
-
-.rain-layer-fine {
-  background-image: repeating-linear-gradient(
-    98deg,
-    rgba(226, 240, 255, 0.3) 0px,
-    rgba(226, 240, 255, 0.3) 0.7px,
-    transparent 0.7px,
-    transparent 19px
-  );
-  animation: rain-fall-fine 1.15s linear infinite;
-  will-change: transform;
-}
-
-@keyframes rain-fall {
-  to {
-    transform: translate3d(-14px, 132px, 0);
-  }
-}
-
-@keyframes rain-fall-fine {
-  to {
-    transform: translate3d(-10px, 148px, 0);
-  }
-}
-
-/* hero entrance: CSS, so the headline is visible before the JS bundle runs */
-.hero-rise {
-  opacity: 0;
-  animation: hero-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-@keyframes hero-rise {
-  from {
-    opacity: 0;
-    transform: translateY(22px);
-  }
-  to {
-    opacity: 1;
+  .hero-line {
     transform: none;
+    animation: none !important;
   }
-}
-
-.hero-line {
-  transform: translateY(112%);
-  opacity: 0;
-  animation: hero-line 1.15s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-@keyframes hero-line {
-  to {
-    transform: translateY(0);
+  .hero-fade {
     opacity: 1;
-  }
-}
-
-.hero-cue {
-  animation: hero-cue 2.4s ease-in-out infinite;
-}
-
-@keyframes hero-cue {
-  0%,
-  100% {
-    transform: translateY(0);
-    opacity: 0.9;
-  }
-  60% {
-    transform: translateY(18px);
-    opacity: 0.15;
-  }
-}
-
-/* chapter seams: each section opens with a short gradient of the tone it came
-   from, so a dark chapter dissolves into a light one instead of cutting */
-.seam-top::before {
-  content: '';
-  position: absolute;
-  inset-inline: 0;
-  top: 0;
-  height: 150px;
-  pointer-events: none;
-  background: linear-gradient(180deg, var(--seam-color, #0b1e36) 0%, rgba(11, 30, 54, 0) 100%);
-  opacity: var(--seam-opacity, 0.5);
-}
-
-.seam-dark {
-  --seam-color: #0b1e36;
-  --seam-opacity: 0.45;
-}
-
-.seam-light {
-  --seam-color: #f3ece0;
-  --seam-opacity: 0.4;
-}
-
-/* soft static glows — radial gradients instead of 100px+ blur filters */
-.glow-gold {
-  background: radial-gradient(closest-side, rgba(232, 193, 112, 0.13), rgba(232, 193, 112, 0.05) 52%, transparent 76%);
-}
-
-.glow-gold-soft {
-  background: radial-gradient(closest-side, rgba(232, 193, 112, 0.08), rgba(232, 193, 112, 0.03) 55%, transparent 78%);
-}
-
-.glow-sky {
-  background: radial-gradient(closest-side, rgba(62, 110, 158, 0.22), rgba(62, 110, 158, 0.08) 55%, transparent 78%);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .rain-layer,
-  .rain-layer-fine,
-  .wave-crest,
-  .ark-rock,
-  .animal-bob,
-  .hero-cue {
     animation: none !important;
   }
-}
-
-@keyframes marquee-x {
-  from {
-    transform: translate3d(0, 0, 0);
+  .seam-sweep {
+    transform: scaleX(1) !important;
   }
-  to {
-    transform: translate3d(-50%, 0, 0);
-  }
-}
-
-.marquee-track {
-  display: flex;
-  width: max-content;
-  animation: marquee-x 76s linear infinite;
-  will-change: transform;
-}
-
-.marquee-shell:hover .marquee-track,
-.marquee-shell:focus-within .marquee-track {
-  animation-play-state: paused;
-}
-
-@keyframes spin-slow {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-.conic-rotate {
-  animation: spin-slow 9s linear infinite;
-}
-
-/* rotating gold ring around a card (kept out of the content layer) */
-.gold-ring {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  border-radius: 2px;
-}
-
-.gold-ring::before {
-  content: '';
-  position: absolute;
-  z-index: 0;
-  inset: -60%;
-  background: conic-gradient(
-    from 0deg,
-    rgba(232, 193, 112, 0.55) 0deg,
-    rgba(255, 246, 214, 1) 40deg,
-    rgba(196, 143, 45, 0.55) 95deg,
-    rgba(127, 163, 196, 0.6) 150deg,
-    rgba(232, 193, 112, 0.45) 215deg,
-    rgba(255, 246, 214, 0.95) 280deg,
-    rgba(196, 143, 45, 0.5) 330deg,
-    rgba(232, 193, 112, 0.55) 360deg
-  );
-  animation: spin-slow 12s linear infinite;
-}
-
-.gold-ring > * {
-  position: relative;
-  z-index: 1;
-}
-
-/* animated gradient border on hover for light bento cards */
-.gradient-edge {
-  position: relative;
-}
-
-.gradient-edge::after {
-  content: '';
-  position: absolute;
-  inset: -1px;
-  border-radius: inherit;
-  padding: 1px;
-  background: linear-gradient(130deg, rgba(196, 143, 45, 0.85), rgba(232, 193, 112, 0.25) 38%, rgba(62, 110, 158, 0.55) 70%, rgba(232, 193, 112, 0.9));
-  -webkit-mask:
-    linear-gradient(#000 0 0) content-box,
-    linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask:
-    linear-gradient(#000 0 0) content-box,
-    linear-gradient(#000 0 0);
-  mask-composite: exclude;
-  opacity: 0;
-  transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-  pointer-events: none;
-}
-
-.gradient-edge:hover::after,
-.gradient-edge:focus-visible::after {
-  opacity: 1;
-}
-
-/* soft sheen that crosses a button once in a while */
-.sheen::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(100deg, transparent 20%, rgba(255, 255, 255, 0.65) 48%, transparent 76%);
-  transform: translateX(-120%) skewX(-14deg);
-  animation: sheen-sweep 4.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
-}
-
-@keyframes sheen-sweep {
-  0%,
-  55% {
-    transform: translateX(-120%) skewX(-14deg);
-  }
-  85%,
-  100% {
-    transform: translateX(130%) skewX(-14deg);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .marquee-track,
-  .conic-rotate,
-  .gold-ring::before,
-  .sheen::after {
+  .hero-wipe {
+    clip-path: none;
     animation: none !important;
   }
-}
-
-/* Korean display tuning: Hangeul needs tighter tracking and a smaller optical size */
-.ko-type .display-xl {
-  font-size: clamp(2.5rem, 6.6vw, 6.6rem);
-  line-height: 1.08;
-  letter-spacing: -0.045em;
-}
-.ko-type .serif-italic {
-  font-style: normal;
-  letter-spacing: -0.045em;
 }

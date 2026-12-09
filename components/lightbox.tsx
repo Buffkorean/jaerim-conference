@@ -4,7 +4,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import Image from 'next/image'
 import { useCallback, useEffect } from 'react'
 import { useLang } from './lang-provider'
-import { silk } from './ui'
+import { out5 } from './ui'
 
 export type LightboxImage = { src: string; caption: string; width?: number; height?: number }
 
@@ -44,104 +44,100 @@ export function Lightbox({
   if (!current) return null
 
   return (
-      <motion.div
-        className="fixed inset-0 z-[90] flex flex-col bg-midnight-deep/95 backdrop-blur-xl"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.3 }}
-        role="dialog"
-        aria-modal="true"
-        aria-label={current.caption}
-        onClick={onClose}
-      >
-        <div className="flex items-center justify-between px-4 py-4 md:px-8" onClick={(event) => event.stopPropagation()}>
-          <span className="eyebrow text-ivory/50">
-            {safeIndex + 1} / {total}
-          </span>
-          <button
-            type="button"
-            onClick={onClose}
-            autoFocus
-            className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-ivory ring-1 ring-white/20 transition-colors hover:bg-white/20"
-            aria-label={t.archive.close}
-          >
-            <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.5">
-              <path d="M5 5l14 14M19 5L5 19" strokeLinecap="round" />
-            </svg>
-          </button>
-        </div>
-
-        <div
-          className="relative flex flex-1 items-center justify-center px-3 pb-2 md:px-16"
-          onClick={(event) => event.stopPropagation()}
+    <motion.div
+      className="fixed inset-0 z-[90] flex flex-col bg-ink-deep"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.3 }}
+      role="dialog"
+      aria-modal="true"
+      aria-label={current.caption}
+      onClick={onClose}
+    >
+      <div className="flex items-center justify-between px-5 py-4 md:px-10 md:py-6" onClick={(event) => event.stopPropagation()}>
+        <span className="label-sm tabular text-paper/50">
+          {String(safeIndex + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
+        </span>
+        <button
+          type="button"
+          onClick={onClose}
+          autoFocus
+          className="label-sm flex items-center gap-2 text-paper/60 transition-colors hover:text-paper"
+          aria-label={t.archive.close}
         >
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={current.src}
-              initial={{ opacity: 0, scale: 0.97 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 1.01 }}
-              transition={{ duration: 0.45, ease: silk }}
-              drag={total > 1 ? 'x' : false}
-              dragConstraints={{ left: 0, right: 0 }}
-              dragElastic={0.16}
-              onDragEnd={(_, info) => {
-                const power = info.offset.x + info.velocity.x * 0.12
-                if (power < -80) next()
-                else if (power > 80) prev()
-              }}
-              style={{ touchAction: 'pan-y' }}
-              className="relative flex h-full w-full cursor-grab items-center justify-center active:cursor-grabbing"
+          {t.nav.close}
+          <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">
+            <path d="M5 5l14 14M19 5L5 19" strokeLinecap="round" />
+          </svg>
+        </button>
+      </div>
+
+      <div className="relative flex flex-1 items-center justify-center px-4 pb-2 md:px-20" onClick={(event) => event.stopPropagation()}>
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={current.src}
+            initial={{ opacity: 0, clipPath: 'inset(0 0 100% 0)' }}
+            animate={{ opacity: 1, clipPath: 'inset(0 0 0 0)' }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.5, ease: out5 }}
+            drag={total > 1 ? 'x' : false}
+            dragConstraints={{ left: 0, right: 0 }}
+            dragElastic={0.14}
+            onDragEnd={(_, info) => {
+              const power = info.offset.x + info.velocity.x * 0.12
+              if (power < -80) next()
+              else if (power > 80) prev()
+            }}
+            style={{ touchAction: 'pan-y' }}
+            className="relative flex h-full w-full cursor-grab items-center justify-center active:cursor-grabbing"
+          >
+            <Image
+              src={current.src}
+              alt={current.caption}
+              width={current.width ?? 1600}
+              height={current.height ?? 1100}
+              draggable={false}
+              className="h-full w-full select-none object-contain"
+              sizes="(max-width: 768px) 100vw, 90vw"
+              unoptimized
+            />
+          </motion.div>
+        </AnimatePresence>
+
+        {total > 1 ? (
+          <>
+            <button
+              type="button"
+              onClick={prev}
+              aria-label={t.archive.prev}
+              className="absolute left-2 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center border border-paper/20 text-paper/70 transition-colors hover:border-amber hover:text-amber md:left-6"
             >
-              <Image
-                src={current.src}
-                alt={current.caption}
-                width={current.width ?? 1600}
-                height={current.height ?? 1100}
-                draggable={false}
-                className="h-full w-full select-none object-contain drop-shadow-[0_40px_120px_rgba(0,0,0,0.55)]"
-                sizes="(max-width: 768px) 100vw, 90vw"
-                unoptimized
-              />
-            </motion.div>
-          </AnimatePresence>
+              <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">
+                <path d="M15 5l-7 7 7 7" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </button>
+            <button
+              type="button"
+              onClick={next}
+              aria-label={t.archive.next}
+              className="absolute right-2 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center border border-paper/20 text-paper/70 transition-colors hover:border-amber hover:text-amber md:right-6"
+            >
+              <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">
+                <path d="M9 5l7 7-7 7" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </button>
+          </>
+        ) : null}
+      </div>
 
-          {total > 1 ? (
-            <>
-              <button
-                type="button"
-                onClick={prev}
-                aria-label={t.archive.prev}
-                className="absolute left-2 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/10 text-ivory ring-1 ring-white/20 backdrop-blur transition-colors hover:bg-white/20 md:left-5"
-              >
-                <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.5">
-                  <path d="M15 5l-7 7 7 7" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              </button>
-              <button
-                type="button"
-                onClick={next}
-                aria-label={t.archive.next}
-                className="absolute right-2 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/10 text-ivory ring-1 ring-white/20 backdrop-blur transition-colors hover:bg-white/20 md:right-5"
-              >
-                <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.5">
-                  <path d="M9 5l7 7-7 7" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              </button>
-            </>
-          ) : null}
-        </div>
-
-        <div className="px-6 pb-6 text-center md:pb-7" onClick={(event) => event.stopPropagation()}>
-          <p className="mx-auto max-w-2xl font-body text-xs uppercase tracking-[0.18em] text-ivory/55">
-            {current.caption}
+      <div className="px-6 pb-6 text-center md:pb-8" onClick={(event) => event.stopPropagation()}>
+        <p className="mx-auto max-w-2xl text-[10px] uppercase tracking-[0.18em] text-paper/55">{current.caption}</p>
+        {total > 1 ? (
+          <p className="label-sm mt-2 text-paper/25">
+            ← {t.archive.prev} · {t.archive.next} →
           </p>
-          {total > 1 ? (
-            <p className="mt-2 text-[9px] uppercase tracking-[0.22em] text-ivory/25">
-              ← {t.archive.prev} · {t.archive.next} →
-            </p>
-          ) : null}
-        </div>
-      </motion.div>
+        ) : null}
+      </div>
+    </motion.div>
   )
 }

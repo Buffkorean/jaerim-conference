@@ -5,7 +5,7 @@ import { useState } from 'react'
 import { contactEmail } from '@/lib/data'
 import { contactChannels } from '@/lib/site-config'
 import { useLang } from './lang-provider'
-import { cn, Reveal, silk, useReducedMotionSafe, DepthLayer } from './ui'
+import { SectionMark, cn, useReducedMotionSafe } from './ui'
 
 function WhatsAppGlyph({ className }: { className?: string }) {
   return (
@@ -30,119 +30,89 @@ export function Contact() {
   }
 
   const field =
-    'w-full rounded-sm border border-midnight/15 bg-ivory-paper px-4 py-3 text-sm text-midnight outline-none transition-colors placeholder:text-midnight/30 focus:border-gold/70'
+    'w-full border-0 border-b border-ink/25 bg-transparent px-0 py-3 text-[1rem] text-ink outline-none transition-colors placeholder:text-ink/25 focus:border-amber-deep'
 
   return (
-    <section id="contact" className="seam-top seam-dark relative overflow-hidden bg-ivory py-14 md:py-20">
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold/30 to-transparent" />
-      <div className="glow-gold pointer-events-none absolute -right-24 top-1/3 h-[380px] w-[380px]" />
+    <section id="contact" className="relative overflow-hidden bg-paper text-ink">
+      <div className="mx-auto max-w-[1440px] px-6 py-24 md:px-12 md:py-36">
+        <SectionMark index="08" label={t.contact.eyebrow} tone="light" />
 
-      <DepthLayer className="relative">
-      <div className="relative mx-auto grid max-w-[1240px] gap-10 px-5 md:px-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-14">
-        <div>
-          <Reveal>
-            <p className="eyebrow mb-4 text-gold-dark/80">{t.contact.eyebrow}</p>
-          </Reveal>
-          <Reveal delay={0.05}>
-            <h2 className="font-display display-lg font-light text-midnight">{t.contact.title}</h2>
-          </Reveal>
-          <Reveal delay={0.12}>
-            <div className="my-6 h-px w-16 bg-gold/60" />
-          </Reveal>
-          <Reveal delay={0.16}>
-            <p className="max-w-md text-sm leading-relaxed text-ink/60 md:text-base">{t.contact.desc}</p>
-          </Reveal>
+        <div className="mt-10 grid gap-14 md:mt-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-24">
+          <div>
+            <h2 className="d-xl max-w-[10em] text-ink">
+              {t.contact.title.split(' ').slice(0, -1).join(' ')}{' '}
+              <span className="serif-italic text-amber-deep">{t.contact.title.split(' ').slice(-1)}</span>
+            </h2>
+            <p className="lede mt-8 max-w-[26rem] text-ink/55">{t.contact.desc}</p>
 
-          {/* direct channels — KakaoTalk open chat live now, WhatsApp ready for later */}
-          <Reveal delay={0.2}>
-            <div className="mt-6">
-              <p className="text-[10px] uppercase tracking-[0.24em] text-midnight/40">{t.contact.channelsLabel}</p>
-              <div className="mt-3 flex flex-wrap items-stretch gap-2.5">
-                <motion.a
+            <div className="mt-10">
+              <p className="label-sm text-ink/35">{t.contact.channelsLabel}</p>
+              <div className="mt-4 flex flex-wrap items-center gap-3">
+                <a
                   href={contactChannels.kakaoOpenChatUrl}
                   target="_blank"
                   rel="noreferrer"
-                  whileHover={{ y: -2 }}
-                  whileTap={{ scale: 0.97 }}
-                  transition={{ type: 'spring', stiffness: 380, damping: 22 }}
-                  className="group inline-flex items-center gap-2.5 rounded-full bg-[#FEE500] px-5 py-2.5 text-[12px] font-semibold text-[#191919] shadow-[0_14px_30px_-20px_rgba(0,0,0,0.55)] transition-all duration-300 hover:brightness-[1.03]"
+                  className="group inline-flex items-center gap-3 rounded-full bg-ink px-5 py-3 text-[11px] font-medium uppercase tracking-[0.16em] text-paper transition-colors duration-500 hover:bg-amber hover:text-ink"
                 >
-                  <svg viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="currentColor" aria-hidden="true">
                     <path d="M12 3.2c-5 0-9 3.1-9 6.9 0 2.4 1.6 4.5 4.1 5.8l-.9 3.3c-.1.4.3.7.6.5l3.8-2.5c.5.1 1 .1 1.4.1 5 0 9-3.1 9-6.9s-4-7.2-9-7.2z" />
                   </svg>
                   {t.contact.kakaoOpen}
-                  <svg
-                    viewBox="0 0 24 24"
-                    className="h-3 w-3 transition-transform duration-300 group-hover:translate-x-0.5"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.8"
-                    aria-hidden="true"
-                  >
+                  <svg viewBox="0 0 24 24" className="h-3 w-3 transition-transform duration-500 group-hover:translate-x-0.5" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
                     <path d="M7 17L17 7M9 7h8v8" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
-                </motion.a>
+                </a>
 
                 {contactChannels.whatsappUrl ? (
-                  <motion.a
+                  <a
                     href={contactChannels.whatsappUrl}
                     target="_blank"
                     rel="noreferrer"
-                    whileHover={{ y: -2 }}
-                    whileTap={{ scale: 0.97 }}
-                    transition={{ type: 'spring', stiffness: 380, damping: 22 }}
-                    className="group inline-flex items-center gap-2.5 rounded-full bg-[#25D366] px-5 py-2.5 text-[12px] font-semibold text-[#06341c] shadow-[0_14px_30px_-20px_rgba(0,0,0,0.55)] transition-all duration-300 hover:brightness-[1.03]"
+                    className="inline-flex items-center gap-2.5 rounded-full border border-ink/25 px-5 py-3 text-[11px] font-medium uppercase tracking-[0.16em] text-ink/70 transition-colors hover:border-ink/60"
                   >
-                    <WhatsAppGlyph className="h-4 w-4" />
+                    <WhatsAppGlyph className="h-3.5 w-3.5" />
                     {t.contact.whatsapp}
-                  </motion.a>
+                  </a>
                 ) : (
                   <span
                     aria-disabled="true"
                     title={t.contact.whatsappSoon}
-                    className="inline-flex cursor-default items-center gap-2.5 rounded-full border border-midnight/15 bg-midnight/[0.03] px-5 py-2.5 text-[12px] font-medium text-midnight/40"
+                    className="inline-flex cursor-default items-center gap-2.5 rounded-full border border-dashed border-ink/20 px-5 py-3 text-[11px] font-medium uppercase tracking-[0.16em] text-ink/30"
                   >
-                    <WhatsAppGlyph className="h-4 w-4 opacity-60" />
+                    <WhatsAppGlyph className="h-3.5 w-3.5 opacity-60" />
                     {t.contact.whatsappSoon}
                   </span>
                 )}
               </div>
-              <p className="mt-2 text-[11px] leading-relaxed text-ink/45">{t.contact.channelsNote}</p>
+              <p className="body-copy mt-3 max-w-[24rem] text-[0.8rem] text-ink/40">{t.contact.channelsNote}</p>
             </div>
-          </Reveal>
 
-          <div className="mt-10 space-y-3">
-            {[
-              { label: t.contact.emailCard, value: contactEmail, href: `mailto:${contactEmail}` },
-              { label: t.contact.dateCard, value: t.contact.dateCardValue },
-              { label: t.contact.placeCard, value: t.contact.placeCardValue },
-            ].map((item, index) => (
-              <Reveal key={item.label} delay={0.2 + index * 0.06}>
-                <div className="flex items-baseline justify-between gap-4 border-b border-midnight/10 pb-3">
-                  <span className="text-[10px] uppercase tracking-[0.22em] text-midnight/35">{item.label}</span>
+            <dl className="mt-12 border-t border-ink/15">
+              {[
+                { label: t.contact.emailCard, value: contactEmail, href: `mailto:${contactEmail}` },
+                { label: t.contact.dateCard, value: t.contact.dateCardValue },
+                { label: t.contact.placeCard, value: t.contact.placeCardValue },
+              ].map((item) => (
+                <div key={item.label} className="flex items-baseline justify-between gap-6 border-b border-ink/15 py-4">
+                  <dt className="label-sm text-ink/35">{item.label}</dt>
                   {item.href ? (
-                    <a
-                      href={item.href}
-                      className="font-display text-lg text-midnight underline-offset-4 transition-colors hover:text-gold-dark hover:underline"
-                    >
-                      {item.value}
-                    </a>
+                    <dd>
+                      <a href={item.href} className="text-[0.95rem] text-ink underline-offset-4 transition-colors hover:text-amber-deep hover:underline">
+                        {item.value}
+                      </a>
+                    </dd>
                   ) : (
-                    <span className="font-display text-lg text-midnight">{item.value}</span>
+                    <dd className="text-[0.95rem] text-ink/80">{item.value}</dd>
                   )}
                 </div>
-              </Reveal>
-            ))}
+              ))}
+            </dl>
           </div>
-        </div>
 
-        <Reveal delay={0.1}>
-          <form onSubmit={onSubmit} className="relative rounded-sm border border-midnight/10 bg-ivory-paper/80 p-6 backdrop-blur-sm md:p-8">
-            <div className="grid gap-4 sm:grid-cols-2">
+          <form onSubmit={onSubmit} className="relative">
+            <div className="grid gap-8 sm:grid-cols-2">
               <label className="block">
-                <span className="mb-1.5 block text-[10px] uppercase tracking-[0.2em] text-midnight/45">
-                  {t.contact.nameLabel}
-                </span>
+                <span className="label-sm block text-ink/40">{t.contact.nameLabel}</span>
                 <input
                   required
                   value={form.name}
@@ -153,9 +123,7 @@ export function Contact() {
                 />
               </label>
               <label className="block">
-                <span className="mb-1.5 block text-[10px] uppercase tracking-[0.2em] text-midnight/45">
-                  {t.contact.emailLabel}
-                </span>
+                <span className="label-sm block text-ink/40">{t.contact.emailLabel}</span>
                 <input
                   required
                   type="email"
@@ -167,13 +135,11 @@ export function Contact() {
                 />
               </label>
             </div>
-            <label className="mt-4 block">
-              <span className="mb-1.5 block text-[10px] uppercase tracking-[0.2em] text-midnight/45">
-                {t.contact.messageLabel}
-              </span>
+            <label className="mt-8 block">
+              <span className="label-sm block text-ink/40">{t.contact.messageLabel}</span>
               <textarea
                 required
-                rows={5}
+                rows={4}
                 value={form.message}
                 onChange={(event) => setForm((prev) => ({ ...prev, message: event.target.value }))}
                 placeholder={t.contact.messagePlaceholder}
@@ -181,47 +147,36 @@ export function Contact() {
               />
             </label>
 
-            <button
-              type="submit"
-              className="group mt-5 flex w-full items-center justify-center gap-2 rounded-full bg-midnight px-6 py-3 text-[11px] uppercase tracking-[0.2em] text-ivory transition-colors hover:bg-midnight-soft"
-            >
-              {t.contact.send}
-              <svg
-                viewBox="0 0 24 24"
-                className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.6"
-                aria-hidden="true"
+            <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
+              <button
+                type="submit"
+                className="group inline-flex items-center gap-3 rounded-full bg-amber px-6 py-3 text-[11px] font-medium uppercase tracking-[0.18em] text-ink transition-colors duration-500 hover:bg-ink hover:text-paper"
               >
-                <path d="M5 12h14M13 5l7 7-7 7" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </button>
+                {t.contact.send}
+                <svg viewBox="0 0 24 24" className="h-3 w-3 transition-transform duration-500 group-hover:translate-x-1" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
+                  <path d="M4 12h15M13 6l6 6-6 6" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </button>
+            </div>
 
             <AnimatePresence>
               {sent ? (
                 <motion.div
-                  initial={{ opacity: 0, y: 10 }}
+                  initial={reduced ? false : { opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0 }}
-                  transition={{ duration: 0.45, ease: silk }}
-                  className="mt-4 flex items-start gap-3 rounded-sm border border-gold/30 bg-gold/[0.07] px-4 py-3"
+                  transition={{ duration: 0.5 }}
+                  className="mt-6 border-l border-amber-deep/60 pl-4"
                   role="status"
                 >
-                  <svg viewBox="0 0 24 24" className="mt-0.5 h-4 w-4 shrink-0 text-gold-dark" fill="none" stroke="currentColor" strokeWidth="1.8">
-                    <path d="M4 12.5l5 5L20 6.5" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                  <div>
-                    <p className="text-sm font-medium text-midnight">{t.contact.sentTitle}</p>
-                    <p className="mt-0.5 text-xs text-ink/55">{t.contact.sentDesc}</p>
-                  </div>
+                  <p className="text-[0.95rem] font-medium text-ink">{t.contact.sentTitle}</p>
+                  <p className="body-copy mt-1 text-[0.85rem] text-ink/50">{t.contact.sentDesc}</p>
                 </motion.div>
               ) : null}
             </AnimatePresence>
           </form>
-        </Reveal>
+        </div>
       </div>
-      </DepthLayer>
     </section>
   )
 }

@@ -56,7 +56,7 @@ export function Archive2026({
   return (
     <>
           <motion.div
-            className="fixed inset-0 z-[85] bg-midnight-deep/80 backdrop-blur-md"
+            className="fixed inset-0 z-[85] bg-ink-deep/85"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.35 }}
@@ -70,11 +70,10 @@ export function Archive2026({
             initial={{ opacity: 0, y: 40, scale: 0.985 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ duration: 0.5, ease: silk }}
-            className="fixed inset-x-0 bottom-0 top-6 z-[86] mx-auto flex w-[min(1120px,94vw)] flex-col overflow-hidden rounded-t-lg border border-white/15 bg-ivory text-ink shadow-[0_60px_140px_-40px_rgba(0,0,0,0.8)] md:top-10 md:bottom-10 md:rounded-sm"
+            className="fixed inset-x-0 bottom-0 top-6 z-[86] mx-auto flex w-[min(1120px,94vw)] flex-col overflow-hidden border border-paper/15 bg-paper text-ink md:top-10 md:bottom-10"
           >
             {/* header */}
-            <div className="relative shrink-0 overflow-hidden bg-midnight px-5 py-6 text-ivory md:px-9 md:py-7">
-              <div className="pointer-events-none absolute -right-16 -top-24 h-64 w-64 rounded-full bg-gold/15 blur-3xl" />
+            <div className="relative shrink-0 border-b border-paper/15 bg-ink px-5 py-6 text-paper md:px-9 md:py-7">
               <div className="relative flex items-start justify-between gap-4">
                 <div>
                   <p className="text-[9px] uppercase tracking-[0.3em] text-gold-pale/70">{a.eyebrow}</p>
@@ -93,7 +92,7 @@ export function Archive2026({
                 </button>
               </div>
 
-              <div className="no-scrollbar relative mt-5 flex gap-1 overflow-x-auto">
+              <div className="hide-scroll relative mt-6 flex gap-6 overflow-x-auto">
                 {ORDER.map((key) => (
                   <button
                     key={key}
@@ -101,14 +100,18 @@ export function Archive2026({
                     onClick={() => onTabChange(key)}
                     aria-pressed={tab === key}
                     className={cn(
-                      'relative shrink-0 rounded-full px-3.5 py-1.5 text-[10px] uppercase tracking-[0.16em] transition-colors',
-                      tab === key ? 'text-midnight' : 'text-ivory/55 hover:text-ivory',
+                      'relative shrink-0 pb-2 text-[10px] uppercase tracking-[0.18em] transition-colors',
+                      tab === key ? 'text-paper' : 'text-paper/40 hover:text-paper/80',
                     )}
                   >
-                    {tab === key ? (
-                      <motion.span layoutId="archive-tab" className="absolute inset-0 rounded-full bg-gold-pale" transition={{ type: 'spring', stiffness: 320, damping: 30 }} />
-                    ) : null}
                     <span className="relative z-10">{a.tabs[key]}</span>
+                    <span
+                      aria-hidden="true"
+                      className={cn(
+                        'absolute inset-x-0 bottom-0 h-px origin-left bg-amber transition-transform duration-500',
+                        tab === key ? 'scale-x-100' : 'scale-x-0',
+                      )}
+                    />
                   </button>
                 ))}
               </div>

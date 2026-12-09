@@ -52,6 +52,8 @@ const en = {
     ctaPrimary: 'Register your interest',
     ctaSecondary: 'Walk through the archive',
     scroll: 'Scroll to begin',
+    soundOn: 'Sound on',
+    soundOff: 'Sound off',
     posterAlt: 'JAERIM Conference 2027 poster — A call to build for eternity',
     story: {
       hint: 'Scroll to follow the story',
@@ -394,6 +396,8 @@ const ko: typeof en = {
     ctaPrimary: '관심 등록하기',
     ctaSecondary: '아카이브 둘러보기',
     scroll: '아래로 내려 시작하기',
+    soundOn: '소리 켜기',
+    soundOff: '소리 끄기',
     posterAlt: '재림성회 2027 포스터 — 영원을 향한 부르심',
     story: {
       hint: '스크롤하며 이야기를 따라가세요',
