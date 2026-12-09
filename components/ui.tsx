@@ -12,6 +12,9 @@ export const silk = [0.22, 1, 0.36, 1] as const
 export const out5 = [0.16, 1, 0.3, 1] as const
 export const spring = { stiffness: 120, damping: 22, mass: 0.6 } as const
 
+/** Reveals start before a block reaches the fold, so a fast flick never lands on opacity 0. */
+export const IN_VIEW = { once: true, amount: 0.1, margin: '0px 0px 22% 0px' } as const
+
 /**
  * Reduced-motion flag that is always `false` on the very first render (server
  * and hydration), then reflects the user's preference once mounted.
@@ -185,7 +188,7 @@ export function ClipIn({
 }) {
   const ref = useRef<HTMLDivElement>(null)
   const reduced = useReducedMotionSafe()
-  const inView = useInView(ref, { once: true, amount })
+  const inView = useInView(ref, { once: true, amount, margin: '0px 0px 22% 0px' })
   const shown = reduced || inView
   return (
     <div ref={ref} className={className}>

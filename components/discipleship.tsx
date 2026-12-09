@@ -2,7 +2,7 @@
 
 import { motion } from 'framer-motion'
 import { useLang } from './lang-provider'
-import { SectionMark, ToneSeam, TrackIn, cn, useReducedMotionSafe } from './ui'
+import { IN_VIEW, SectionMark, ToneSeam, TrackIn, cn, useReducedMotionSafe } from './ui'
 
 const spring = { type: 'spring', stiffness: 120, damping: 22, mass: 0.6 } as const
 
@@ -24,20 +24,14 @@ export function Discipleship() {
           <p className="lede max-w-[26rem] text-paper/50 md:pb-2">{t.discipleship.subtitle}</p>
         </div>
 
-        <motion.ol
-          className="mt-14 border-t border-paper/12 md:mt-20"
-          initial={reduced ? false : 'hidden'}
-          whileInView={reduced ? undefined : 'show'}
-          viewport={{ once: true, amount: 0.1 }}
-          variants={{ hidden: {}, show: { transition: { staggerChildren: 0.07, delayChildren: 0.05 } } }}
-        >
+        <ol className="mt-14 border-t border-paper/12 md:mt-20">
           {t.discipleship.steps.map((step, index) => (
             <motion.li
               key={step.title}
-              variants={{
-                hidden: { opacity: 0, y: 26 },
-                show: { opacity: 1, y: 0, transition: spring },
-              }}
+              initial={reduced ? false : { opacity: 0, y: 26 }}
+              whileInView={reduced ? undefined : { opacity: 1, y: 0 }}
+              viewport={IN_VIEW}
+              transition={{ type: 'spring', stiffness: 120, damping: 22, mass: 0.6, delay: (index % 4) * 0.06 }}
               className="group relative border-b border-paper/12"
             >
               <span
@@ -55,7 +49,7 @@ export function Discipleship() {
               </div>
             </motion.li>
           ))}
-        </motion.ol>
+        </ol>
 
         <div className="mt-12 flex flex-wrap items-center justify-between gap-6">
           <TrackIn text={t.discipleship.eyebrow} className="label text-paper/25" to="0.24em" />

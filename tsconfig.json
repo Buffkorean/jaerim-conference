@@ -45,8 +45,13 @@
     ".nextb9/types/**/*.ts",
     ".nextv/types/**/*.ts",
     ".nextv4/types/**/*.ts",
+    ".nextv5/types/**/*.ts",
+    ".nextv6/types/**/*.ts",
+    ".nextv7/types/**/*.ts",
+    ".nextv8/types/**/*.ts",
+    ".nextv9/types/**/*.ts",
     "next-env.d.ts",
-    ".nextv5/types/**/*.ts"
+    ".nextv10/types/**/*.ts"
   ],
   "exclude": [
     "node_modules"

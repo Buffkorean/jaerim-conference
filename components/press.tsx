@@ -4,14 +4,20 @@ import { motion, useInView } from 'framer-motion'
 import { useEffect, useRef, useState } from 'react'
 import { pressLinks } from '@/lib/data'
 import { useLang } from './lang-provider'
-import { SectionMark, ToneSeam, TrackIn, cn, useReducedMotionSafe } from './ui'
+import { IN_VIEW, SectionMark, ToneSeam, TrackIn, cn, useReducedMotionSafe } from './ui'
 
-/** A number that rolls up once, without blur or scale. */
-function Counter({ to, from = 0, suffix = '', plain = false }: { to: number; from?: number; suffix?: string; plain?: boolean }) {
+/**
+ * A number that rolls up once, without blur or scale.
+ *
+ * The markup always carries the real value (server render, no-JS and reduced
+ * motion all show it); the count-up is an enhancement that starts only as the
+ * figure comes into view, measured 240px early so the first frame is off screen.
+ */
+function Counter({ to, suffix = '' }: { to: number; suffix?: string }) {
   const reduced = useReducedMotionSafe()
   const ref = useRef<HTMLSpanElement>(null)
-  const inView = useInView(ref, { once: true, amount: 0.2 })
-  const [value, setValue] = useState(from)
+  const inView = useInView(ref, { once: true, amount: 0, margin: '0px 0px 240px 0px' })
+  const [value, setValue] = useState(to)
 
   useEffect(() => {
     if (!inView) return
@@ -21,19 +27,20 @@ function Counter({ to, from = 0, suffix = '', plain = false }: { to: number; fro
     }
     let raf = 0
     const start = performance.now()
+    setValue(0)
     const tick = (now: number) => {
       const p = Math.min(1, (now - start) / 1600)
       const eased = 1 - Math.pow(1 - p, 4)
-      setValue(Math.round(from + (to - from) * eased))
+      setValue(Math.round(to * eased))
       if (p < 1) raf = window.requestAnimationFrame(tick)
     }
     raf = window.requestAnimationFrame(tick)
     return () => window.cancelAnimationFrame(raf)
-  }, [inView, reduced, to, from])
+  }, [inView, reduced, to])
 
   return (
     <span ref={ref} className="tabular">
-      {plain ? value : value.toLocaleString('en-US')}
+      {value.toLocaleString('en-US')}
       {suffix}
     </span>
   )
@@ -50,10 +57,10 @@ export function Press() {
   const rest = pressLinks.slice(PREVIEW_COUNT)
 
   const stats = [
-    { label: lang === 'ko' ? '첫 성회' : 'First conference', value: <Counter from={1998} to={2012} plain />, note: lang === 'ko' ? '서울' : 'SEOUL' },
+    { label: lang === 'ko' ? '첫 성회' : 'First conference', value: 2012, note: lang === 'ko' ? '서울' : 'SEOUL' },
     { label: lang === 'ko' ? '지나온 세월' : 'Years of ministry', value: <Counter to={15} suffix="+" />, note: lang === 'ko' ? '년' : 'YEARS' },
     { label: lang === 'ko' ? '기사 · 보도' : 'Articles & press', value: <Counter to={total} />, note: lang === 'ko' ? '건' : 'TOTAL' },
-    { label: lang === 'ko' ? '다음 성회' : 'Next conference', value: <Counter from={2012} to={2027} plain />, note: lang === 'ko' ? '10월 8–11일' : 'OCT 8–11' },
+    { label: lang === 'ko' ? '다음 성회' : 'Next conference', value: 2027, note: lang === 'ko' ? '10월 8–11일' : 'OCT 8–11' },
   ]
 
   const row = (link: (typeof pressLinks)[number], index: number) => {
@@ -66,7 +73,7 @@ export function Press() {
         rel="noreferrer"
         initial={reduced ? false : { opacity: 0, y: 12 }}
         whileInView={reduced ? undefined : { opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.3 }}
+        viewport={IN_VIEW}
         transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1], delay: Math.min(index, 6) * 0.035 }}
         className="group relative flex items-baseline justify-between gap-6 border-b border-ink/12 py-5 md:py-6"
       >

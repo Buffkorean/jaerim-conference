@@ -5,7 +5,7 @@ import Image from 'next/image'
 import { useRef, useState } from 'react'
 import { useLang } from './lang-provider'
 import { Lightbox } from './lightbox'
-import { ClipIn, SectionMark, ToneSeam, TrackIn, WordFill, cn, usePanelExit, useScrub, useReducedMotionSafe } from './ui'
+import { IN_VIEW, SectionMark, ToneSeam, TrackIn, WordFill, cn, usePanelExit, useScrub, useReducedMotionSafe } from './ui'
 
 const POSTER = {
   src: '/images/jaerim-2027-poster.jpg',
@@ -35,32 +35,35 @@ export function Story() {
   return (
     <section id="call" className="relative bg-ink text-paper">
       {/* ------------------------------------------------ word-fill stage */}
-      <div ref={introRef} className={cn('relative', reduced ? '' : 'h-[190vh]')}>
+      <div ref={introRef} className={cn('relative', reduced ? '' : 'h-[155vh]')}>
         <div className={cn('relative flex flex-col justify-center px-6 md:px-12', reduced ? 'py-24' : 'sticky top-0 h-[100svh]')}>
           <ToneSeam />
-          <SectionMark index="01" label={t.call.eyebrow} className="mb-10 md:mb-14" />
-          <h2 className="d-xl max-w-[15em] text-paper">
-            <WordFill text={t.call.title} progress={intro} from={0.02} to={0.55} />
-          </h2>
-          <motion.p
-            initial={reduced ? false : { opacity: 0, y: 24 }}
-            whileInView={reduced ? undefined : { opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
-            className="lede mt-8 max-w-[34rem] text-paper/55 md:mt-12"
-          >
-            {t.call.subtitle}
-          </motion.p>
+          <div className="absolute inset-x-6 top-[15vh] md:inset-x-12">
+            <SectionMark index="01" label={t.call.eyebrow} />
+          </div>
+          <div className="mx-auto w-full max-w-[1440px] pt-[4vh]">
+            <h2 className="d-xl max-w-[15em] text-paper">
+              <WordFill text={t.call.title} progress={intro} from={0.02} to={0.55} />
+            </h2>
+            <motion.p
+              initial={reduced ? false : { opacity: 0, y: 24 }}
+              whileInView={reduced ? undefined : { opacity: 1, y: 0 }}
+              viewport={IN_VIEW}
+              transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
+              className="lede mt-8 max-w-[34rem] text-paper/70 md:mt-10"
+            >
+              {t.call.subtitle}
+            </motion.p>
 
-          <div className="absolute inset-x-6 bottom-8 hidden items-end justify-between md:inset-x-12 md:flex">
-            <div className="flex items-center gap-3">
+            <div className="mt-10 flex flex-wrap items-center gap-x-5 gap-y-3 md:mt-14">
               <span className="label-sm text-amber">{t.hero.ref}</span>
-              <span className="h-px w-10 bg-paper/20" aria-hidden="true" />
-              <span className="label-sm text-paper/35">
+              <span className="h-px w-10 bg-paper/25" aria-hidden="true" />
+              <span className="label-sm text-paper/45">
                 {lang === 'ko' ? `${t.call.chapters.length}장` : `${t.call.chapters.length} CHAPTERS`}
               </span>
+              <span className="h-px w-10 bg-paper/25" aria-hidden="true" />
+              <span className="label-sm text-paper/45">{t.hero.scroll} ↓</span>
             </div>
-            <span className="label-sm text-paper/30">{t.hero.scroll} ↓</span>
           </div>
         </div>
       </div>
@@ -88,38 +91,6 @@ export function Story() {
   )
 }
 
-/** One archival print per chapter — the room the chapter happened in. */
-const CHAPTER_PRINTS = [
-  {
-    src: '/images/archive/2016/04-de73c4859-kakaotalk-20260308-235311178-07.jpg',
-    width: 960,
-    height: 720,
-    caption: '2016 JAERIM Conference small group study',
-    meta: '2016',
-  },
-  {
-    src: '/images/archive/2012/05-5403b8fd7.jpg',
-    width: 960,
-    height: 717,
-    caption: 'JAERIM 2012 Outreach with Weimar Academy students and teachers',
-    meta: '2012',
-  },
-  {
-    src: '/images/archive/2016/02-44a327c9a.jpg',
-    width: 1024,
-    height: 768,
-    caption: '2016 JAERIM Conference Organizing Committee',
-    meta: '2016',
-  },
-  {
-    src: '/images/archive/2014/01-4fa89a2ee.jpg',
-    width: 960,
-    height: 576,
-    caption: '2014 JAERIM Seminar',
-    meta: '2014',
-  },
-]
-
 function ChapterPanel({
   chapter,
   index,
@@ -145,7 +116,6 @@ function ChapterPanel({
   const words = chapter.title.split(' ')
   const last = words[words.length - 1]
   const head = words.slice(0, -1).join(' ')
-  const print = CHAPTER_PRINTS[index % CHAPTER_PRINTS.length]
 
   return (
     <div ref={ref} id={`chapter-${index}`} className="relative">
@@ -158,35 +128,35 @@ function ChapterPanel({
       >
         <ToneSeam tone={tone} />
 
-        <div className="mx-auto grid w-full max-w-[1440px] gap-10 md:grid-cols-[minmax(0,1fr)_minmax(0,0.54fr)] md:items-center md:gap-16 lg:gap-24">
-          <div>
-            <div className="flex items-baseline justify-between gap-6">
-              <div className="flex items-baseline gap-4">
-                <span className={cn('label tabular', dark ? 'text-amber' : 'text-amber-deep')}>
-                  {String(index + 1).padStart(2, '0')}
-                </span>
-                <TrackIn text={chapter.kicker} to="0.2em" className={cn('label', dark ? 'text-paper/50' : 'text-ink/50')} />
-              </div>
-              <span className={cn('label-sm tabular hidden sm:block', dark ? 'text-paper/25' : 'text-ink/25')}>
-                {String(index + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
+        <div className="mx-auto w-full max-w-[1440px]">
+          <div className="flex items-baseline justify-between gap-6">
+            <div className="flex items-baseline gap-4">
+              <span className={cn('label tabular', dark ? 'text-amber' : 'text-amber-deep')}>
+                {String(index + 1).padStart(2, '0')}
               </span>
+              <TrackIn text={chapter.kicker} to="0.2em" className={cn('label', dark ? 'text-paper/50' : 'text-ink/50')} />
             </div>
+            <span className={cn('label-sm tabular hidden sm:block', dark ? 'text-paper/25' : 'text-ink/25')}>
+              {String(index + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
+            </span>
+          </div>
 
-            <motion.div style={reduced ? undefined : { clipPath: clip }} className="mt-9 md:mt-12">
-              <h3 className={cn('d-lg max-w-[16em]', dark ? 'text-paper' : 'text-ink')}>
-                {head ? (
-                  <>
-                    <WordFill text={head} progress={enter} from={0.04} to={0.62} />{' '}
-                  </>
-                ) : null}
-                <span className="serif-italic text-amber">{last}</span>
-              </h3>
+          <motion.div style={reduced ? undefined : { clipPath: clip }} className="mt-10 md:mt-14">
+            <h3 className={cn('d-xl max-w-[14em]', dark ? 'text-paper' : 'text-ink')}>
+              {head ? (
+                <>
+                  <WordFill text={head} progress={enter} from={0.04} to={0.62} />{' '}
+                </>
+              ) : null}
+              <span className="serif-italic text-amber">{last}</span>
+            </h3>
 
-              <p className={cn('body-copy mt-8 max-w-[34rem] md:mt-10', dark ? 'text-paper/60' : 'text-ink/65')}>{chapter.body}</p>
+            <div className="mt-10 grid gap-10 md:mt-14 md:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] md:gap-16">
+              <p className={cn('body-copy max-w-[34rem]', dark ? 'text-paper/65' : 'text-ink/65')}>{chapter.body}</p>
 
               {chapter.verse ? (
-                <blockquote className={cn('mt-9 max-w-[30rem] border-l pl-5 md:mt-12', dark ? 'border-amber/40' : 'border-amber-deep/40')}>
-                  <p className={cn('serif-italic text-[1.1rem] leading-snug md:text-[1.35rem]', dark ? 'text-paper/85' : 'text-ink/85')}>
+                <blockquote className={cn('self-start border-l pl-5 md:pl-8', dark ? 'border-amber/40' : 'border-amber-deep/40')}>
+                  <p className={cn('serif-italic text-[1.15rem] leading-snug md:text-[1.45rem]', dark ? 'text-paper/85' : 'text-ink/85')}>
                     {chapter.verse}
                   </p>
                   <cite className={cn('label-sm mt-3 block not-italic', dark ? 'text-amber/80' : 'text-amber-deep')}>
@@ -194,27 +164,8 @@ function ChapterPanel({
                   </cite>
                 </blockquote>
               ) : null}
-            </motion.div>
-          </div>
-
-          <ClipIn className="group" delay={0.15} amount={0.2}>
-            <span className={cn('print print-lift block aspect-[4/5] w-full', dark ? 'frame' : 'frame-light')}>
-              <Image
-                src={print.src}
-                alt={print.caption}
-                width={print.width}
-                height={print.height}
-                sizes="(max-width: 768px) 92vw, 32vw"
-                loading="lazy"
-                className="h-full w-full object-cover"
-                style={{ objectPosition: '50% 45%' }}
-              />
-            </span>
-            <figcaption className={cn('label-sm mt-3 flex items-start justify-between gap-4', dark ? 'text-paper/40' : 'text-ink/40')}>
-              <span className="max-w-[26ch]">{print.caption}</span>
-              <span className={cn('shrink-0', dark ? 'text-amber/70' : 'text-amber-deep/80')}>{print.meta}</span>
-            </figcaption>
-          </ClipIn>
+            </div>
+          </motion.div>
         </div>
       </motion.div>
     </div>

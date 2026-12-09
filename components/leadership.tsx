@@ -3,7 +3,7 @@
 import { motion } from 'framer-motion'
 import { leaders2027 } from '@/lib/leadership'
 import { useLang } from './lang-provider'
-import { SectionMark, ToneSeam, BracketLink, cn, useReducedMotionSafe } from './ui'
+import { IN_VIEW, SectionMark, ToneSeam, BracketLink, cn, useReducedMotionSafe } from './ui'
 
 export function Leadership({ onOpenCommittee }: { onOpenCommittee: () => void }) {
   const { t, lang } = useLang()
@@ -40,23 +40,17 @@ export function Leadership({ onOpenCommittee }: { onOpenCommittee: () => void })
             <p className="body-copy mt-10 max-w-[24rem] text-[0.8125rem] text-ink/40">{t.leadership.note}</p>
           </div>
 
-          <motion.ul
-            className="border-t border-ink/15"
-            initial={reduced ? false : 'hidden'}
-            whileInView={reduced ? undefined : 'show'}
-            viewport={{ once: true, amount: 0.1 }}
-            variants={{ hidden: {}, show: { transition: { staggerChildren: 0.055, delayChildren: 0.06 } } }}
-          >
+          <ul className="border-t border-ink/15">
             {leaders2027.map((leader, index) => {
               const role = leader.role[lang]
               const filled = Boolean(leader.name)
               return (
                 <motion.li
                   key={role}
-                  variants={{
-                    hidden: { opacity: 0, x: reduced ? 0 : 26 },
-                    show: { opacity: 1, x: 0, transition: { type: 'spring', stiffness: 120, damping: 22, mass: 0.6 } },
-                  }}
+                  initial={reduced ? false : { opacity: 0, x: 26 }}
+                  whileInView={reduced ? undefined : { opacity: 1, x: 0 }}
+                  viewport={IN_VIEW}
+                  transition={{ type: 'spring', stiffness: 120, damping: 22, mass: 0.6, delay: (index % 5) * 0.05 }}
                   className="group relative flex items-baseline justify-between gap-6 border-b border-ink/15 py-5 md:py-6"
                 >
                   <span className="flex items-baseline gap-4 md:gap-8">
@@ -86,7 +80,7 @@ export function Leadership({ onOpenCommittee }: { onOpenCommittee: () => void })
                 </motion.li>
               )
             })}
-          </motion.ul>
+          </ul>
         </div>
       </div>
     </section>

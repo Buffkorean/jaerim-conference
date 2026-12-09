@@ -35,7 +35,7 @@ export function Hero() {
   const q = useSpring(scrollYProgress, { stiffness: 120, damping: 26, mass: 0.4, restDelta: 0.0004 })
 
   const contentY = useTransform(q, [0, 1], [0, -70])
-  const contentOpacity = useTransform(q, [0, 0.62], [1, 0])
+  const contentOpacity = useTransform(q, [0, 0.8], [1, 0.45])
   const tracking = useTransform(q, [0, 1], ['-0.045em', '-0.075em'])
   const filmScale = useTransform(q, [0, 1], [1, 1.12])
   const filmY = useTransform(q, [0, 1], ['0%', '-6%'])
@@ -123,7 +123,7 @@ export function Hero() {
   const lines = [t.hero.top, t.hero.mid, t.hero.bottom]
 
   return (
-    <section ref={sectionRef} id="hero" className={cn('relative isolate bg-ink text-paper', reduced ? 'h-[100svh]' : 'h-[185vh]')}>
+    <section ref={sectionRef} id="hero" className={cn('relative isolate bg-ink text-paper', reduced ? 'h-[100svh]' : 'h-[135vh]')}>
       <div className="sticky top-0 h-[100svh] w-full overflow-hidden">
         {/* --------------------------------------------------------- the room */}
         <motion.div

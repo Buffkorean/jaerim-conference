@@ -17,11 +17,11 @@ export function Footer({ onOpen2026 }: { onOpen2026: () => void }) {
           <div>
             <div className="flex items-center gap-4">
               <Image
-                src="/images/jaerim-logo.png"
+                src="/images/jaerim-logo-light.png"
                 alt="JAERIM"
-                width={120}
-                height={79}
-                className="h-10 w-auto opacity-90 [filter:grayscale(1)_brightness(0)_invert(0.93)]"
+                width={600}
+                height={394}
+                className="h-12 w-auto"
               />
               <span className="label-sm text-paper/35">JAERIM · 재림성회</span>
             </div>
