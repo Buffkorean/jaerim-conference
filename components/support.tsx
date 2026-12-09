@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from 'react'
 import { bank, wire } from '@/lib/data'
 import { donationLinks } from '@/lib/site-config'
 import { useLang } from './lang-provider'
-import { SectionMark, ToneSeam, cn, useReducedMotionSafe } from './ui'
+import { SectionMark, cn, useReducedMotionSafe } from './ui'
 
 /** KakaoBank prints its 13-digit account as 4-2-7. */
 function formatAccount(value: string) {
@@ -69,7 +69,6 @@ export function Support() {
 
   return (
     <section id="support" className="relative overflow-hidden bg-ink text-paper">
-      <ToneSeam />
       <div className="mx-auto max-w-[1440px] px-6 py-24 md:px-12 md:py-36">
         <SectionMark index="06" label={t.support.eyebrow} />
 
@@ -82,7 +81,7 @@ export function Support() {
             <p className="lede mt-8 max-w-[30rem] text-paper/55">{t.support.desc}</p>
 
             <p className="label-sm mt-12 text-paper/35">{t.support.amountsLabel}</p>
-            <div className="mt-4 flex flex-wrap gap-2">
+            <div className="mt-4 flex flex-wrap items-baseline gap-x-4 gap-y-1">
               {t.support.amounts.map((value) => {
                 const active = amount === value
                 return (
@@ -92,24 +91,29 @@ export function Support() {
                     onClick={() => setAmount(active ? null : value)}
                     aria-pressed={active}
                     className={cn(
-                      'border px-4 py-2.5 text-[0.9rem] tabular transition-colors duration-300',
-                      active
-                        ? 'border-amber bg-amber text-ink'
-                        : 'border-paper/20 text-paper/65 hover:border-paper/50 hover:text-paper',
+                      'relative py-2 pr-6 text-[1.05rem] tabular transition-colors duration-300',
+                      active ? 'text-amber' : 'text-paper/55 hover:text-paper',
                     )}
                   >
                     {formatAmount(value)}
-                    <span className={cn('ml-1.5 text-[9px] uppercase tracking-[0.14em]', active ? 'text-ink/50' : 'text-paper/30')}>
+                    <span className={cn('ml-1.5 text-[9px] uppercase tracking-[0.14em]', active ? 'text-amber/70' : 'text-paper/30')}>
                       {t.support.amtSuffix}
                     </span>
+                    <span
+                      aria-hidden="true"
+                      className={cn(
+                        'absolute inset-x-0 bottom-0 h-px origin-left bg-amber transition-transform duration-300',
+                        active ? 'scale-x-100' : 'scale-x-0',
+                      )}
+                    />
                   </button>
                 )
               })}
-              <span className="flex items-center px-1 text-[0.85rem] text-paper/35">{t.support.anyAmount}</span>
+              <span className="flex items-center text-[0.85rem] text-paper/30">{t.support.anyAmount}</span>
             </div>
 
             {/* auto-transfer guide */}
-            <div className="mt-10 border-t border-paper/15">
+            <div className="mt-10">
               <button
                 type="button"
                 onClick={() => setGuideOpen((prev) => !prev)}
@@ -146,7 +150,7 @@ export function Support() {
           </div>
 
           {/* ---------------------------------------------------- account */}
-          <div className="relative border border-paper/15 p-6 md:p-10">
+          <div className="relative">
             <div className="flex items-baseline justify-between gap-4">
               <p className="label-sm text-paper/40">{t.support.accountLabel}</p>
               <span className="label-sm flex items-center gap-2 text-amber/80">
@@ -156,11 +160,11 @@ export function Support() {
             </div>
 
             <dl className="mt-6">
-              <div className="flex items-baseline justify-between gap-4 border-b border-paper/12 pb-2.5">
+              <div className="flex items-baseline justify-between gap-4 pb-2.5">
                 <dt className="label-sm text-paper/35">{t.support.bankLabel}</dt>
                 <dd className="text-[0.95rem] text-paper/85">{bank.bank}</dd>
               </div>
-              <div className="mt-2.5 flex items-baseline justify-between gap-4 border-b border-paper/12 pb-2.5">
+              <div className="mt-2.5 flex items-baseline justify-between gap-4 pb-2.5">
                 <dt className="label-sm text-paper/35">{t.support.holderLabel}</dt>
                 <dd className="text-[0.95rem] text-paper/85">{bank.holder}</dd>
               </div>
@@ -224,7 +228,7 @@ export function Support() {
                     href={channel.url}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-2.5 border border-paper/20 px-4 py-2.5 text-[11px] uppercase tracking-[0.16em] text-paper/70 transition-colors hover:border-paper/50 hover:text-paper"
+                    className="inline-flex items-center gap-2.5 px-1 py-2.5 text-[11px] uppercase tracking-[0.16em] text-paper/60 transition-colors hover:text-paper"
                   >
                     <span className="block h-1.5 w-1.5 rounded-full" style={{ background: channel.dot }} aria-hidden="true" />
                     {channel.label}
@@ -235,7 +239,7 @@ export function Support() {
                     type="button"
                     onClick={() => pay('', channel.label)}
                     aria-label={`${channel.label} — ${t.support.paySoon}`}
-                    className="inline-flex items-center gap-2.5 border border-paper/20 px-4 py-2.5 text-[11px] uppercase tracking-[0.16em] text-paper/70 transition-colors hover:border-paper/50 hover:text-paper"
+                    className="inline-flex items-center gap-2.5 px-1 py-2.5 text-[11px] uppercase tracking-[0.16em] text-paper/60 transition-colors hover:text-paper"
                   >
                     <span className="block h-1.5 w-1.5 rounded-full" style={{ background: channel.dot }} aria-hidden="true" />
                     {channel.label}
@@ -260,7 +264,7 @@ export function Support() {
               )}
             </AnimatePresence>
 
-            <p className="body-copy mt-6 border-t border-paper/12 pt-4 text-[0.8rem] text-paper/35">{t.support.note}</p>
+            <p className="body-copy mt-6 text-[0.8rem] text-paper/35">{t.support.note}</p>
 
             <div className="mt-4">
               <button
@@ -292,7 +296,7 @@ export function Support() {
                       [t.support.wire.city, wire.city],
                       [t.support.wire.email, wire.email],
                     ].map(([label, value]) => (
-                      <div key={label} className="flex items-baseline justify-between gap-4 border-b border-paper/10 pb-1.5">
+                      <div key={label} className="flex items-baseline justify-between gap-4 py-1">
                         <dt className="label-sm text-paper/30">{label}</dt>
                         <dd className="text-right text-[0.8rem] text-paper/65">{value}</dd>
                       </div>

@@ -2,7 +2,7 @@
 
 import { motion } from 'framer-motion'
 import { useLang } from './lang-provider'
-import { IN_VIEW, SectionMark, ToneSeam, TrackIn, cn, useReducedMotionSafe } from './ui'
+import { IN_VIEW, SectionMark, TrackIn, cn, useReducedMotionSafe } from './ui'
 
 const spring = { type: 'spring', stiffness: 120, damping: 22, mass: 0.6 } as const
 
@@ -12,7 +12,6 @@ export function Discipleship() {
 
   return (
     <section id="discipleship" className="relative overflow-hidden bg-ink text-paper">
-      <ToneSeam />
       <div className="mx-auto max-w-[1440px] px-6 py-24 md:px-12 md:py-36">
         <SectionMark index="02" label={t.discipleship.eyebrow} />
 
@@ -24,7 +23,7 @@ export function Discipleship() {
           <p className="lede max-w-[26rem] text-paper/50 md:pb-2">{t.discipleship.subtitle}</p>
         </div>
 
-        <ol className="mt-14 border-t border-paper/12 md:mt-20">
+        <ol className="mt-14 md:mt-20">
           {t.discipleship.steps.map((step, index) => (
             <motion.li
               key={step.title}
@@ -32,7 +31,7 @@ export function Discipleship() {
               whileInView={reduced ? undefined : { opacity: 1, y: 0 }}
               viewport={IN_VIEW}
               transition={{ type: 'spring', stiffness: 120, damping: 22, mass: 0.6, delay: (index % 4) * 0.06 }}
-              className="group relative border-b border-paper/12"
+              className="group relative"
             >
               <span
                 aria-hidden="true"

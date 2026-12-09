@@ -5,7 +5,7 @@ import Image from 'next/image'
 import { useRef, useState } from 'react'
 import { useLang } from './lang-provider'
 import { Lightbox } from './lightbox'
-import { IN_VIEW, SectionMark, ToneSeam, TrackIn, WordFill, cn, usePanelExit, useScrub, useReducedMotionSafe } from './ui'
+import { IN_VIEW, SectionMark, TrackIn, WordFill, cn, usePanelExit, useScrub, useReducedMotionSafe } from './ui'
 
 const POSTER = {
   src: '/images/jaerim-2027-poster.jpg',
@@ -37,8 +37,7 @@ export function Story() {
       {/* ------------------------------------------------ word-fill stage */}
       <div ref={introRef} className={cn('relative', reduced ? '' : 'h-[155vh]')}>
         <div className={cn('relative flex flex-col justify-center px-6 md:px-12', reduced ? 'py-24' : 'sticky top-0 h-[100svh]')}>
-          <ToneSeam />
-          <div className="absolute inset-x-6 top-[15vh] md:inset-x-12">
+                    <div className="absolute inset-x-6 top-[15vh] md:inset-x-12">
             <SectionMark index="01" label={t.call.eyebrow} />
           </div>
           <div className="mx-auto w-full max-w-[1440px] pt-[4vh]">
@@ -126,7 +125,6 @@ function ChapterPanel({
           dark ? 'bg-ink text-paper' : 'bg-paper text-ink',
         )}
       >
-        <ToneSeam tone={tone} />
 
         <div className="mx-auto w-full max-w-[1440px]">
           <div className="flex items-baseline justify-between gap-6">
@@ -181,8 +179,7 @@ function ClosingPanel({ onOpenPoster }: { onOpenPoster: () => void }) {
   return (
     <div ref={ref} className="relative bg-paper text-ink">
       <div className="relative flex min-h-[100svh] flex-col justify-center px-6 py-24 md:px-12">
-        <ToneSeam tone="light" />
-        <div className="mx-auto grid w-full max-w-[1440px] gap-12 md:grid-cols-[minmax(0,1fr)_minmax(0,0.42fr)] md:items-end md:gap-20">
+                <div className="mx-auto grid w-full max-w-[1440px] gap-12 md:grid-cols-[minmax(0,1fr)_minmax(0,0.42fr)] md:items-end md:gap-20">
           <div>
             <p className="label text-amber-deep">{t.call.closing.eyebrow}</p>
             <h3 className="d-xl mt-4 max-w-[12em] text-ink">
@@ -206,7 +203,7 @@ function ClosingPanel({ onOpenPoster }: { onOpenPoster: () => void }) {
           </div>
 
           <button type="button" onClick={onOpenPoster} className="group block w-full max-w-[300px] text-left" aria-label={t.hero.posterAlt}>
-            <span className="print frame-light block">
+            <span className="print block">
               <Image
                 src={POSTER.src}
                 alt={t.hero.posterAlt}

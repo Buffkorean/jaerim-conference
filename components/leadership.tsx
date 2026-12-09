@@ -3,7 +3,7 @@
 import { motion } from 'framer-motion'
 import { leaders2027 } from '@/lib/leadership'
 import { useLang } from './lang-provider'
-import { IN_VIEW, SectionMark, ToneSeam, BracketLink, cn, useReducedMotionSafe } from './ui'
+import { IN_VIEW, SectionMark, BracketLink, cn, useReducedMotionSafe } from './ui'
 
 export function Leadership({ onOpenCommittee }: { onOpenCommittee: () => void }) {
   const { t, lang } = useLang()
@@ -11,7 +11,6 @@ export function Leadership({ onOpenCommittee }: { onOpenCommittee: () => void })
 
   return (
     <section id="leadership" className="relative overflow-hidden bg-paper text-ink">
-      <ToneSeam tone="light" />
       <div className="mx-auto max-w-[1440px] px-6 py-24 md:px-12 md:py-36">
         <div className="grid gap-14 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-24">
           <div>
@@ -40,7 +39,7 @@ export function Leadership({ onOpenCommittee }: { onOpenCommittee: () => void })
             <p className="body-copy mt-10 max-w-[24rem] text-[0.8125rem] text-ink/40">{t.leadership.note}</p>
           </div>
 
-          <ul className="border-t border-ink/15">
+          <ul>
             {leaders2027.map((leader, index) => {
               const role = leader.role[lang]
               const filled = Boolean(leader.name)
@@ -51,7 +50,7 @@ export function Leadership({ onOpenCommittee }: { onOpenCommittee: () => void })
                   whileInView={reduced ? undefined : { opacity: 1, x: 0 }}
                   viewport={IN_VIEW}
                   transition={{ type: 'spring', stiffness: 120, damping: 22, mass: 0.6, delay: (index % 5) * 0.05 }}
-                  className="group relative flex items-baseline justify-between gap-6 border-b border-ink/15 py-5 md:py-6"
+                  className="group relative flex items-baseline justify-between gap-6 py-5 md:py-6"
                 >
                   <span className="flex items-baseline gap-4 md:gap-8">
                     <span className="label-sm tabular w-6 shrink-0 text-amber-deep/70 transition-colors duration-500 group-hover:text-amber-deep">

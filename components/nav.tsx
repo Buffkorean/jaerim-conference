@@ -1,6 +1,7 @@
 'use client'
 
 import { AnimatePresence, motion, useMotionValueEvent, useScroll, useSpring } from 'framer-motion'
+import Image from 'next/image'
 import { useCallback, useEffect, useState } from 'react'
 import { useLang } from './lang-provider'
 import { cn, out5, useReducedMotionSafe } from './ui'
@@ -91,19 +92,24 @@ export function SiteNav({ onOpen2026 }: { onOpen2026: () => void }) {
       <header
         className={cn(
           'fixed inset-x-0 top-0 z-[60] transition-colors duration-500',
-          scrolled ? 'border-b border-paper/10 bg-ink/95' : 'border-b border-transparent',
+          scrolled ? 'bg-ink/95' : '',
         )}
       >
         <div className="flex items-center justify-between gap-4 px-6 py-4 md:px-12 md:py-5">
           <button
             type="button"
             onClick={() => go('hero')}
-            className="group flex items-baseline gap-2.5"
+            className="group flex items-center gap-3"
             aria-label="JAERIM — back to top"
           >
-            <span className="text-[15px] font-medium uppercase tracking-[0.32em] text-paper transition-colors group-hover:text-amber">
-              JAERIM
-            </span>
+            <Image
+              src="/images/jaerim-logo-ink.png"
+              alt=""
+              width={600}
+              height={394}
+              priority
+              className="h-[26px] w-auto md:h-[28px]"
+            />
             <span className="label-sm text-amber">2027</span>
           </button>
 

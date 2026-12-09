@@ -191,7 +191,7 @@ for (const vp of [
     const hrefs = [...document.querySelectorAll('a[href]')].map((a) => a.getAttribute('href') || '')
     const social = ['https://www.instagram.com/jaerim_conference', 'https://www.facebook.com/GOJAERIM', 'https://www.youtube.com/@jaerimconference']
       .map((u) => hrefs.some((h) => h.includes(u)))
-    const discs = [...document.querySelectorAll('#connect a span[style*="background"]')].length
+    const discs = [...document.querySelectorAll('#connect a[style*="background"]')].filter((a) => (a.textContent || '').trim() === '').length
     const buttons = [...document.querySelectorAll('button')].map((b) => (b.getAttribute('aria-label') || b.textContent || '').trim())
     return {
       social,

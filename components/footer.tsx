@@ -17,7 +17,7 @@ export function Footer({ onOpen2026 }: { onOpen2026: () => void }) {
           <div>
             <div className="flex items-center gap-4">
               <Image
-                src="/images/jaerim-logo-light.png"
+                src="/images/jaerim-logo-ink.png"
                 alt="JAERIM"
                 width={600}
                 height={394}
@@ -104,7 +104,7 @@ export function Footer({ onOpen2026 }: { onOpen2026: () => void }) {
           JAERIM
         </p>
 
-        <div className="mt-8 flex flex-col gap-5 border-t border-paper/12 pt-6 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-8 flex flex-col gap-5 pt-2 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex flex-wrap items-center gap-6">
             <LangToggle tone="dark" />
             <span className="label-sm text-paper/25">

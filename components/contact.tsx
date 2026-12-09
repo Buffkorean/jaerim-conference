@@ -68,7 +68,7 @@ export function Contact() {
                     href={contactChannels.whatsappUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-2.5 rounded-full border border-ink/25 px-5 py-3 text-[11px] font-medium uppercase tracking-[0.16em] text-ink/70 transition-colors hover:border-ink/60"
+                    className="inline-flex items-center gap-2.5 px-1 py-3 text-[11px] font-medium uppercase tracking-[0.16em] text-ink/70 transition-colors hover:text-ink"
                   >
                     <WhatsAppGlyph className="h-3.5 w-3.5" />
                     {t.contact.whatsapp}
@@ -77,7 +77,7 @@ export function Contact() {
                   <span
                     aria-disabled="true"
                     title={t.contact.whatsappSoon}
-                    className="inline-flex cursor-default items-center gap-2.5 rounded-full border border-dashed border-ink/20 px-5 py-3 text-[11px] font-medium uppercase tracking-[0.16em] text-ink/30"
+                    className="inline-flex cursor-default items-center gap-2.5 px-1 py-3 text-[11px] font-medium uppercase tracking-[0.16em] text-ink/30"
                   >
                     <WhatsAppGlyph className="h-3.5 w-3.5 opacity-60" />
                     {t.contact.whatsappSoon}
@@ -87,13 +87,13 @@ export function Contact() {
               <p className="body-copy mt-3 max-w-[24rem] text-[0.8rem] text-ink/40">{t.contact.channelsNote}</p>
             </div>
 
-            <dl className="mt-12 border-t border-ink/15">
+            <dl className="mt-12">
               {[
                 { label: t.contact.emailCard, value: contactEmail, href: `mailto:${contactEmail}` },
                 { label: t.contact.dateCard, value: t.contact.dateCardValue },
                 { label: t.contact.placeCard, value: t.contact.placeCardValue },
               ].map((item) => (
-                <div key={item.label} className="flex items-baseline justify-between gap-6 border-b border-ink/15 py-4">
+                <div key={item.label} className="flex items-baseline justify-between gap-6 py-3">
                   <dt className="label-sm text-ink/35">{item.label}</dt>
                   {item.href ? (
                     <dd>

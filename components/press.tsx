@@ -4,7 +4,7 @@ import { motion, useInView } from 'framer-motion'
 import { useEffect, useRef, useState } from 'react'
 import { pressLinks } from '@/lib/data'
 import { useLang } from './lang-provider'
-import { IN_VIEW, SectionMark, ToneSeam, TrackIn, cn, useReducedMotionSafe } from './ui'
+import { IN_VIEW, SectionMark, TrackIn, cn, useReducedMotionSafe } from './ui'
 
 /**
  * A number that rolls up once, without blur or scale.
@@ -75,7 +75,7 @@ export function Press() {
         whileInView={reduced ? undefined : { opacity: 1, y: 0 }}
         viewport={IN_VIEW}
         transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1], delay: Math.min(index, 6) * 0.035 }}
-        className="group relative flex items-baseline justify-between gap-6 border-b border-ink/12 py-5 md:py-6"
+        className="group relative flex items-baseline justify-between gap-6 border-b border-ink/[0.06] py-5 md:py-6"
       >
         <span className="flex items-baseline gap-4 md:gap-8">
           <span className="label-sm tabular w-6 shrink-0 text-amber-deep/60 transition-colors duration-300 group-hover:text-amber-deep">
@@ -107,7 +107,6 @@ export function Press() {
 
   return (
     <section id="press" className="relative overflow-hidden bg-paper text-ink">
-      <ToneSeam tone="light" />
       <div className="mx-auto max-w-[1440px] px-6 py-24 md:px-12 md:py-36">
         <SectionMark index="05" label={t.press.eyebrow} tone="light" />
 
@@ -120,9 +119,9 @@ export function Press() {
         </div>
 
         {/* numerals */}
-        <div className="mt-14 grid grid-cols-2 border-t border-ink/15 md:mt-20 md:grid-cols-4">
+        <div className="mt-14 grid grid-cols-2 gap-y-8 md:mt-20 md:grid-cols-4">
           {stats.map((stat) => (
-            <div key={stat.label} className="border-b border-ink/15 px-1 py-7 md:border-b-0 md:border-l md:px-6 md:first:border-l-0 md:first:pl-0">
+            <div key={stat.label} className="px-1 py-2 md:px-0 md:pr-8">
               <p className="label-sm text-ink/40">{stat.label}</p>
               <p className="mt-3 text-[2.2rem] font-medium leading-none tracking-[-0.04em] text-ink md:text-[3rem]">{stat.value}</p>
               <p className="label-sm mt-2 text-amber-deep/70">{stat.note}</p>

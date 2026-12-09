@@ -6,7 +6,7 @@ import { useCallback, useMemo, useRef, useState } from 'react'
 import { archiveYears } from '@/lib/data'
 import { useLang } from './lang-provider'
 import { Lightbox } from './lightbox'
-import { BracketLink, SectionMark, ToneSeam, cn, useReducedMotionSafe, useScrub } from './ui'
+import { BracketLink, SectionMark, cn, useReducedMotionSafe, useScrub } from './ui'
 
 export function Archive({ onOpen2026 }: { onOpen2026: () => void }) {
   const { t, lang } = useLang()
@@ -61,7 +61,6 @@ export function Archive({ onOpen2026 }: { onOpen2026: () => void }) {
 
   return (
     <section id="archive" ref={sectionRef} className="relative overflow-hidden bg-ink text-paper">
-      <ToneSeam />
       <div className="mx-auto max-w-[1440px] px-6 pt-24 md:px-12 md:pt-36">
         <SectionMark index="04" label={t.archive.eyebrow} />
 
@@ -74,7 +73,7 @@ export function Archive({ onOpen2026 }: { onOpen2026: () => void }) {
         </div>
 
         {/* ------------------------------------------------------ year rail */}
-        <div className="hide-scroll mt-14 flex items-stretch gap-0 overflow-x-auto border-t border-paper/15 md:mt-20" role="group" aria-label={t.archive.title}>
+        <div className="hide-scroll mt-14 flex items-stretch gap-0 overflow-x-auto md:mt-20" role="group" aria-label={t.archive.title}>
           {archiveYears.map((item) => {
             const active = item.year === activeYear
             return (
@@ -83,10 +82,7 @@ export function Archive({ onOpen2026 }: { onOpen2026: () => void }) {
                 type="button"
                 aria-pressed={active}
                 onClick={() => selectYear(item.year)}
-                className={cn(
-                  'group relative shrink-0 border-b px-4 py-4 text-left transition-colors duration-500 first:pl-0 md:px-6 md:py-5',
-                  active ? 'border-amber' : 'border-transparent hover:border-paper/25',
-                )}
+                className="group relative shrink-0 px-4 py-4 text-left transition-colors duration-500 first:pl-0 md:px-6 md:py-5"
               >
                 <span
                   className={cn(
@@ -104,6 +100,13 @@ export function Archive({ onOpen2026 }: { onOpen2026: () => void }) {
                 >
                   {String(item.photos.length).padStart(2, '0')}
                 </span>
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    'absolute inset-x-4 bottom-1 h-px origin-left bg-amber transition-transform duration-500 first:left-0',
+                    active ? 'scale-x-100' : 'scale-x-0',
+                  )}
+                />
               </button>
             )
           })}
@@ -124,7 +127,7 @@ export function Archive({ onOpen2026 }: { onOpen2026: () => void }) {
                 className="group block w-full text-left"
                 aria-label={`${t.archive.gallery}: ${photo?.caption}`}
               >
-                <span className="print print-lift frame relative block aspect-[4/5] w-full">
+                <span className="print print-lift relative block aspect-[4/5] w-full">
                   {photo ? (
                     <Image src={photo.src} alt={photo.caption} fill sizes="(max-width: 768px) 92vw, 52vw" loading="eager" className="object-cover" />
                   ) : null}
@@ -169,8 +172,8 @@ export function Archive({ onOpen2026 }: { onOpen2026: () => void }) {
                       aria-label={thumb.caption}
                       aria-pressed={index === photoIndex}
                       className={cn(
-                        'print relative h-12 w-16 shrink-0 border transition-opacity duration-300 md:h-14 md:w-20',
-                        index === photoIndex ? 'border-amber opacity-100' : 'border-paper/15 opacity-45 hover:opacity-90',
+                        'print relative h-12 w-16 shrink-0 transition-opacity duration-300 md:h-14 md:w-20',
+                        index === photoIndex ? 'opacity-100' : 'opacity-40 hover:opacity-90',
                       )}
                     >
                       <Image src={thumb.src} alt="" fill sizes="80px" loading="lazy" className="object-cover" />
@@ -186,7 +189,7 @@ export function Archive({ onOpen2026 }: { onOpen2026: () => void }) {
                       type="button"
                       onClick={() => step(-1)}
                       aria-label={t.archive.prev}
-                      className="flex h-9 w-9 items-center justify-center border border-paper/20 text-paper/70 transition-colors hover:border-amber hover:text-amber"
+                      className="flex h-9 w-9 items-center justify-center text-paper/60 transition-colors hover:text-amber"
                     >
                       <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
                         <path d="M15 5l-7 7 7 7" strokeLinecap="round" strokeLinejoin="round" />
@@ -196,7 +199,7 @@ export function Archive({ onOpen2026 }: { onOpen2026: () => void }) {
                       type="button"
                       onClick={() => step(1)}
                       aria-label={t.archive.next}
-                      className="flex h-9 w-9 items-center justify-center border border-paper/20 text-paper/70 transition-colors hover:border-amber hover:text-amber"
+                      className="flex h-9 w-9 items-center justify-center text-paper/60 transition-colors hover:text-amber"
                     >
                       <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
                         <path d="M9 5l7 7-7 7" strokeLinecap="round" strokeLinejoin="round" />
@@ -258,7 +261,7 @@ export function Archive({ onOpen2026 }: { onOpen2026: () => void }) {
                   key={`${moment.src}-${index}`}
                   type="button"
                   onClick={() => setMomentLightbox(moments.findIndex((item) => item.src === moment.src && item.year === moment.year))}
-                  className="print print-mat group relative h-[22vh] w-[34vw] shrink-0 border border-paper/10 transition-colors duration-500 hover:border-amber/60 md:h-[30vh] md:w-[19vw]"
+                  className="print print-mat group relative h-[22vh] w-[34vw] shrink-0 md:h-[30vh] md:w-[19vw]"
                   aria-label={`${t.archive.gallery}: ${moment.caption}`}
                 >
                   {wallOn ? (

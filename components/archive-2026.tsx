@@ -70,12 +70,13 @@ export function Archive2026({
             initial={{ opacity: 0, y: 40, scale: 0.985 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ duration: 0.5, ease: silk }}
-            className="fixed inset-x-0 bottom-0 top-6 z-[86] mx-auto flex w-[min(1120px,94vw)] flex-col overflow-hidden border border-paper/15 bg-paper text-ink md:top-10 md:bottom-10"
+            className="fixed inset-x-0 bottom-0 top-6 z-[86] mx-auto flex w-[min(1120px,94vw)] flex-col overflow-hidden bg-paper text-ink md:top-10 md:bottom-10"
           >
             {/* header */}
-            <div className="relative shrink-0 border-b border-paper/15 bg-ink px-5 py-6 text-paper md:px-9 md:py-7">
+            <div className="relative shrink-0 bg-ink px-5 py-6 text-paper md:px-9 md:py-7">
               <div className="relative flex items-start justify-between gap-4">
                 <div>
+                  <Image src="/images/jaerim-logo-ink.png" alt="" width={600} height={394} className="mb-4 h-6 w-auto" />
                   <p className="text-[9px] uppercase tracking-[0.3em] text-gold-pale/70">{a.eyebrow}</p>
                   <h2 className="mt-2 font-display text-3xl font-light md:text-4xl">{a.title}</h2>
                   <p className="mt-2 max-w-2xl text-xs leading-relaxed text-ivory/55">{a.subtitle}</p>
@@ -168,7 +169,7 @@ export function Archive2026({
                           href={registerForm2026}
                           target="_blank"
                           rel="noreferrer"
-                          className="flex items-center justify-between rounded-sm border border-midnight/10 px-4 py-3 text-[10px] uppercase tracking-[0.16em] text-midnight/50 transition-colors hover:border-gold/40 hover:text-midnight"
+                          className="flex items-center justify-between px-1 py-3 text-[10px] uppercase tracking-[0.16em] text-midnight/50 transition-colors hover:text-midnight"
                         >
                           {a.registerFormLink}
                           <span className="text-[9px] text-midnight/30">{a.registrationClosed}</span>
@@ -180,7 +181,7 @@ export function Archive2026({
                   {tab === 'schedule' ? (
                     <div>
                       <p className="mb-5 text-xs text-ink/50">{a.scheduleNote}</p>
-                      <div className="divide-y divide-midnight/10 border-y border-midnight/10">
+                      <div className="divide-y divide-midnight/[0.07]">
                         {days.map((day, index) => {
                           const isOpen = openDay === index
                           return (
@@ -232,17 +233,17 @@ export function Archive2026({
                             [a.venue.subwayLabel, a.venue.subway],
                             [a.venue.outdoorLabel, a.venue.outdoor],
                           ].map(([label, value]) => (
-                            <div key={label} className="flex justify-between gap-4 border-b border-midnight/10 pb-2">
+                            <div key={label} className="flex justify-between gap-4 py-1.5">
                               <dt className="text-midnight/40">{label}</dt>
                               <dd className="text-right text-ink/70">{value}</dd>
                             </div>
                           ))}
                         </dl>
                         <div className="flex gap-2">
-                          <a href="https://naver.me/xq3aw2n7" target="_blank" rel="noreferrer" className="rounded-full border border-midnight/15 px-4 py-2 text-[10px] uppercase tracking-[0.16em] text-midnight/60 transition-colors hover:border-gold/50 hover:text-midnight">
+                          <a href="https://naver.me/xq3aw2n7" target="_blank" rel="noreferrer" className="text-[10px] uppercase tracking-[0.16em] text-midnight/60 underline-offset-4 transition-colors hover:text-midnight hover:underline">
                             {a.venue.maps}
                           </a>
-                          <a href="https://maps.google.com/?q=Sahmyook+University+Seoul" target="_blank" rel="noreferrer" className="rounded-full border border-midnight/15 px-4 py-2 text-[10px] uppercase tracking-[0.16em] text-midnight/60 transition-colors hover:border-gold/50 hover:text-midnight">
+                          <a href="https://maps.google.com/?q=Sahmyook+University+Seoul" target="_blank" rel="noreferrer" className="text-[10px] uppercase tracking-[0.16em] text-midnight/60 underline-offset-4 transition-colors hover:text-midnight hover:underline">
                             {a.venue.googleMaps}
                           </a>
                         </div>
@@ -276,7 +277,7 @@ export function Archive2026({
                           <p className="text-[10px] uppercase tracking-[0.2em] text-midnight/45">{a.venue.hoursTitle}</p>
                           <div className="mt-2 space-y-1 text-xs">
                             {a.venue.hours.map(([meal, time]) => (
-                              <div key={meal} className="flex justify-between border-b border-midnight/10 pb-1">
+                              <div key={meal} className="flex justify-between py-1">
                                 <span className="text-ink/55">{meal}</span>
                                 <span className="tabular-nums text-midnight/70">{time}</span>
                               </div>
@@ -286,7 +287,7 @@ export function Archive2026({
                         </div>
                         <div className="flex gap-4 text-xs">
                           {a.venue.floors.map(([label, value]) => (
-                            <div key={label} className="flex-1 rounded-sm border border-midnight/10 p-3">
+                            <div key={label} className="flex-1 py-1">
                               <p className="text-[9px] uppercase tracking-[0.18em] text-midnight/40">{label}</p>
                               <p className="mt-1 text-ink/70">{value}</p>
                             </div>
@@ -302,7 +303,7 @@ export function Archive2026({
                   {tab === 'speakers' ? (
                     <div className="grid gap-4 sm:grid-cols-2">
                       {speakers.map((speaker) => (
-                        <article key={speaker.name} className="rounded-sm border border-midnight/10 bg-ivory-paper/70 p-4">
+                        <article key={speaker.name} className="py-2">
                           <div className="flex items-center gap-3">
                             <div className="relative h-14 w-14 overflow-hidden rounded-full bg-midnight/10">
                               <Image src={speaker.photo} alt={speaker.name} fill sizes="56px" className="object-cover" style={{ objectPosition: '50% 22%' }} />
@@ -320,7 +321,7 @@ export function Archive2026({
                           {speaker.sessions && speaker.sessions.length ? (
                             <ul className="mt-3 flex flex-wrap gap-1.5">
                               {speaker.sessions.map((session) => (
-                                <li key={session} className="rounded-full border border-midnight/10 px-2 py-1 text-[9px] text-ink/50">
+                                <li key={session} className="text-[9px] text-ink/45">
                                   {session}
                                 </li>
                               ))}
@@ -335,7 +336,7 @@ export function Archive2026({
                     <div className="space-y-8">
                       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                         {committee.map((person) => (
-                          <article key={person.name} className="flex items-center gap-3 rounded-sm border border-midnight/10 p-3">
+                          <article key={person.name} className="flex items-center gap-3 py-2">
                             <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-full bg-midnight/10">
                               {person.photo ? (
                                 <Image src={person.photo} alt={person.name} fill sizes="64px" className="object-cover" style={{ objectPosition: '50% 25%' }} />
@@ -355,7 +356,7 @@ export function Archive2026({
                         <p className="eyebrow mb-3 text-gold-dark/70">{lang === 'ko' ? '통역' : 'Translators'}</p>
                         <div className="flex flex-wrap gap-2">
                           {translators.map((person) => (
-                            <div key={person.name} className="flex items-center gap-2 rounded-full border border-midnight/10 py-1 pl-1 pr-3">
+                            <div key={person.name} className="flex items-center gap-2 py-1">
                               <div className="relative h-7 w-7 overflow-hidden rounded-full bg-midnight/10">
                                 <Image src={person.photo} alt="" fill sizes="28px" className="object-cover" />
                               </div>
@@ -370,7 +371,7 @@ export function Archive2026({
                   {tab === 'pricing' ? (
                     <div className="max-w-xl">
                       <p className="mb-5 text-xs leading-relaxed text-ink/55">{a.pricingNote}</p>
-                      <div className="divide-y divide-midnight/10 border-y border-midnight/10">
+                      <div className="divide-y divide-midnight/[0.07]">
                         <div className="flex justify-between py-2 text-[10px] uppercase tracking-[0.18em] text-midnight/40">
                           <span>{a.pricingHeader[0]}</span>
                           <span>{a.pricingHeader[1]}</span>

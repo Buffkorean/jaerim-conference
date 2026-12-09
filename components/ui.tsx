@@ -234,37 +234,6 @@ export function SectionMark({
   )
 }
 
-/** A 1px amber rule that sweeps across the top edge of a chapter. */
-export function ToneSeam({ tone = 'dark' }: { tone?: 'dark' | 'light' }) {
-  const ref = useRef<HTMLDivElement>(null)
-  const reduced = useReducedMotionSafe()
-  const [on, setOn] = useState(false)
-  useEffect(() => {
-    const node = ref.current
-    if (!node || reduced) return
-    const io = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          setOn(true)
-          io.disconnect()
-        }
-      },
-      { threshold: 0.01 },
-    )
-    io.observe(node)
-    return () => io.disconnect()
-  }, [reduced])
-  return (
-    <div
-      ref={ref}
-      aria-hidden="true"
-      className={cn('pointer-events-none absolute inset-x-0 top-0 h-px', tone === 'dark' ? 'bg-paper/10' : 'bg-ink/10')}
-    >
-      <div data-on={on || reduced} className="seam-sweep h-px w-full bg-amber/70" />
-    </div>
-  )
-}
-
 /* ------------------------------------------------------------ buttons --- */
 
 export function Pill({
