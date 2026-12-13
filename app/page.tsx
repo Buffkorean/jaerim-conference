@@ -3,8 +3,11 @@
 import { MotionConfig } from 'framer-motion'
 import { useCallback, useState } from 'react'
 import { Curtain } from '@/components/curtain'
+import { FloatingPill } from '@/components/floating-pill'
 import { LangProvider, useLang } from '@/components/lang-provider'
+import { Manifesto, Moments } from '@/components/manifesto'
 import { SiteNav } from '@/components/nav'
+import { QuickJump } from '@/components/quick-jump'
 import { Hero } from '@/components/hero'
 import { Story } from '@/components/story'
 import { Discipleship } from '@/components/discipleship'
@@ -41,11 +44,24 @@ export default function Page() {
       <LangProvider>
         <SkipLink />
         <SiteNav onOpen2026={() => open2026('overview')} />
+        <QuickJump />
         <main id="main">
           <Curtain tone="ink" z={5} dim={false}>
             <Hero />
           </Curtain>
           <Story />
+          {/* the manifesto and the four ways in, on their own sheet between
+              the story and the programme */}
+          <Curtain tone="ink" z={13}>
+            <section id="manifesto" className="relative bg-ink text-paper">
+              <div className="mx-auto max-w-[1440px] px-6 py-24 md:px-12 md:py-32">
+                <Manifesto />
+                <div className="mt-20 border-t border-paper/15 pt-14 md:mt-28 md:pt-16">
+                  <Moments />
+                </div>
+              </div>
+            </section>
+          </Curtain>
           <Curtain tone="ink" z={15}>
             <Discipleship />
           </Curtain>
@@ -69,6 +85,7 @@ export default function Page() {
           </Curtain>
         </main>
         <Footer onOpen2026={() => open2026('overview')} />
+        <FloatingPill />
         <Archive2026
           open={drawer.open}
           tab={drawer.tab}

@@ -192,7 +192,7 @@ function ClosingPanel({ onOpenPoster }: { onOpenPoster: () => void }) {
           <p className="body-copy mt-8 max-w-[36rem] text-ink/65">{t.call.closing.body}</p>
           <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
             <a
-              href="#contact"
+              href="/register"
               className="group inline-flex items-center gap-3 rounded-full bg-ink px-6 py-3 text-[11px] font-medium uppercase tracking-[0.18em] text-paper transition-colors duration-500 hover:bg-amber hover:text-ink"
             >
               {t.call.closing.cta}

@@ -297,6 +297,21 @@ html[lang='ko'] .serif-italic {
   box-shadow: 0 -22px 44px -30px rgba(0, 0, 0, 0.55);
 }
 
+/* ------------------------------------------------ marquee ------- */
+
+/* Two identical strips travel as one track; half a track is one strip, so the
+   loop point is invisible. */
+.marquee-track {
+  animation: marquee 54s linear infinite;
+  will-change: transform;
+}
+
+@keyframes marquee {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
 /* ------------------------------------------------ utilities ------ */
 
 .hide-scroll {
@@ -372,5 +387,9 @@ html[lang='ko'] .serif-italic {
   .hero-wipe {
     clip-path: none;
     animation: none !important;
+  }
+  .marquee-track {
+    animation: none !important;
+    transform: none;
   }
 }

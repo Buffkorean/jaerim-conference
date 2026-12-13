@@ -1,14 +1,27 @@
 'use client'
 
 import Image from 'next/image'
+import Link from 'next/link'
 import { contactEmail } from '@/lib/data'
-import { useLang } from './lang-provider'
+import { useLang, usePageCopy } from './lang-provider'
 import { LangToggle } from './nav'
 import { cn } from './ui'
 
-export function Footer({ onOpen2026 }: { onOpen2026: () => void }) {
+export function Footer({ onOpen2026, pageMode = false }: { onOpen2026?: () => void; pageMode?: boolean }) {
   const { t, lang } = useLang()
+  const pages = usePageCopy().pages
   const scrollTop = () => window.scrollTo({ top: 0, behavior: 'smooth' })
+
+  const sectionHref = (id: string) => (pageMode ? `/#${id}` : `#${id}`)
+
+  const pageLinks = [
+    { href: '/register', label: pages.register },
+    { href: '/give', label: pages.give },
+    { href: '/about', label: pages.about },
+    { href: '/archives', label: pages.archives },
+    { href: '/faq', label: pages.faq },
+    { href: '/privacy', label: pages.privacy },
+  ]
 
   return (
     <footer className="relative z-[50] overflow-hidden bg-ink text-paper">
@@ -32,21 +45,21 @@ export function Footer({ onOpen2026 }: { onOpen2026: () => void }) {
             <p className="body-copy mt-6 max-w-[26rem] text-[0.8125rem] text-paper/35">{t.footer.note}</p>
           </div>
 
-          <div className="grid grid-cols-2 gap-8 sm:grid-cols-3">
+          <div className="grid grid-cols-2 gap-8 sm:grid-cols-4">
             <div>
               <p className="label-sm text-amber/70">2027</p>
               <ul className="mt-5 space-y-3">
                 {[t.nav.items[1], t.nav.items[2], t.nav.items[3]].map((item) => (
                   <li key={item.id}>
-                    <a href={`#${item.id}`} className="text-[0.9rem] text-paper/55 transition-colors hover:text-paper">
+                    <Link href={sectionHref(item.id)} className="text-[0.9rem] text-paper/55 transition-colors hover:text-paper">
                       {item.label}
-                    </a>
+                    </Link>
                   </li>
                 ))}
                 <li>
-                  <a href="#support" className="text-[0.9rem] text-paper/55 transition-colors hover:text-paper">
+                  <Link href={sectionHref('support')} className="text-[0.9rem] text-paper/55 transition-colors hover:text-paper">
                     {t.nav.items[6].label}
-                  </a>
+                  </Link>
                 </li>
               </ul>
             </div>
@@ -55,24 +68,43 @@ export function Footer({ onOpen2026 }: { onOpen2026: () => void }) {
               <p className="label-sm text-amber/70">{t.archive.archive2026}</p>
               <ul className="mt-5 space-y-3">
                 <li>
-                  <button type="button" onClick={onOpen2026} className="text-left text-[0.9rem] text-paper/55 transition-colors hover:text-paper">
-                    {t.archive.open2026}
-                  </button>
+                  {pageMode || !onOpen2026 ? (
+                    <Link href="/archives" className="text-left text-[0.9rem] text-paper/55 transition-colors hover:text-paper">
+                      {t.archive.open2026}
+                    </Link>
+                  ) : (
+                    <button type="button" onClick={onOpen2026} className="text-left text-[0.9rem] text-paper/55 transition-colors hover:text-paper">
+                      {t.archive.open2026}
+                    </button>
+                  )}
                 </li>
                 <li>
-                  <a href="#archive" className="text-[0.9rem] text-paper/55 transition-colors hover:text-paper">
-                    {t.archive.title}
-                  </a>
+                  <Link href="/archives" className="text-[0.9rem] text-paper/55 transition-colors hover:text-paper">
+                    {lang === 'ko' ? '연도별 아카이브' : 'Archive by year'}
+                  </Link>
                 </li>
                 <li>
-                  <a href="#press" className="text-[0.9rem] text-paper/55 transition-colors hover:text-paper">
+                  <Link href={sectionHref('press')} className="text-[0.9rem] text-paper/55 transition-colors hover:text-paper">
                     {t.nav.items[5].label}
-                  </a>
+                  </Link>
                 </li>
               </ul>
             </div>
 
-            <div className="col-span-2 sm:col-span-1">
+            <div>
+              <p className="label-sm text-amber/70">{lang === 'ko' ? '페이지' : 'PAGES'}</p>
+              <ul className="mt-5 space-y-3">
+                {pageLinks.map((item) => (
+                  <li key={item.href}>
+                    <Link href={item.href} className="text-[0.9rem] text-paper/55 transition-colors hover:text-paper">
+                      {item.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div>
               <p className="label-sm text-amber/70">{lang === 'ko' ? '연락' : 'CONTACT'}</p>
               <ul className="mt-5 space-y-3">
                 <li>
@@ -91,9 +123,9 @@ export function Footer({ onOpen2026 }: { onOpen2026: () => void }) {
                   </a>
                 </li>
                 <li>
-                  <a href="#contact" className="text-[0.9rem] text-paper/55 transition-colors hover:text-paper">
+                  <Link href={sectionHref('contact')} className="text-[0.9rem] text-paper/55 transition-colors hover:text-paper">
                     {t.nav.items[8].label}
-                  </a>
+                  </Link>
                 </li>
               </ul>
             </div>

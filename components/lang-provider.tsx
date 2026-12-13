@@ -2,6 +2,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
 import { copy, type Copy, type Lang } from '@/lib/content'
+import { pageCopy, type PageCopyType } from '@/lib/page-copy'
 
 type LangContextValue = {
   lang: Lang
@@ -68,4 +69,10 @@ export function useLang() {
   const ctx = useContext(LangContext)
   if (!ctx) throw new Error('useLang must be used inside LangProvider')
   return ctx
+}
+
+/** Copy for the standalone pages and the editorial blocks that sit beside them. */
+export function usePageCopy(): PageCopyType {
+  const { lang } = useLang()
+  return pageCopy[lang]
 }
