@@ -3,6 +3,7 @@
 import { motion, useScroll, useSpring, useTransform } from 'framer-motion'
 import { useEffect, useRef, useState } from 'react'
 import { Countdown } from './countdown'
+import { Marquee } from './marquee'
 import { RegisterCta } from './register-cta'
 import { useLang } from './lang-provider'
 import { cn, useReducedMotionSafe } from './ui'
@@ -184,7 +185,7 @@ export function Hero() {
         />
 
         {/* ---------------------------------------------------------- the type */}
-        <div className="relative z-10 flex h-full flex-col justify-between px-6 pb-6 pt-[calc(env(safe-area-inset-top)+82px)] md:px-12 md:pb-9 md:pt-[104px]">
+        <div className="relative z-10 flex h-full flex-col justify-between px-6 pb-[62px] pt-[calc(env(safe-area-inset-top)+82px)] md:px-12 md:pb-[74px] md:pt-[104px]">
           <div className="hero-fade flex items-center gap-4" style={{ animationDelay: '0.1s' }}>
             <span className="block h-px w-10 bg-amber" aria-hidden="true" />
             <p className="label text-paper/60">{t.hero.eyebrow}</p>
@@ -261,6 +262,12 @@ export function Hero() {
               </button>
             </motion.div>
           </div>
+        </div>
+
+        {/* the ticker closes the room: it rides the hero's bottom edge and
+            leaves with it */}
+        <div className="absolute inset-x-0 bottom-0 z-20">
+          <Marquee />
         </div>
       </div>
     </section>

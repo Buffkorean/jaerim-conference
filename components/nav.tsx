@@ -2,13 +2,15 @@
 
 import { AnimatePresence, motion, useMotionValueEvent, useScroll, useSpring } from 'framer-motion'
 import Image from 'next/image'
+import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 import { useCallback, useEffect, useState } from 'react'
-import { useLang } from './lang-provider'
+import { useLang, usePageCopy } from './lang-provider'
 import { cn, out5, useReducedMotionSafe } from './ui'
 
 /** EN / 한국어 — plain type, amber rule under the active one. */
 export function LangToggle({ tone = 'dark', className }: { tone?: 'dark' | 'light'; className?: string }) {
-  const { lang, setLang, t } = useLang()
+  const { lang, setLang } = useLang()
   const dark = tone === 'dark'
   return (
     <div className={cn('flex items-center gap-3', className)} role="group" aria-label="Language">
@@ -40,15 +42,30 @@ export function LangToggle({ tone = 'dark', className }: { tone?: 'dark' | 'ligh
   )
 }
 
-export function SiteNav({ onOpen2026 }: { onOpen2026: () => void }) {
+type SectionItem = { id: string; label: string }
+
+/**
+ * The site header.
+ *
+ * On `/` the section names scroll the page. On every other page the same names
+ * keep their meaning by pointing back at `/#id`, so a reader who arrives on
+ * `/give` from a shared link can still reach the rest of the site. The drawer
+ * carries the standalone pages as well.
+ */
+export function SiteNav({ onOpen2026, pageMode = false }: { onOpen2026?: () => void; pageMode?: boolean }) {
   const { t, lang } = useLang()
+  const pages = usePageCopy().pages
+  const pathname = usePathname()
   const reduced = useReducedMotionSafe()
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
-  const { scrollYProgress } = useScroll()
+  const { scrollY, scrollYProgress } = useScroll()
   const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 30, restDelta: 0.001 })
 
-  useMotionValueEvent(scrollYProgress, 'change', (value) => setScrolled(value > 0.005))
+  /* The bar turns solid as soon as the page moves at all — over a photograph a
+   * transparent header is unreadable, and `scrollYProgress` alone can miss a
+   * jump (anchor, restored scroll position). */
+  useMotionValueEvent(scrollY, 'change', (value) => setScrolled(value > 8))
 
   useEffect(() => {
     if (!open) return
@@ -70,7 +87,7 @@ export function SiteNav({ onOpen2026 }: { onOpen2026: () => void }) {
     }, 260)
   }, [])
 
-  const items = [
+  const items: SectionItem[] = [
     { id: 'call', label: t.nav.items[1].label },
     { id: 'discipleship', label: t.nav.items[2].label },
     { id: 'leadership', label: t.nav.items[3].label },
@@ -80,6 +97,17 @@ export function SiteNav({ onOpen2026 }: { onOpen2026: () => void }) {
     { id: 'connect', label: t.nav.items[7].label },
     { id: 'contact', label: t.nav.items[8].label },
   ]
+
+  const pageLinks = [
+    { href: '/register', label: pages.register },
+    { href: '/give', label: pages.give },
+    { href: '/about', label: pages.about },
+    { href: '/archives', label: pages.archives },
+    { href: '/faq', label: pages.faq },
+    { href: '/privacy', label: pages.privacy },
+  ]
+
+  const close = () => setOpen(false)
 
   return (
     <>
@@ -92,13 +120,16 @@ export function SiteNav({ onOpen2026 }: { onOpen2026: () => void }) {
       <header
         className={cn(
           'fixed inset-x-0 top-0 z-[60] transition-colors duration-500',
-          scrolled ? 'bg-ink/95' : '',
+          scrolled || pageMode ? 'bg-ink/95' : '',
         )}
       >
         <div className="flex items-center justify-between gap-4 px-6 py-4 md:px-12 md:py-5">
-          <button
-            type="button"
-            onClick={() => go('hero')}
+          <Link
+            href="/"
+            onClick={pageMode ? undefined : (event) => {
+              event.preventDefault()
+              go('hero')
+            }}
             className="group flex items-center gap-3"
             aria-label="JAERIM — back to top"
           >
@@ -111,19 +142,37 @@ export function SiteNav({ onOpen2026 }: { onOpen2026: () => void }) {
               className="h-[26px] w-auto md:h-[28px]"
             />
             <span className="label-sm text-amber">2027</span>
-          </button>
+          </Link>
 
           <nav className="hidden items-center gap-7 lg:flex" aria-label={t.nav.menu}>
-            {items.slice(0, 5).map((item) => (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => go(item.id)}
-                className="label-sm text-paper/50 transition-colors duration-300 hover:text-paper"
-              >
-                {item.label}
-              </button>
-            ))}
+            {pageMode
+              ? [
+                  { href: '/about', label: pages.about, id: 'about' },
+                  { href: '/archives', label: pages.archives, id: 'archives' },
+                  { href: '/faq', label: pages.faq, id: 'faq' },
+                ].map((item) => (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    aria-current={pathname === item.href ? 'page' : undefined}
+                    className={cn(
+                      'label-sm transition-colors duration-300 hover:text-paper',
+                      pathname === item.href ? 'text-amber' : 'text-paper/50',
+                    )}
+                  >
+                    {item.label}
+                  </Link>
+                ))
+              : items.slice(0, 5).map((item) => (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => go(item.id)}
+                    className="label-sm text-paper/50 transition-colors duration-300 hover:text-paper"
+                  >
+                    {item.label}
+                  </button>
+                ))}
           </nav>
 
           <div className="flex items-center gap-5 md:gap-7">
@@ -155,7 +204,7 @@ export function SiteNav({ onOpen2026 }: { onOpen2026: () => void }) {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.35 }}
-              onClick={() => setOpen(false)}
+              onClick={close}
               aria-hidden="true"
             />
             <motion.aside
@@ -173,7 +222,7 @@ export function SiteNav({ onOpen2026 }: { onOpen2026: () => void }) {
                 <span className="text-[13px] font-medium uppercase tracking-[0.32em] text-paper/70">JAERIM 2027</span>
                 <button
                   type="button"
-                  onClick={() => setOpen(false)}
+                  onClick={close}
                   aria-label={t.nav.close}
                   className="label-sm flex items-center gap-2 text-paper/60 transition-colors hover:text-paper"
                 >
@@ -194,41 +243,71 @@ export function SiteNav({ onOpen2026 }: { onOpen2026: () => void }) {
                       transition={{ duration: 0.6, ease: out5, delay: 0.12 + index * 0.04 }}
                       className="border-b border-paper/10"
                     >
-                      <button
-                        type="button"
-                        onClick={() => go(item.id)}
-                        className="group flex w-full items-baseline justify-between gap-4 py-4 text-left"
-                      >
-                        <span className="d-md text-paper/85 transition-colors duration-300 group-hover:text-amber">{item.label}</span>
-                        <span className="label-sm tabular text-paper/30 transition-colors group-hover:text-amber">
-                          {String(index + 1).padStart(2, '0')}
-                        </span>
-                      </button>
+                      {pageMode ? (
+                        <Link
+                          href={`/#${item.id}`}
+                          onClick={close}
+                          className="group flex w-full items-baseline justify-between gap-4 py-4 text-left"
+                        >
+                          <span className="d-md text-paper/85 transition-colors duration-300 group-hover:text-amber">{item.label}</span>
+                          <span className="label-sm tabular text-paper/30 transition-colors group-hover:text-amber">
+                            {String(index + 1).padStart(2, '0')}
+                          </span>
+                        </Link>
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={() => go(item.id)}
+                          className="group flex w-full items-baseline justify-between gap-4 py-4 text-left"
+                        >
+                          <span className="d-md text-paper/85 transition-colors duration-300 group-hover:text-amber">{item.label}</span>
+                          <span className="label-sm tabular text-paper/30 transition-colors group-hover:text-amber">
+                            {String(index + 1).padStart(2, '0')}
+                          </span>
+                        </button>
+                      )}
                     </motion.li>
                   ))}
                   <li className="border-b border-paper/10">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setOpen(false)
-                        onOpen2026()
-                      }}
-                      className="group flex w-full items-baseline justify-between gap-4 py-4 text-left"
-                    >
-                      <span className="d-md text-paper/85 transition-colors duration-300 group-hover:text-amber">{t.archive.archive2026}</span>
-                      <span className="label-sm text-amber/70">{lang === 'ko' ? '보관' : 'ARCHIVE'}</span>
-                    </button>
+                    {pageMode || !onOpen2026 ? (
+                      <Link href="/archives" onClick={close} className="group flex w-full items-baseline justify-between gap-4 py-4 text-left">
+                        <span className="d-md text-paper/85 transition-colors duration-300 group-hover:text-amber">{t.archive.archive2026}</span>
+                        <span className="label-sm text-amber/70">{lang === 'ko' ? '보관' : 'ARCHIVE'}</span>
+                      </Link>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          close()
+                          onOpen2026()
+                        }}
+                        className="group flex w-full items-baseline justify-between gap-4 py-4 text-left"
+                      >
+                        <span className="d-md text-paper/85 transition-colors duration-300 group-hover:text-amber">{t.archive.archive2026}</span>
+                        <span className="label-sm text-amber/70">{lang === 'ko' ? '보관' : 'ARCHIVE'}</span>
+                      </button>
+                    )}
                   </li>
                 </ul>
 
-                <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3">
-                  <a href="#contact" className="label-sm bracket text-paper/60 transition-colors hover:text-paper">
-                    {t.nav.cta}
-                  </a>
-                  <a href="#support" className="label-sm bracket text-paper/60 transition-colors hover:text-paper">
-                    {t.nav.items[6].label}
-                  </a>
-                </div>
+                <p className="label-sm mt-10 text-paper/30">{lang === 'ko' ? '페이지' : 'PAGES'}</p>
+                <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-3">
+                  {pageLinks.map((item) => (
+                    <li key={item.href}>
+                      <Link
+                        href={item.href}
+                        onClick={close}
+                        aria-current={pathname === item.href ? 'page' : undefined}
+                        className={cn(
+                          'label-sm bracket transition-colors',
+                          pathname === item.href ? 'text-amber' : 'text-paper/60 hover:text-paper',
+                        )}
+                      >
+                        {item.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
               </nav>
 
               <div className="border-t border-paper/10 px-6 py-6 md:px-10">

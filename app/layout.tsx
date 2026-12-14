@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import localFont from 'next/font/local'
 import './globals.css'
+import { shareImage, siteUrl } from '@/lib/seo'
 
 const display = localFont({
   src: [
@@ -23,8 +24,6 @@ const body = localFont({
   fallback: ['system-ui', 'sans-serif'],
 })
 
-const siteUrl = 'https://jaerim.org'
-
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
@@ -43,27 +42,34 @@ export const metadata: Metadata = {
   ],
   openGraph: {
     title: 'JAERIM Conference 2027 — A call to build for eternity',
-    description: 'Fall 2027 · JAERIM Conference 2027',
+    description: 'Fall 2027 · JAERIM Conference 2027 · 재림성회',
     url: siteUrl,
     siteName: 'JAERIM',
-    images: [{ url: '/images/hero-2027.jpg', width: 1672, height: 941, alt: 'JAERIM Conference 2027' }],
+    images: [shareImage],
     locale: 'en_US',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
     title: 'JAERIM Conference 2027 — A call to build for eternity',
-    description: 'Fall 2027 · JAERIM Conference 2027',
-    images: ['/images/hero-2027.jpg'],
+    description: 'Fall 2027 · JAERIM Conference 2027 · 재림성회',
+    images: [shareImage.url],
   },
   alternates: {
     canonical: siteUrl,
     languages: { en: siteUrl, ko: siteUrl },
   },
+  /* The mark on the site's ink ground — see scripts/brand-assets.py. */
   icons: {
-    icon: '/images/jaerim-logo.png',
-    apple: '/images/jaerim-logo.png',
+    icon: [
+      { url: '/favicon.ico', sizes: 'any' },
+      { url: '/icon.png', type: 'image/png', sizes: '512x512' },
+    ],
+    shortcut: '/favicon.ico',
+    apple: [{ url: '/apple-icon.png', type: 'image/png', sizes: '180x180' }],
   },
+  /* Pre-domain skeleton: stay out of Google and Naver until jaerim.org is bought. */
+  robots: { index: false, follow: false },
 }
 
 export const viewport: Viewport = {
@@ -81,6 +87,7 @@ const eventJsonLd = {
   eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
   description:
     'Four days of worship, teaching, and discipleship for young Adventists, under the theme “A call to build for eternity” (Genesis 7:5). Venue to be announced.',
+  image: [`${siteUrl}${shareImage.url}`],
   location: {
     '@type': 'Place',
     name: 'To be announced',

@@ -1,6 +1,7 @@
 'use client'
 
 import { motion } from 'framer-motion'
+import Link from 'next/link'
 import { conference } from '@/lib/site-config'
 import { useLang } from './lang-provider'
 import { cn, useReducedMotionSafe } from './ui'
@@ -8,9 +9,9 @@ import { cn, useReducedMotionSafe } from './ui'
 /**
  * The one filled button on the page.
  *
- * Until `conference.registrationUrl` is filled in it is honestly labelled
- * "coming soon" and sends people to the contact form. Set the URL and the same
- * button becomes a live registration link.
+ * Until `conference.registrationUrl` exists it points at `/register`, where the
+ * reader can leave an address for the day registration opens. Set the URL and
+ * the same button becomes a live registration link.
  */
 export function RegisterCta({ className, size = 'md' }: { className?: string; size?: 'md' | 'lg' }) {
   const { t } = useLang()
@@ -42,17 +43,32 @@ export function RegisterCta({ className, size = 'md' }: { className?: string; si
     </>
   )
 
+  const hover = reduced ? undefined : { y: -2 }
+  const tap = reduced ? undefined : { scale: 0.985 }
+  const transition = { type: 'spring', stiffness: 320, damping: 24 } as const
+
+  if (open) {
+    return (
+      <motion.a
+        href={conference.registrationUrl}
+        target="_blank"
+        rel="noreferrer"
+        whileHover={hover}
+        whileTap={tap}
+        transition={transition}
+        className={cls}
+        aria-label={t.register.ariaOpen}
+      >
+        {body}
+      </motion.a>
+    )
+  }
+
   return (
-    <motion.a
-      href={open ? conference.registrationUrl : '#contact'}
-      {...(open ? { target: '_blank', rel: 'noreferrer' } : {})}
-      whileHover={reduced ? undefined : { y: -2 }}
-      whileTap={reduced ? undefined : { scale: 0.985 }}
-      transition={{ type: 'spring', stiffness: 320, damping: 24 }}
-      className={cls}
-      aria-label={open ? t.register.ariaOpen : t.register.ariaSoon}
-    >
-      {body}
-    </motion.a>
+    <motion.div whileHover={hover} whileTap={tap} transition={transition} className="inline-flex">
+      <Link href="/register" className={cls} aria-label={t.register.ariaSoon}>
+        {body}
+      </Link>
+    </motion.div>
   )
 }

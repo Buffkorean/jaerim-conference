@@ -5,7 +5,7 @@ import { leaders2027 } from '@/lib/leadership'
 import { useLang } from './lang-provider'
 import { IN_VIEW, SectionMark, BracketLink, cn, useReducedMotionSafe } from './ui'
 
-export function Leadership({ onOpenCommittee }: { onOpenCommittee: () => void }) {
+export function Leadership({ onOpenCommittee, contactHref = '#contact' }: { onOpenCommittee: () => void; contactHref?: string }) {
   const { t, lang } = useLang()
   const reduced = useReducedMotionSafe()
 
@@ -23,7 +23,7 @@ export function Leadership({ onOpenCommittee }: { onOpenCommittee: () => void })
 
             <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
               <a
-                href="#contact"
+                href={contactHref}
                 className="group inline-flex items-center gap-3 rounded-full bg-ink px-6 py-3 text-[11px] font-medium uppercase tracking-[0.18em] text-paper transition-colors duration-500 hover:bg-amber hover:text-ink"
               >
                 {t.leadership.cta}
