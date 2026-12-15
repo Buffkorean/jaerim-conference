@@ -192,15 +192,6 @@ export const committee: Person[] = [
     "photo": ""
   },
   {
-    "role": "VP of Evangelism",
-    "name": "Daeil Youn",
-    "affiliation": "",
-    "bio": "Daeil Youn leads JAERIM's evangelism efforts, equipping attendees to share their faith and put their training into action.",
-    "initials": "DY",
-    "color": "bg-[#40200f]",
-    "photo": "/images/committee/daeil-youn.jpg"
-  },
-  {
     "role": "Treasurer / VP of Logistics",
     "name": "Kie",
     "affiliation": "GP ShimveLily Institute Teacher",
