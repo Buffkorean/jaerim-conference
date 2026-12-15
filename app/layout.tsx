@@ -68,8 +68,12 @@ export const metadata: Metadata = {
     shortcut: '/favicon.ico',
     apple: [{ url: '/apple-icon.png', type: 'image/png', sizes: '180x180' }],
   },
-  /* Pre-domain skeleton: stay out of Google and Naver until jaerim.org is bought. */
-  robots: { index: false, follow: false },
+  /* jaerim.org is live: let Google and Naver index the site and follow its links. */
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, 'max-image-preview': 'large' },
+  },
 }
 
 export const viewport: Viewport = {
