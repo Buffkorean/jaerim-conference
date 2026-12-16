@@ -66,10 +66,15 @@ retouched out.
 
 ## Custom domain (jaerim.org)
 
-The site is domain-ready; nothing in the code depends on the Vercel URL.
+Live since December 2026: `jaerim.org` 308-redirects to `https://www.jaerim.org`, which is the
+canonical origin. Everything absolute — canonical tags, `og:url`, `og:image`, the Event JSON-LD,
+`robots.txt` and `sitemap.xml` — is built from `siteUrl` in `lib/seo.ts`, whose default is
+`https://www.jaerim.org`. A production deploy never advertises its own `*.vercel.app` host;
+only preview deployments use theirs, so a shared preview link previews its own files.
 
-1. Vercel → Project → **Settings → Domains → Add** `jaerim.org` and `www.jaerim.org`.
-2. At the domain registrar, point the apex `A` record to Vercel’s `76.76.21.21` (or use the
-   nameservers Vercel shows), and `CNAME www → cname.vercel-dns.com`.
-3. Wait for the certificate to issue (usually under a minute), then set `www` → apex redirect.
-4. Update `metadataBase` in `app/layout.tsx` if the canonical host changes.
+Set `NEXT_PUBLIC_SITE_URL` only to override the origin (for example a staging domain). If the
+canonical host ever changes, change the default in `lib/seo.ts` — nothing else hard-codes it.
+
+SEO surface: `app/robots.ts` allows all crawlers (Google and Naver's Yeti) everywhere but
+`/api/`, and `app/sitemap.ts` lists every public route from `indexableRoutes`. Add a new page to
+`indexableRoutes` when it ships, or it stays out of the sitemap.

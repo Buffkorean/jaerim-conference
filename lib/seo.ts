@@ -3,31 +3,45 @@ import type { Metadata } from 'next'
 /**
  * Absolute site origin.
  *
- * `jaerim.org` does not exist yet, so nothing may assume it: an OG image or
- * favicon built on a domain nobody owns 404s the moment the link is pasted
- * somewhere. Order:
+ * `jaerim.org` is live (apex 308-redirects to `www`), so the canonical origin
+ * is `https://www.jaerim.org` and every canonical, OG and sitemap URL is built
+ * on it — a production deploy must never advertise its own `*.vercel.app`
+ * host, or Google indexes the deployment URL instead of the domain. Order:
  *
- *   1. NEXT_PUBLIC_SITE_URL — set it the day the real domain is bought.
- *   2. VERCEL_PROJECT_PRODUCTION_URL on a production build — the stable
- *      `*.vercel.app` address, so canonical/OG tags do not change per deploy.
- *   3. VERCEL_URL — a preview deployment's own host, so a shared preview link
- *      previews with the files that deployment actually has.
- *   4. The known-good production fallback.
+ *   1. NEXT_PUBLIC_SITE_URL — an explicit override, if one is ever set.
+ *   2. A preview or development deployment's own host (`VERCEL_URL`), so a
+ *      shared preview link previews with the files that deployment actually
+ *      has, OG image included.
+ *   3. The canonical domain.
  */
 function resolveSiteUrl(): string {
   const explicit = process.env.NEXT_PUBLIC_SITE_URL?.trim()
-  if (explicit) return explicit.replace(/\/$/, '')
+  if (explicit) return toCanonicalHost(explicit).replace(/\/$/, '')
 
-  const production = process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim()
-  if (production && process.env.VERCEL_ENV === 'production') return `https://${production}`
-
+  const isPreview = Boolean(process.env.VERCEL_ENV) && process.env.VERCEL_ENV !== 'production'
   const deployment = process.env.VERCEL_URL?.trim()
-  if (deployment) return `https://${deployment}`
+  if (isPreview && deployment) return `https://${deployment}`
 
-  return 'https://jaerim-conference.vercel.app'
+  return 'https://www.jaerim.org'
+}
+
+/** `jaerim.org` and `www.jaerim.org` are one site — the apex 308-redirects to www. */
+function toCanonicalHost(url: string): string {
+  return url.replace(/^(?:https?:)?\/\/(?:www\.)?jaerim\.org/i, 'https://www.jaerim.org')
 }
 
 export const siteUrl = resolveSiteUrl()
+
+/** Pages that belong in the sitemap, in the order they matter to a visitor. */
+export const indexableRoutes: { path: string; priority: number }[] = [
+  { path: '/', priority: 1 },
+  { path: '/register', priority: 0.9 },
+  { path: '/about', priority: 0.8 },
+  { path: '/archives', priority: 0.7 },
+  { path: '/faq', priority: 0.7 },
+  { path: '/give', priority: 0.6 },
+  { path: '/privacy', priority: 0.3 },
+]
 
 /** The 1200 × 630 share card (poster on ink), composed by scripts/brand-assets.py. */
 export const shareImage = {
