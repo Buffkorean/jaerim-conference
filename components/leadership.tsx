@@ -2,7 +2,7 @@
 
 import Image from 'next/image'
 import { motion } from 'framer-motion'
-import { leaders2027, leadershipPortraits2027 } from '@/lib/leadership'
+import { leaders2027 } from '@/lib/leadership'
 import { useLang } from './lang-provider'
 import { IN_VIEW, SectionMark, BracketLink, cn, useReducedMotionSafe } from './ui'
 
@@ -13,7 +13,7 @@ export function Leadership({ onOpenCommittee, contactHref = '#contact' }: { onOp
   return (
     <section id="leadership" className="relative overflow-hidden bg-paper text-ink">
       <div className="mx-auto max-w-[1440px] px-6 py-24 md:px-12 md:py-36">
-        <div className="grid gap-14 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-24">
+        <div className="grid gap-14 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16">
           <div>
             <SectionMark index="03" label={t.leadership.eyebrow} tone="light" />
             <h2 className="d-xl mt-10 max-w-[10em] text-ink">
@@ -44,6 +44,7 @@ export function Leadership({ onOpenCommittee, contactHref = '#contact' }: { onOp
             {leaders2027.map((leader, index) => {
               const role = leader.role[lang]
               const filled = Boolean(leader.name)
+              const status = filled ? (lang === 'ko' ? '확정' : 'CONFIRMED') : t.leadership.placeholder
               return (
                 <motion.li
                   key={role}
@@ -52,64 +53,57 @@ export function Leadership({ onOpenCommittee, contactHref = '#contact' }: { onOp
                   viewport={IN_VIEW}
                   style={{ transformPerspective: 900, transformOrigin: '50% 100%' }}
                   transition={{ type: 'spring', stiffness: 120, damping: 22, mass: 0.7, delay: (index % 5) * 0.06 }}
-                  className="group relative flex items-baseline justify-between gap-6 py-5 md:py-6"
+                  className="group relative flex items-start gap-4 py-5 md:gap-5 md:py-6"
                 >
-                  <span className="flex items-baseline gap-4 md:gap-8">
-                    <span className="label-sm tabular w-6 shrink-0 text-amber-deep/70 transition-colors duration-500 group-hover:text-amber-deep">
-                      {String(index + 1).padStart(2, '0')}
+                  <span className="label-sm tabular w-6 shrink-0 pt-2 text-amber-deep/70 transition-colors duration-500 group-hover:text-amber-deep md:pt-2.5">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+
+                  {leader.photo ? (
+                    <span className="print frame-light relative block aspect-square w-14 shrink-0 overflow-hidden sm:w-16 md:w-[4.5rem]">
+                      <Image
+                        src={leader.photo}
+                        alt={leader.name ?? role}
+                        fill
+                        sizes="(max-width: 640px) 56px, (max-width: 768px) 64px, 72px"
+                        className="object-cover transition-transform duration-700 ease-silk group-hover:scale-[1.05]"
+                      />
                     </span>
-                    <span>
+                  ) : (
+                    <span aria-hidden="true" className="frame-light relative block aspect-square w-14 shrink-0 bg-paper-deep/50 sm:w-16 md:w-[4.5rem]" />
+                  )}
+
+                  <div className="min-w-0 flex-1 md:flex md:items-start md:justify-between md:gap-4">
+                    <div className="min-w-0">
                       <span className="d-md block text-ink transition-transform duration-500 ease-silk group-hover:translate-x-1.5">
                         {role}
                       </span>
                       {filled ? (
-                        <span className="label-sm mt-1.5 block text-ink/50">
-                          {leader.name}
-                          {leader.affiliation ? ` · ${leader.affiliation[lang]}` : ''}
+                        <span className="label-sm mt-2 flex flex-wrap items-center gap-x-3 gap-y-1.5">
+                          <span className="text-ink/55">
+                            {leader.name}
+                            {leader.affiliation ? ` · ${leader.affiliation[lang]}` : ''}
+                          </span>
+                          <span className="text-amber-deep md:hidden">{status}</span>
                         </span>
-                      ) : null}
+                      ) : (
+                        <span className="label-sm mt-2 block text-ink/30 md:hidden">{status}</span>
+                      )}
+                    </div>
+                    <span
+                      className={cn(
+                        'label-sm hidden shrink-0 text-right md:block',
+                        filled ? 'text-amber-deep' : 'text-ink/30 transition-colors duration-500 group-hover:text-ink/50',
+                      )}
+                    >
+                      {status}
                     </span>
-                  </span>
-                  <span
-                    className={cn(
-                      'label-sm shrink-0 text-right',
-                      filled ? 'text-amber-deep' : 'text-ink/30 transition-colors duration-500 group-hover:text-ink/50',
-                    )}
-                  >
-                    {filled ? (lang === 'ko' ? '확정' : 'CONFIRMED') : t.leadership.placeholder}
-                  </span>
+                  </div>
                 </motion.li>
               )
             })}
           </ul>
         </div>
-
-        {leadershipPortraits2027.length ? (
-          <ul className="mt-16 grid grid-cols-2 gap-x-4 gap-y-9 sm:grid-cols-4 md:mt-24 md:gap-x-6 md:gap-y-12 lg:grid-cols-7">
-            {leadershipPortraits2027.map((leader, index) => (
-              <motion.li
-                key={leader.photo}
-                initial={reduced ? false : { opacity: 0, y: 24 }}
-                whileInView={reduced ? undefined : { opacity: 1, y: 0 }}
-                viewport={IN_VIEW}
-                transition={{ type: 'spring', stiffness: 120, damping: 22, mass: 0.6, delay: (index % 7) * 0.05 }}
-              >
-                <figure className="group">
-                  <span className="print frame relative block aspect-square w-full overflow-hidden">
-                    <Image
-                      src={leader.photo}
-                      alt={leader.name}
-                      fill
-                      sizes="(max-width: 640px) 46vw, (max-width: 1024px) 22vw, 13vw"
-                      className="object-cover transition-transform duration-700 ease-silk group-hover:scale-[1.04]"
-                    />
-                  </span>
-                  <figcaption className="label-sm mt-4 text-ink/60">{leader.name}</figcaption>
-                </figure>
-              </motion.li>
-            ))}
-          </ul>
-        ) : null}
       </div>
     </section>
   )
