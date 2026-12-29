@@ -1,7 +1,8 @@
 'use client'
 
+import Image from 'next/image'
 import { motion } from 'framer-motion'
-import { leaders2027 } from '@/lib/leadership'
+import { leaders2027, leadershipPortraits2027 } from '@/lib/leadership'
 import { useLang } from './lang-provider'
 import { IN_VIEW, SectionMark, BracketLink, cn, useReducedMotionSafe } from './ui'
 
@@ -82,6 +83,33 @@ export function Leadership({ onOpenCommittee, contactHref = '#contact' }: { onOp
             })}
           </ul>
         </div>
+
+        {leadershipPortraits2027.length ? (
+          <ul className="mt-16 grid grid-cols-2 gap-x-4 gap-y-9 sm:grid-cols-4 md:mt-24 md:gap-x-6 md:gap-y-12 lg:grid-cols-7">
+            {leadershipPortraits2027.map((leader, index) => (
+              <motion.li
+                key={leader.photo}
+                initial={reduced ? false : { opacity: 0, y: 24 }}
+                whileInView={reduced ? undefined : { opacity: 1, y: 0 }}
+                viewport={IN_VIEW}
+                transition={{ type: 'spring', stiffness: 120, damping: 22, mass: 0.6, delay: (index % 7) * 0.05 }}
+              >
+                <figure className="group">
+                  <span className="print frame relative block aspect-square w-full overflow-hidden">
+                    <Image
+                      src={leader.photo}
+                      alt={leader.name}
+                      fill
+                      sizes="(max-width: 640px) 46vw, (max-width: 1024px) 22vw, 13vw"
+                      className="object-cover transition-transform duration-700 ease-silk group-hover:scale-[1.04]"
+                    />
+                  </span>
+                  <figcaption className="label-sm mt-4 text-ink/60">{leader.name}</figcaption>
+                </figure>
+              </motion.li>
+            ))}
+          </ul>
+        ) : null}
       </div>
     </section>
   )
