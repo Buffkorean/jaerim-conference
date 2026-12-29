@@ -25,7 +25,7 @@ Deploy with Vercel (Git integration or `vercel --prod`). No environment variable
 | --- | --- |
 | `lib/content.ts` | All UI copy in English and Korean (hero, story chapters, section text, labels). |
 | `lib/data.ts` | Migrated content: 2026 speakers, committee, translators, 2012–2026 archive photos, 20 press links, 2026 schedule, FAQ, 2026 pricing, bank details. |
-| `lib/leadership.ts` | **2027 leadership roster — fill this in.** Empty rows render “To be announced”. |
+| `lib/leadership.ts` | **2027 leadership roster — fill this in.** Empty rows render “To be announced”. Also holds the seven 2027 leadership portraits (`leadershipPortraits2027`), shown as a row under the roster until roles are confirmed. |
 | `lib/site-config.ts` | Conference start timestamp (countdown) and the 2027 registration URL slot. |
 | `public/images/` | Optimised photos: `hero-2027.jpg`, `jaerim-2027-poster.jpg`, `jaerim-logo.png`, `speakers/`, `committee/`, `translators/`, `archive/<year>/`. |
 | `public/assets/2016-jaerim-programme.pdf` | The 2016 conference programme, self-hosted. |
@@ -35,7 +35,9 @@ Deploy with Vercel (Git integration or `vercel --prod`). No environment variable
 
 1. **Leadership & Board** — open `lib/leadership.ts` and add `name`, `affiliation`, `photo`
    to each role. A row with a name shows “Confirmed”; an empty row shows “To be announced”.
-   Committee photos go in `public/images/committee/`.
+   Committee photos go in `public/images/committee/`. The seven 2027 leadership portraits
+   Daniel Zita sent on 2026-12-29 already render in their own row from
+   `leadershipPortraits2027`; when a role is confirmed, move its photo into that role's row.
 2. **Venue** — `t.hero.venue`, `t.contact.placeCardValue` and the JSON-LD `location` in
    `app/layout.tsx` are the three places the venue appears (all currently “To be announced”).
    When the venue is fixed, also add the address to the JSON-LD.

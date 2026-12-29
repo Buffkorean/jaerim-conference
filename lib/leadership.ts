@@ -29,3 +29,28 @@ export const leaders2027: Leader[] = [
   { role: { en: 'VP of Marketing', ko: '마케팅 담당' } },
   { role: { en: 'Board of Directors', ko: '이사회' } },
 ]
+
+export type LeaderPortrait = {
+  name: string
+  photo: string
+}
+
+/**
+ * 2027 leadership portraits — the seven headshots Daniel Zita (Marketing - JAERIM)
+ * sent on 2026-12-29: “here are all 7 leadership photos for the website. Full quality,
+ * zipped.” They are the 2027 leadership team, but the roster above has not been paired
+ * to roles yet, so they sit in their own row instead of inside a role.
+ *
+ * Names are as they came with the files; the full name is used where the site or the
+ * WhatsApp sender already gives it (Jaehwa Shim, Daniel Zita). When the 2027 roster is
+ * confirmed, move each photo into its `leaders2027` row.
+ */
+export const leadershipPortraits2027: LeaderPortrait[] = [
+  { name: 'Jaehwa Shim', photo: '/images/committee/jaehwa-shim.jpg' },
+  { name: 'Simphiwe', photo: '/images/committee/simphiwe.jpg' },
+  { name: 'Base', photo: '/images/committee/base.jpg' },
+  { name: 'Kie', photo: '/images/committee/kie.jpg' },
+  { name: 'Leisa', photo: '/images/committee/leisa.jpg' },
+  { name: 'Nons', photo: '/images/committee/nons.jpg' },
+  { name: 'Daniel Zita', photo: '/images/committee/daniel-zita.jpg' },
+]
