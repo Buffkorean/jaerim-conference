@@ -36,8 +36,8 @@ Deploy with Vercel (Git integration or `vercel --prod`). No environment variable
 1. **Leadership & Board** — open `lib/leadership.ts` and add `name`, `affiliation`, `photo`
    to each role. A row with a name shows “Confirmed” beside its portrait; an empty row shows
    “To be announced”. Committee photos go in `public/images/committee/`. The 2027 roster is
-   Jaehwa Shim's 2026-12-15 list, paired with the seven headshots Daniel Zita sent on
-   2026-12-29; **VP of Evangelism** is still “To be announced”.
+   Jaehwa Shim's 2026-12-15 list, paired with the headshots Daniel Zita sent on 2026-12-29;
+   **VP of Evangelism** (Chris) was added on 2026-12-31.
 2. **Venue** — `t.hero.venue`, `t.contact.placeCardValue` and the JSON-LD `location` in
    `app/layout.tsx` are the three places the venue appears (all currently “To be announced”).
    When the venue is fixed, also add the address to the JSON-LD.
