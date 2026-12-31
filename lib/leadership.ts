@@ -6,12 +6,14 @@
  * shows a neutral “To be announced” badge with an empty frame.
  *
  * The 2027 executive committee below is Jaehwa Shim's 2026-12-15 roster (sent in the
- * “Marketing - JAERIM” WhatsApp group), paired with the seven 900×900 headshots Daniel Zita
- * sent on 2026-12-29 (stored in /public/images/committee/). On 2026-12-29 Timmy confirmed
- * that `Simphiwe.jpg` is the VP of Programming listed as Nomfundo, so the row carries both
- * names. Nons holds both Associate VP of Logistics and Associate VP of Marketing, so she
- * has a row under each title. VP of Evangelism is still open — a name was only suggested on
- * 2026-12-20, with no photo or confirmation.
+ * “Marketing - JAERIM” WhatsApp group), paired with the 900×900 headshots Daniel Zita sent
+ * on 2026-12-29 and 2026-12-31 (stored in /public/images/committee/). On 2026-12-29 Timmy
+ * confirmed that `Simphiwe.jpg` is the VP of Programming listed as Nomfundo, so the row
+ * carries both names. Nons holds both Associate VP of Logistics and Associate VP of
+ * Marketing, so she has a row under each title. VP of Evangelism is Chris — Jaehwa Shim
+ * posted his photo in “Marketing - JAERIM” on 2026-12-31 captioned “Chris” / “VP of
+ * Evangelism”, and Daniel Zita sent the matching 2400×2400 headshot that evening (“here's
+ * Chris too (VP of Evangelism), same style for the website”).
  */
 export type Leader = {
   role: { en: string; ko: string }
@@ -63,5 +65,7 @@ export const leaders2027: Leader[] = [
   },
   {
     role: { en: 'VP of Evangelism', ko: '전도 담당' },
+    name: 'Chris',
+    photo: '/images/committee/chris.jpg',
   },
 ]
